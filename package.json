@@ -11,6 +11,7 @@
     "test:db": "dotenv -e .env.local -- vitest run",
     "indexnow": "bun scripts/ping-indexnow.ts",
     "media:sweep": "dotenv -e .env.prod -- bun --preload ./scripts/lib/serverOnlyShim.ts scripts/mediaSweep.ts",
+    "combinePage": "bun scripts/combinePage.ts",
     "lint": "eslint",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",

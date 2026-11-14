@@ -92,7 +92,7 @@ const CHARTS = {
     kind: "line",
     title: "Los servicios del hogar contra la inflación general",
     caption:
-      "IPC del Gran Buenos Aires desde noviembre de 2023, el último mes antes de la corrección de tarifas.",
+      "IPC del Gran Buenos Aires desde noviembre de 2023, con una base común para comparar las series.",
     note: BASE_NOTE,
     lines: [
       {
@@ -117,9 +117,9 @@ const CHARTS = {
    * point is the ranking rather than the path. */
   "cuanto-subio-cada-servicio": {
     kind: "bars",
-    title: "Cuántas veces se multiplicó cada gasto",
+    title: "Cuántas veces se multiplicaron los precios por rubro",
     caption: `Noviembre de 2023 a ${LAST_UPDATED}, IPC del Gran Buenos Aires.`,
-    note: "×4,3 quiere decir que lo que costaba $10.000 hoy cuesta $43.000.",
+    note: "×4,3 significa que el índice terminó en 430 con base 100: un aumento acumulado de 330% en el período mostrado.",
     bars: [
       {
         label: SERIES_LABEL.energia,
@@ -132,14 +132,13 @@ const CHARTS = {
       { label: SERIES_LABEL.general, value: multiple("general") },
     ],
   },
-  /** The product argument, drawn: the peso line is terrifying, the dollar line
-   * is the actual news. */
+  /** The same regional price index expressed in pesos and dollars. */
   "pesos-vs-dolares": {
     kind: "line",
-    title: "La misma boleta de luz y gas, medida de dos maneras",
+    title: "Precios de la energía del hogar en pesos y dólares",
     caption:
-      "El gasto en energía del hogar en pesos y convertido a dólares al blue, ambos partiendo de 100.",
-    note: "La distancia entre las dos líneas es el peso perdiendo valor. La línea de dólares es lo que el servicio te cuesta de verdad.",
+      "IPC del Gran Buenos Aires: electricidad, gas y otros combustibles, en pesos y convertido al promedio mensual del dólar blue vendedor. Base noviembre de 2023 = 100.",
+    note: "La conversión depende del tipo de cambio elegido. No ajusta por el IPC ni mide el consumo o el gasto de un hogar particular.",
     lines: pesosVsDolares("energia"),
   },
   "luz-y-gas": {
@@ -424,6 +423,24 @@ export function InflacionChart({ chart }: { chart: ChartId }) {
         )}
       </div>
 
+      <p className="font-mono text-xs text-muted mt-3 leading-[1.6]">
+        Último dato ({LAST_UPDATED}):{" "}
+        {spec.kind === "line"
+          ? spec.lines
+              .map(
+                (line) =>
+                  `${line.label}: ${line.values[MONTHS.length - 1].toLocaleString("es-AR", { maximumFractionDigits: 1 })} puntos`,
+              )
+              .join("; ")
+          : spec.bars
+              .map(
+                (bar) =>
+                  `${bar.label}: ${bar.value.toLocaleString("es-AR", { maximumFractionDigits: 1 })} veces`,
+              )
+              .join("; ")}
+        .
+      </p>
+
       {spec.kind === "line" && (
         <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-3 list-none p-0">
           {spec.lines.map((l) => (
@@ -449,7 +466,7 @@ export function InflacionChart({ chart }: { chart: ChartId }) {
         {spec.note} Fuente: INDEC (IPC, Gran Buenos Aires)
         {spec.kind === "line" &&
         spec.lines.some((l) => l.label === "En dólares")
-          ? " y promedio mensual del dólar blue"
+          ? " y ArgentinaDatos (promedio mensual del dólar blue vendedor)"
           : ""}
         , datos hasta {LAST_UPDATED}.
       </p>
