@@ -41,12 +41,12 @@ export default async function CmsHomePage() {
 
   return (
     <CmsShell actor={actor}>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-8">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-8">
         <div className="min-w-0">
           <h1 className="m-0 mb-3 fd-content-title">Secciones</h1>
           <p className="mb-9 fd-lede">Elige qué contenido quieres editar.</p>
 
-          <ul className="grid gap-4 sm:grid-cols-2 list-none p-0 m-0">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 list-none p-0 m-0">
             {CMS_SECTIONS.map((section) => {
               const planned = section.status === "planned";
               return (
@@ -71,7 +71,7 @@ export default async function CmsHomePage() {
           >
             Administración
           </h2>
-          <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-1">
+          <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2 lg:grid-cols-1">
             <li>
               <CmsToolCard
                 href="/cms/tasks"
@@ -160,7 +160,7 @@ function SectionCard({
 }) {
   const body = (
     <>
-      <span className="flex items-baseline gap-3">
+      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="font-display font-medium text-[21px] tracking-[-0.015em]">
           {section.label}
         </span>
