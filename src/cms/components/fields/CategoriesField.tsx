@@ -150,14 +150,14 @@ export function CategoriesField({
             type="button"
             onClick={add}
             disabled={selected === ""}
-            className="inline-flex items-center gap-2 border border-line px-3 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-45 disabled:hover:border-line disabled:hover:text-muted"
+            className="inline-flex items-center gap-2 border border-line px-3 font-prose text-xs text-muted transition-colors hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-45 disabled:hover:border-line disabled:hover:text-muted rounded-md"
           >
             <CmsIcon name="add" size="sm" />
             Añadir
           </button>
         </div>
       ) : (
-        <p className="font-mono text-[12px] leading-[1.6] text-muted m-0">
+        <p className="font-prose text-[12px] leading-[1.6] text-muted m-0">
           {options.length === 0
             ? "Esta sección todavía no tiene categorías. Créalas en «Categorías» antes de publicar."
             : "Ya están todas las categorías de esta sección."}

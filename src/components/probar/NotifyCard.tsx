@@ -70,7 +70,7 @@ export function NotifyCard({
 
       <div className="flex w-full flex-col gap-2 sm:w-[340px] sm:flex-none">
         {saved ? (
-          <p className="font-mono text-xs text-ink">{p.notifySaved}</p>
+          <p className="font-prose text-xs text-ink">{p.notifySaved}</p>
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-2">
             <span className={microLabel}>{p.notifyLabel}</span>

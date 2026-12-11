@@ -67,11 +67,9 @@ export default async function ContractPage({ params }: Props) {
     <main className={SHELL}>
       <JsonLd data={faqPageLd(copy.faq, "es")} />
       <header className="max-w-[760px] pt-12 sm:pt-16">
-        <p className="font-mono text-xs text-accent">{copy.eyebrow}</p>
-        <h1 className="mt-4 font-display text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[48px]">
-          {copy.heading}
-        </h1>
-        <p className="mt-5 max-w-[660px] font-mono text-[14px] leading-[1.8] text-muted">
+        <p className="font-prose text-xs text-accent-text">{copy.eyebrow}</p>
+        <h1 className="mt-4 fd-content-title">{copy.heading}</h1>
+        <p className="mt-5 max-w-[660px] font-prose text-[14px] leading-[1.8] text-muted">
           {copy.intro}
         </p>
         <BlankContractDownload type={tipo} className="mt-6" />
@@ -115,7 +113,7 @@ export default async function ContractPage({ params }: Props) {
             se devuelve el inmueble. Los contratos firmados antes del DNU siguen
             con la ley vigente cuando se firmaron, hasta que terminen.
           </p>
-          <h3 className="mt-8 font-display text-[20px] font-semibold">
+          <h3 className="mt-8 font-display text-[20px] font-medium">
             Qué pueden acordar las partes
           </h3>
           <dl className="mt-3 border-t border-line">

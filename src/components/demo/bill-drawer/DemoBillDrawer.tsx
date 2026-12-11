@@ -102,7 +102,7 @@ export function DemoBillDrawer({
 
             {/* footer: sign-in CTA in place of save/reparse/delete */}
             <div className="sticky bottom-0 py-3.5 px-6 border-t border-line bg-card">
-              <p className="font-mono text-[11px] text-muted leading-[1.6] mb-2.5">
+              <p className="font-prose text-[11px] text-muted leading-[1.6] mb-2.5">
                 {tb.demoNote}
               </p>
               <Button href="/login" variant="solid">

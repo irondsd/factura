@@ -84,7 +84,7 @@ export function ContentColumnSettings({
           title="Columnas visibles"
           onClose={() => setOpen(false)}
         >
-          <p className="mt-3 mb-0 font-mono text-[13px] leading-[1.6] text-muted">
+          <p className="mt-3 mb-0 font-prose text-[13px] leading-[1.6] text-muted">
             Usa las flechas para cambiar el orden. Esta selección se guarda en
             este navegador solo para {sectionLabel}.
           </p>

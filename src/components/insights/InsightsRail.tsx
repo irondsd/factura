@@ -91,7 +91,7 @@ export function InsightsRail({
       <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
         <h2
           id={headingId}
-          className="m-0 font-display text-[24px] font-semibold tracking-[-0.02em] text-ink sm:text-[27px]"
+          className="m-0 font-display text-[24px] font-medium tracking-[-0.02em] text-ink sm:text-[27px]"
         >
           {title}
         </h2>
@@ -144,10 +144,10 @@ function Card({ insight }: { insight: InsightCard }) {
       <span className="font-mono text-micro tracking-label text-muted uppercase">
         {formatContentDateShort(insightInstant(insight.date))}
       </span>
-      <h3 className="mt-2.5 mb-0 font-display text-[23px] leading-[1.12] font-semibold tracking-tight text-pretty text-ink transition-colors group-hover:text-accent">
+      <h3 className="mt-2.5 mb-0 font-display text-[23px] leading-[1.12] font-medium tracking-tight text-pretty text-ink transition-colors group-hover:text-accent">
         {insight.title}
       </h3>
-      <p className="mt-3 mb-0 font-mono text-[13px] leading-[1.6] text-pretty text-muted">
+      <p className="mt-3 mb-0 font-prose text-[13px] leading-[1.6] text-pretty text-muted">
         {insight.body}
       </p>
       <span className="mt-auto flex items-end justify-between gap-3 pt-6">

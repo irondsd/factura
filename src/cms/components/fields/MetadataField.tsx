@@ -101,7 +101,7 @@ export function MetadataField({
       {field.help && (
         <p
           id={describedBy}
-          className="font-mono text-[12px] leading-[1.6] text-muted mt-1.5 mb-0"
+          className="font-prose text-[12px] leading-[1.6] text-muted mt-1.5 mb-0"
         >
           {field.help}
         </p>
@@ -142,7 +142,7 @@ function Control({
       <p
         aria-labelledby={`${id}-label`}
         aria-describedby={describedBy}
-        className="m-0 border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-muted"
+        className="m-0 border border-line bg-paper px-3 py-2 font-prose text-[13.5px] text-muted"
       >
         {field.kind === "parent"
           ? (parentOptions?.find((option) => option.value === value)?.label ??

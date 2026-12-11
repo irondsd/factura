@@ -16,7 +16,7 @@ export function GeneratorLink({ slug }: { slug: string }) {
       <p className="m-0 font-display text-[23px] font-semibold leading-snug">
         Completá tu contrato y descargalo en PDF
       </p>
-      <p className="mt-2 mb-4 font-mono text-[13px] leading-[1.8] text-muted">
+      <p className="mt-2 mb-4 font-prose text-[13px] leading-[1.8] text-muted">
         Ingresá los datos del alquiler{" "}
         {type === "vivienda" ? "de vivienda permanente" : "comercial"} y revisá
         el documento antes de firmar. Sin crear una cuenta.

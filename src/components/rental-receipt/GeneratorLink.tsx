@@ -9,7 +9,7 @@ export function ReceiptGeneratorLink({ slug }: { slug: string }) {
       <p className="m-0 font-display text-[23px] font-semibold leading-snug">
         Completá un recibo de alquiler y descargalo en PDF
       </p>
-      <p className="mt-2 mb-4 font-mono text-[13px] leading-[1.8] text-ink/80">
+      <p className="mt-2 mb-4 font-prose text-[13px] leading-[1.8] text-ink/80">
         Dejá constancia del pago recibido o descargá el modelo en blanco para
         imprimir, gratis y sin cuenta. No reemplaza un comprobante fiscal.
       </p>

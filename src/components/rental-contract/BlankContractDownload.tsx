@@ -27,9 +27,8 @@ export function BlankContractDownload({
     try {
       let href = url;
       if (!href) {
-        const { generateBlankContractPdf } = await import(
-          "@/lib/rental-contract/pdf"
-        );
+        const { generateBlankContractPdf } =
+          await import("@/lib/rental-contract/pdf");
         const bytes = await generateBlankContractPdf(type);
         href = URL.createObjectURL(
           new Blob([bytes], { type: "application/pdf" }),
@@ -60,7 +59,10 @@ export function BlankContractDownload({
           : "Descargar el modelo en blanco"}
       </button>
       {state === "failed" && (
-        <p role="alert" className="mt-2 font-mono text-[12px] text-accent">
+        <p
+          role="alert"
+          className="mt-2 font-prose text-[12px] text-accent-text"
+        >
           No pudimos generar el PDF. Revisá tu conexión y volvé a intentarlo.
         </p>
       )}

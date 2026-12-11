@@ -395,7 +395,7 @@ export function CmsSelect({
             }}
             // Above `CmsModal`'s own layer: a dropdown inside a dialog has to
             // draw over it, not behind it.
-            className="fixed z-[110] m-0 list-none overflow-y-auto overscroll-contain border border-line bg-card p-0 shadow-pop"
+            className="fixed z-[110] m-0 list-none overflow-y-auto overscroll-contain rounded-md border border-line bg-card p-1 shadow-pop"
           >
             {options.map((option, index) => {
               const isSelected = option.value === value;
@@ -414,11 +414,11 @@ export function CmsSelect({
                   onMouseEnter={() => !option.disabled && setActiveIndex(index)}
                   onClick={() => !option.disabled && commit(index)}
                   className={cn(
-                    "flex h-7 cursor-pointer items-center gap-2 px-3 py-2 font-mono text-[13.5px] leading-[1.4] sm:min-h-0 transition-colors",
+                    "flex h-7 cursor-pointer items-center gap-2 rounded-sm px-3 py-2 font-prose text-sm leading-[1.4] sm:min-h-0 transition-colors",
                     option.disabled
                       ? "cursor-not-allowed text-muted opacity-50"
                       : index === activeIndex
-                        ? "bg-muted text-paper"
+                        ? "bg-paper-tint text-ink"
                         : "text-ink",
                   )}
                 >

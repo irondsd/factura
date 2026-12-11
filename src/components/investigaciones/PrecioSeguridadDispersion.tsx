@@ -82,7 +82,7 @@ export function PrecioSeguridadDispersion() {
     >
       <PrecioSeguridadScatter points={points} line={line} median={median} />
 
-      <figcaption className="font-mono text-xs text-muted mt-4 leading-[1.6]">
+      <figcaption className="font-prose text-xs text-muted mt-4 leading-[1.6]">
         Relación entre los delitos registrados por habitante y el alquiler
         pedido por metro cuadrado en los barrios de la Ciudad de Buenos Aires.
         Cada punto es un barrio: hacia la derecha, más hechos registrados; hacia
@@ -91,7 +91,7 @@ export function PrecioSeguridadDispersion() {
         el ajuste sobre esos puntos.
       </figcaption>
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
         {discounts ? (
           <>
             La recta baja, y esa pendiente es la respuesta a cómo se compara un
@@ -128,7 +128,7 @@ export function PrecioSeguridadDispersion() {
         cruce sirve para armar.
       </p>
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
         El ajuste es una regresión lineal simple sobre {fit.n} puntos y describe
         una asociación, no una causa: nadie sostiene que el alquiler baje{" "}
         <em>porque</em> suben los delitos, sino que las dos cosas se mueven

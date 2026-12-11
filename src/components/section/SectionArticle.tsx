@@ -7,7 +7,10 @@ import { ArticleDateline } from "@/components/article/ArticleDateline";
 import { ArticlePreview } from "@/components/article/ArticlePreview";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { Faq } from "@/components/article/Faq";
-import { SuggestionAside, SuggestionFab } from "@/components/article/Suggestion";
+import {
+  SuggestionAside,
+  SuggestionFab,
+} from "@/components/article/Suggestion";
 import { TocInline, TocSidebar } from "@/components/article/Toc";
 import { Fuentes } from "@/components/section/Fuentes";
 import { Metodologia } from "@/components/section/Metodologia";
@@ -139,9 +142,7 @@ export async function SectionArticle({
 
             <header className="pb-2">
               <Eyebrow tone="accent">{section.label}</Eyebrow>
-              <h1 className="font-display font-semibold text-[34px] sm:text-[44px] tracking-[-0.025em] leading-[1.06] mt-[18px] mb-0">
-                {meta.title}
-              </h1>
+              <h1 className="mt-[18px] mb-0 fd-content-title">{meta.title}</h1>
               <ArticleByline
                 author={credits.author}
                 factChecker={credits.factChecker}

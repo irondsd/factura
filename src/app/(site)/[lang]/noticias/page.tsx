@@ -54,12 +54,8 @@ export default async function NoticiasIndexPage() {
           ]}
         />
         <header className="max-w-[640px] pt-7 pb-2">
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-0 mb-0">
-            {TITLE}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {INTRO}
-          </p>
+          <h1 className="mt-0 mb-0 fd-content-title">{TITLE}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{INTRO}</p>
         </header>
         <CategoryChips
           categories={categories}

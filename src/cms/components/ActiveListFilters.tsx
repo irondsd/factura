@@ -124,7 +124,7 @@ export function ActiveListFilters({
       {active.length > 1 && (
         <Link
           href={cmsListHref(basePath, clearedCmsFilters(query))}
-          className="inline-flex min-h-8 items-center px-2 py-1 font-mono text-micro uppercase tracking-label-wide text-muted no-underline transition-colors hover:text-accent"
+          className="inline-flex min-h-8 items-center px-2 py-1 font-prose text-xs text-muted no-underline transition-colors hover:text-accent"
         >
           Limpiar todo
         </Link>

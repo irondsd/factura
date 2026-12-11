@@ -34,7 +34,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-interface, system-ui);
   font-size: 11px;
   line-height: 1;
   cursor: pointer;
@@ -118,7 +118,7 @@
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-interface, system-ui);
   font-size: 12px;
   text-align: left;
   cursor: pointer;

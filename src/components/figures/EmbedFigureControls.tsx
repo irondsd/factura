@@ -138,10 +138,10 @@ export function EmbedFigureControls({
         <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-5">
             <div>
-              <p className="fd-label m-0 text-accent">Compartir datos</p>
+              <p className="fd-label m-0 text-accent-text">Compartir datos</p>
               <h2
                 id={`${id}-title`}
-                className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight"
+                className="mt-2 font-display text-2xl font-medium leading-tight tracking-tight"
               >
                 Insertar esta visualización
               </h2>
@@ -159,7 +159,7 @@ export function EmbedFigureControls({
             </form>
           </div>
 
-          <p className="mt-3 max-w-[52ch] font-mono text-xs leading-relaxed text-muted">
+          <p className="mt-3 max-w-[52ch] font-prose text-xs leading-relaxed text-muted">
             Copiá y pegá este código en el HTML de tu sitio. La visualización se
             mantendrá actualizada y conservará el enlace a la fuente.
           </p>

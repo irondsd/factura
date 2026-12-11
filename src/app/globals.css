@@ -11,13 +11,18 @@
   button:disabled {
     cursor: not-allowed;
   }
+
+  :where(a[href], button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
 }
 
 :root {
   --paper: #f4efe3;
   --card: #fdfbf4;
   --ink: #211d16;
-  --muted: #857b67;
+  --muted: #62594c;
   --line: #ddd2bb;
   /* One step fainter than --muted, one step darker than --line: a *text* tone
      for a label that is present but inert. The A–Z jump bar on /ubicacion sets
@@ -48,6 +53,12 @@
      column should look like. Warmer than a plain --paper/--line mix so the
      block stays sand rather than drifting grey. */
   --paper-tint: #f0e8d6;
+  --paper-stage: color-mix(in srgb, var(--paper-tint) 93%, var(--accent));
+  --accent-text: #a73412;
+  --font-interface: ui-sans-serif, system-ui, sans-serif;
+  --radius-control: 8px;
+  --panel-radius: 14px;
+  --shell-wide: 80rem;
 
   /* Vendor palette — warm/muted earthy hues. Vendors store a color by *name*
      (see lib/vendorColors); these vars and the .vbg-* utilities below are the
@@ -148,7 +159,11 @@
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-tint: var(--paper-tint);
+  --color-paper-stage: var(--paper-stage);
+  --color-ink-secondary: var(--muted);
+  --color-accent-text: var(--accent-text);
   --color-card: var(--card);
+  --color-accent-soft: var(--accent-soft);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-muted-faint: var(--muted-faint);
@@ -160,6 +175,7 @@
   --color-trustpilot: #00b67a;
   --font-display: var(--font-fraunces);
   --font-mono: var(--font-plex-mono);
+  --font-prose: var(--font-interface);
 
   /* Custom design tokens not covered by Tailwind defaults. (The default spacing
      scale 1=4px…4=16px already matches --space-*, and text-xs/sm/base/lg/xl/2xl
@@ -170,7 +186,8 @@
   --tracking-label-wide: 0.2em;
   --tracking-label-wider: 0.25em;
   --tracking-label-widest: 0.3em;
-  --radius-md: 8px;
+  --radius-md: var(--radius-control);
+  --radius-panel: var(--panel-radius);
   --shadow-pop: 0 10px 30px -12px rgb(33 29 22 / 0.25);
   --shadow-receipt: 0 1px 0 var(--line), 0 8px 24px -12px rgb(33 29 22 / 0.25);
 }
@@ -178,13 +195,75 @@
 /* ── Shared component classes ─────────────────────────────────────────────────
    The motifs copied across nearly every screen, expressed once. */
 @layer components {
-  /* Mono uppercase label — eyebrows, section labels, table headers. */
+  /* Metadata and section markers use the ledger face. */
   .fd-label {
-    @apply font-mono text-micro uppercase tracking-label text-muted;
+    @apply font-mono text-micro tracking-wide text-muted;
   }
-  /* Ledger / receipt surface. */
-  .fd-card {
-    @apply bg-card border border-line;
+  .fd-card,
+  .fd-panel {
+    @apply rounded-panel border border-line bg-card;
+  }
+  .fd-paper-stage {
+    @apply rounded-panel border border-line bg-paper-stage;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 15px 15px;
+  }
+  .fd-tinted-panel {
+    @apply rounded-panel border border-line bg-paper-tint;
+  }
+  .fd-content-title {
+    @apply font-display font-medium text-ink text-balance;
+    font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+  .fd-lede {
+    @apply max-w-[66ch] font-prose text-base leading-relaxed text-muted text-pretty;
+  }
+  .fd-prose {
+    @apply font-prose text-base leading-[1.75] text-ink/90;
+  }
+  .fd-control {
+    @apply box-border rounded-md border border-line bg-card px-3 py-2 font-prose text-sm font-normal text-ink;
+    @apply transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text;
+  }
+  .fd-select {
+    appearance: none;
+    padding-inline-end: 2.3rem;
+    background-image:
+      linear-gradient(
+        45deg,
+        transparent 49%,
+        var(--muted) 50%,
+        var(--muted) 71%,
+        transparent 72%
+      ),
+      linear-gradient(
+        135deg,
+        transparent 28%,
+        var(--muted) 29%,
+        var(--muted) 50%,
+        transparent 51%
+      );
+    background-position:
+      right 16px center,
+      right 12px center;
+    background-repeat: no-repeat;
+    background-size: 4px 5px;
+  }
+  @media (forced-colors: active) {
+    .fd-select {
+      appearance: auto;
+      background-image: none;
+      padding-inline-end: 0.75rem;
+    }
+  }
+  .fd-nav-link {
+    @apply inline-flex min-h-9 items-center rounded-md px-2.5 font-prose text-sm font-normal text-muted no-underline transition-colors;
+    @apply hover:bg-paper-tint hover:text-ink;
+  }
+  .fd-nav-link-active {
+    @apply bg-paper-tint font-medium text-ink;
   }
   /* A panel of blank paper — the page's own dotted grid, on the page's own
      ground. Stands in for a picture a page doesn't have, so a card without a
@@ -196,11 +275,10 @@
   }
   /* Ledger table header + cell. */
   .fd-th {
-    @apply text-left font-mono text-micro font-medium uppercase text-muted pt-0 px-0 pb-[10px];
-    letter-spacing: 0.08em;
+    @apply px-0 pt-0 pb-2.5 text-left font-prose text-xs font-medium text-muted;
   }
   .fd-td {
-    @apply font-mono text-[13px] py-3 px-0;
+    @apply px-0 py-3 font-prose text-[13px];
     border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
   }
   /* A cell holding a number. Right-aligned so the digits line up column-wise,
@@ -213,7 +291,7 @@
      whitespace-nowrap …`, 104 KB of class attribute across the statistics and
      research pages. `DataTable` writes it from `numeric: true`. */
   .fd-num {
-    @apply text-right tabular-nums whitespace-nowrap;
+    @apply text-right font-mono tabular-nums whitespace-nowrap;
   }
 
   /* Skeleton fill for a value the page doesn't know yet. See ui/Bone. */
@@ -251,7 +329,7 @@
   /* Families */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  --font-body: var(--font-mono);
+  --font-body: var(--font-interface);
 
   /* Accent tints + semantic aliases */
   --accent-soft: color-mix(in srgb, var(--accent) 5%, var(--card));
@@ -262,7 +340,7 @@
   --surface-invert: var(--ink);
   --text-body: var(--ink);
   --text-muted: var(--muted);
-  --text-accent: var(--accent);
+  --text-accent: var(--accent-text);
   --text-on-invert: var(--paper);
   --border-default: var(--line);
   --border-strong: var(--ink);
@@ -311,7 +389,7 @@
   --border-hair: 1px;
   --border-emphasis: 2px;
   --radius-none: 0;
-  --radius-md: 8px;
+  --radius-md: var(--radius-control);
   --radius-full: 9999px;
   --shadow-pop: 0 10px 30px -12px rgb(33 29 22 / 0.25);
   --shadow-receipt: 0 1px 0 var(--line), 0 8px 24px -12px rgb(33 29 22 / 0.25);
@@ -337,10 +415,8 @@
 
 body {
   background-color: var(--paper);
-  background-image: radial-gradient(var(--line) 0.75px, transparent 0.75px);
-  background-size: 22px 22px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
 }

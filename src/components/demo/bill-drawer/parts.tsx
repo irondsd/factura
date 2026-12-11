@@ -108,7 +108,7 @@ export function DrawerHeader({
         >
           {reviewLabel}
         </p>
-        <h2 className="font-display font-semibold text-[22px] mt-2 tracking-tight">
+        <h2 className="font-display font-medium text-[22px] mt-2 tracking-tight">
           {title}
         </h2>
         <p className="font-mono text-micro text-muted mt-1">{fileName}</p>
@@ -308,7 +308,7 @@ export function OriginalFileRow({
           </span>
         )}
       </LabeledRow>
-      <p className="font-mono text-[10.5px] text-muted mt-2 px-6">
+      <p className="font-prose text-[10.5px] text-muted mt-2 px-6">
         {tb.storedSecurely}
       </p>
     </>

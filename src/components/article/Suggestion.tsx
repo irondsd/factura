@@ -13,10 +13,7 @@ import {
 import { Button, ErrorBox, Field, hint, Input } from "@/components/ui";
 import { FIELD_BASE } from "@/components/ui/styles";
 import { cn } from "@/lib/cn";
-import {
-  SUGGESTION_MESSAGE_MAX,
-  SUGGESTION_MESSAGE_MIN,
-} from "@/lib/limits";
+import { SUGGESTION_MESSAGE_MAX, SUGGESTION_MESSAGE_MIN } from "@/lib/limits";
 import { useScrolledPast } from "@/lib/useScrolledPast";
 
 // The suggestion box on every article: "¿Tenés una sugerencia? Contanos".
@@ -189,7 +186,7 @@ function SuggestionPanel({
 
       {state === "sent" ? (
         <>
-          <p className="mb-0 mt-2 font-mono text-[12.5px] leading-[1.6] text-muted">
+          <p className="mb-0 mt-2 font-prose text-[12.5px] leading-[1.6] text-muted">
             Nos llegó y la vamos a leer. Si dejaste tu email, te respondemos
             ahí.
           </p>
@@ -203,7 +200,7 @@ function SuggestionPanel({
         </>
       ) : (
         <form onSubmit={submit} className="mt-2 flex flex-col gap-3">
-          <p className="m-0 font-mono text-[12.5px] leading-[1.6] text-muted">
+          <p className="m-0 font-prose text-[12.5px] leading-[1.6] text-muted">
             Un dato que falta, algo que no se entiende, un tema que te gustaría
             que cubramos. Contanos.
           </p>

@@ -25,7 +25,7 @@ const MIN_SECTIONS = 4;
 const READING_LINE = 140;
 
 const LINK =
-  "block border-l-2 py-1.5 pl-3 font-mono text-[12.5px] leading-[1.45] no-underline transition-colors";
+  "block border-l-2 py-1.5 pl-3 font-prose text-sm leading-snug no-underline transition-colors";
 
 /** The list itself. `active` is the id of the section being read, if known. */
 function TocList({
@@ -210,8 +210,8 @@ export function TocInline({
   if (headings.length < MIN_SECTIONS) return null;
 
   return (
-    <details className="mt-8 border border-line bg-card lg:hidden [&[open]_.toc-caret]:rotate-180">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-mono text-micro uppercase tracking-label-wide text-muted [&::-webkit-details-marker]:hidden">
+    <details className="mt-8 lg:hidden [&[open]_.toc-caret]:rotate-180 fd-panel">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-prose text-sm text-muted [&::-webkit-details-marker]:hidden">
         {label}
         <svg
           className="toc-caret transition-transform duration-200"

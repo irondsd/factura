@@ -68,7 +68,7 @@ export function ContentList({
 
   if (pages.length === 0) {
     return (
-      <p className="font-mono text-[14px] leading-[1.7] text-muted border border-line border-dashed px-5 py-8 text-center">
+      <p className="font-prose text-[14px] leading-[1.7] text-muted border border-line border-dashed px-5 py-8 text-center">
         {emptyMessage}
       </p>
     );
@@ -101,7 +101,11 @@ export function ContentList({
   const renderHeader = (columnId: string): ReactNode => {
     switch (columnId) {
       case "page":
-        return <Th key={columnId}>Página</Th>;
+        return (
+          <Th key={columnId} className="pl-4">
+            Página
+          </Th>
+        );
       case "status":
         // Wide enough for «Vista previa» on one line: the fixed layout hands
         // each column exactly what is declared here, and a status that wraps
@@ -190,18 +194,21 @@ export function ContentList({
       role="region"
       aria-label={`Páginas de ${section.label}`}
       tabIndex={0}
-      className="max-w-full overflow-x-auto overscroll-x-contain focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent [scrollbar-gutter:stable] [-webkit-overflow-scrolling:touch]"
+      className="fd-panel relative max-w-full overflow-x-auto overscroll-x-contain focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent [scrollbar-gutter:stable] [-webkit-overflow-scrolling:touch]"
     >
       <table
-        className="w-full table-fixed border-collapse font-mono text-[13px]"
+        className="w-full table-fixed border-collapse font-prose text-sm"
         style={{ minWidth: `${tableMinWidth}px` }}
       >
-        <thead>
+        <thead className="bg-paper-tint">
           <tr>{visibleColumnIds.map(renderHeader)}</tr>
         </thead>
         <tbody>
           {ordered.map((page) => (
-            <tr key={page.id} className="border-b border-line/60">
+            <tr
+              key={page.id}
+              className="border-b border-line/60 last:border-b-0 hover:bg-paper/55"
+            >
               {visibleColumnIds.map((columnId) => renderCell(page, columnId))}
             </tr>
           ))}
@@ -219,7 +226,7 @@ function PageCell({
   section: CmsSection;
 }) {
   return (
-    <td className="py-3 pr-4 align-top">
+    <td className="py-3 pr-4 pl-4 align-top">
       {/* Indented by path depth, so a hub and its children read as a tree
           without a second column of tree glyphs. */}
       <span
@@ -239,7 +246,7 @@ function PageCell({
         </Link>
         <span
           title={`${publicSectionPath(section.id)}/${page.slug}`}
-          className="block overflow-hidden text-ellipsis md:whitespace-nowrap text-muted text-[12px] mt-0.5"
+          className="mt-0.5 block overflow-hidden font-mono text-[11px] text-ellipsis text-muted md:whitespace-nowrap"
         >
           {publicSectionPath(section.id)}/{page.slug}
         </span>
@@ -372,7 +379,7 @@ function Th({
 }) {
   return (
     <th
-      className={`text-left font-medium uppercase text-micro tracking-label-wide text-muted border-b border-line py-2 pr-4 ${className ?? ""}`}
+      className={`border-b border-line py-2.5 pr-4 text-left text-xs font-medium text-muted ${className ?? ""}`}
     >
       {children}
     </th>
@@ -400,7 +407,7 @@ function SortableTh({
         active ? (direction === "asc" ? "ascending" : "descending") : undefined
       }
       className={cn(
-        "w-[170px] text-left font-medium uppercase text-micro tracking-label-wide text-muted border-b border-line py-2 pr-4 whitespace-nowrap",
+        "w-[170px] border-b border-line py-2.5 pr-4 text-left text-xs font-medium text-muted whitespace-nowrap",
         className,
       )}
     >

@@ -47,7 +47,7 @@ export function StatusChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-micro font-semibold uppercase tracking-label-wide",
+        "inline-flex items-center gap-1.5 whitespace-nowrap font-prose text-xs font-medium",
         TONE[status],
         className,
       )}
@@ -65,7 +65,7 @@ export function WorkingCopyIndicator() {
   return (
     <span
       title="Hay un borrador de trabajo guardado que todavía no está publicado."
-      className="mt-1 inline-flex max-w-full items-center gap-1 whitespace-nowrap font-mono text-[11px] leading-tight text-[var(--vendor-ochre)]"
+      className="mt-1 inline-flex max-w-full items-center gap-1 whitespace-nowrap font-prose text-[11px] leading-tight text-[var(--vendor-ochre)]"
     >
       <CmsIcon name="workingCopy" size="xs" />
       <span>Borrador guardado</span>

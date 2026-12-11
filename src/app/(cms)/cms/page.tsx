@@ -43,12 +43,8 @@ export default async function CmsHomePage() {
     <CmsShell actor={actor}>
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-8">
         <div className="min-w-0">
-          <h1 className="font-display font-semibold text-[30px] tracking-[-0.025em] leading-[1.1] m-0 mb-3">
-            Secciones
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-ink/90 max-w-[62ch] mb-9">
-            Elige qué contenido quieres editar.
-          </p>
+          <h1 className="m-0 mb-3 fd-content-title">Secciones</h1>
+          <p className="mb-9 fd-lede">Elige qué contenido quieres editar.</p>
 
           <ul className="grid gap-4 sm:grid-cols-2 list-none p-0 m-0">
             {CMS_SECTIONS.map((section) => {
@@ -165,20 +161,20 @@ function SectionCard({
   const body = (
     <>
       <span className="flex items-baseline gap-3">
-        <span className="font-display font-semibold text-[21px] tracking-[-0.015em]">
+        <span className="font-display font-medium text-[21px] tracking-[-0.015em]">
           {section.label}
         </span>
         <span className="font-mono text-micro uppercase tracking-label-wide text-muted">
           {disabled ? "Próximamente" : publicSectionPath(section.id)}
         </span>
       </span>
-      <span className="block font-mono text-[13px] leading-[1.6] text-muted mt-2">
+      <span className="mt-2 block font-prose text-sm leading-relaxed text-muted">
         {section.description}
       </span>
     </>
   );
 
-  const shell = "block border border-line bg-card px-5 py-5 no-underline";
+  const shell = "fd-panel block h-full px-5 py-5 no-underline";
 
   if (disabled) {
     return <span className={`${shell} text-ink/45`}>{body}</span>;

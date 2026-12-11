@@ -113,7 +113,7 @@ export function PartidosBuscados() {
         />
       </div>
 
-      <p className="font-mono text-[11.5px] text-muted mt-4 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-4 leading-[1.6] opacity-85">
         El puesto es sobre los partidos que tienen precio publicado este mes,
         del más caro al más barato. El precio del dos ambientes usa {AREA} m²
         cubiertos de referencia; para otra superficie, multiplicá los metros por

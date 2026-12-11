@@ -104,7 +104,7 @@ export function GaleriaViewer({
         ))}
       </ul>
 
-      <p className="mt-2.5 font-mono text-[12px] text-muted">
+      <p className="mt-2.5 font-prose text-[12px] text-muted">
         Tocá una imagen para ampliarla.
       </p>
 
@@ -512,7 +512,7 @@ function Lightbox({
 
       <div className="flex flex-col gap-3 px-4 pt-1 pb-5 sm:px-6 sm:pb-6">
         {(image.caption || image.alt) && (
-          <p className="font-mono text-[12.5px] leading-[1.6] text-ink">
+          <p className="font-prose text-[12.5px] leading-[1.6] text-ink">
             {image.caption || image.alt}
           </p>
         )}

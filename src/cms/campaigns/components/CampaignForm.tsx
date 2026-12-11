@@ -156,7 +156,7 @@ export function CampaignForm() {
       <div className="min-w-0">
         <label
           htmlFor={id}
-          className="mb-1.5 block font-mono text-micro uppercase tracking-label-wide text-muted"
+          className="mb-1.5 block font-prose text-xs text-muted"
         >
           {label}
         </label>
@@ -167,14 +167,14 @@ export function CampaignForm() {
         )}
         <p
           id={`${id}-help`}
-          className="mt-1.5 mb-0 font-mono text-[12px] leading-[1.6] text-muted"
+          className="mt-1.5 mb-0 font-prose text-[12px] leading-[1.6] text-muted"
         >
           {options?.help}
         </p>
         {message && (
           <p
             id={`${id}-error`}
-            className="mt-1 mb-0 font-mono text-[13px] text-accent"
+            className="mt-1 mb-0 font-prose text-[13px] text-accent-text"
           >
             {message}
           </p>
@@ -279,7 +279,7 @@ export function CampaignForm() {
               120,
             )}
             {copyField("title", "Título del correo", undefined, 200)}
-            <p className="m-0 font-mono text-[12px] leading-[1.7] text-muted">
+            <p className="m-0 font-prose text-[12px] leading-[1.7] text-muted">
               Usa {"{name}"} para el nombre del destinatario y {"{email}"} para
               su correo. Si no tiene nombre, usamos su correo. En párrafos,
               listas y notas: **negrita** y [texto](https://…).
@@ -295,7 +295,7 @@ export function CampaignForm() {
                   className="grid min-w-0 gap-4 border border-line bg-paper p-4"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="m-0 mr-auto font-display text-[18px] font-semibold">
+                    <h3 className="m-0 mr-auto font-display text-[18px] font-medium">
                       {index + 1}. {BLOCK_LABELS[block.type]}
                     </h3>
                     <BlockButton
@@ -391,7 +391,7 @@ export function CampaignForm() {
               <p
                 role="alert"
                 id="campaign-blocks"
-                className="m-0 font-mono text-[13px] text-accent"
+                className="m-0 font-prose text-[13px] text-accent-text"
               >
                 {errors.blocks}
               </p>
@@ -431,7 +431,7 @@ export function CampaignForm() {
               </DialogButton>
             </div>
           </Panel>
-          <details className="mb-5 border border-line bg-card p-5">
+          <details className="mb-5 p-5 fd-panel">
             <summary className="min-h-11 cursor-pointer font-display text-[20px] font-semibold">
               Encabezado, pie y firma
             </summary>
@@ -466,7 +466,7 @@ export function CampaignForm() {
         {sent !== null && (
           <p
             role="status"
-            className="mb-5 border border-line bg-card p-4 font-mono text-[13px] leading-relaxed"
+            className="mb-5 border border-line bg-card p-4 font-prose text-[13px] leading-relaxed"
           >
             Resend aceptó {sent} {sent === 1 ? "correo" : "correos"}. La entrega
             final depende del proveedor del destinatario. Edita el formulario
@@ -503,14 +503,14 @@ export function CampaignForm() {
         aria-label="Vista previa del correo"
       >
         <div className="border border-line bg-card p-5">
-          <h2 className="m-0 font-display text-[22px] font-semibold">
+          <h2 className="m-0 font-display text-[22px] font-medium">
             Vista previa
           </h2>
           {preview ? (
             <>
               <p
                 role="status"
-                className="my-4 break-words font-mono text-[12px] leading-[1.7] text-muted"
+                className="my-4 break-words font-prose text-[12px] leading-[1.7] text-muted"
               >
                 {preview.recipients.length}{" "}
                 {preview.recipients.length === 1
@@ -518,7 +518,7 @@ export function CampaignForm() {
                   : "usuarios validados"}
                 . Ejemplo para {preview.recipients[0]}.
               </p>
-              <p className="mb-4 break-words font-mono text-[13px] leading-relaxed">
+              <p className="mb-4 break-words font-prose text-[13px] leading-relaxed">
                 <strong>Asunto:</strong> {preview.subject}
               </p>
               <iframe
@@ -530,7 +530,7 @@ export function CampaignForm() {
               />
             </>
           ) : (
-            <p className="mt-4 mb-0 font-mono text-[13px] leading-[1.7] text-muted">
+            <p className="mt-4 mb-0 font-prose text-[13px] leading-[1.7] text-muted">
               Completa el mensaje y pulsa «Validar y previsualizar» para revisar
               la plantilla y los destinatarios antes de enviar.
             </p>
@@ -543,8 +543,8 @@ export function CampaignForm() {
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mb-5 grid min-w-0 gap-4 border border-line bg-card p-5">
-      <h2 className="m-0 font-display text-[22px] font-semibold">{title}</h2>
+    <section className="mb-5 grid min-w-0 gap-4 p-5 fd-panel">
+      <h2 className="m-0 font-display text-[22px] font-medium">{title}</h2>
       {children}
     </section>
   );

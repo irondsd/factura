@@ -68,15 +68,11 @@ export default async function NormativaPage() {
 
         {/* ── Head ─────────────────────────────────────────────── */}
         <header className="max-w-[680px] pt-7 pb-2">
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-0 mb-0">
-            {TITLE}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {INTRO}
-          </p>
+          <h1 className="mt-0 mb-0 fd-content-title">{TITLE}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{INTRO}</p>
           {/* The caveat belongs with the cards, not in a section of its own:
               this is orientación, and half of what's here changed since 2023. */}
-          <p className="font-mono text-[12.5px] leading-[1.65] text-muted mt-5 border-l-2 border-[var(--accent-line)] pl-3.5">
+          <p className="font-prose text-[12.5px] leading-[1.65] text-muted mt-5 border-l-2 border-[var(--accent-line)] pl-3.5">
             {`Esto es información general para orientarte, no asesoramiento legal. Las normas cambian —varias de las que están aquí cambiaron desde 2023— y solo el texto oficial es el que vale. Revisado en ${REVISADO}.`}
           </p>
         </header>
@@ -110,7 +106,7 @@ export default async function NormativaPage() {
             return (
               <section key={grupo.id} id={grupo.id} className="scroll-mt-20">
                 <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-                  <h2 className="font-display font-semibold text-[24px] sm:text-[27px] tracking-[-0.02em] text-ink m-0">
+                  <h2 className="font-display font-medium text-[24px] sm:text-[27px] tracking-[-0.02em] text-ink m-0">
                     {grupo.label}
                   </h2>
                   <Eyebrow className="flex-none">
@@ -118,7 +114,7 @@ export default async function NormativaPage() {
                   </Eyebrow>
                 </div>
 
-                <p className="font-mono text-[13.5px] leading-[1.7] text-muted max-w-[68ch] mt-4 mb-0">
+                <p className="font-prose text-[13.5px] leading-[1.7] text-muted max-w-[68ch] mt-4 mb-0">
                   {grupo.blurb}
                 </p>
 
@@ -142,10 +138,10 @@ export default async function NormativaPage() {
 
         {/* ── Closing CTA ──────────────────────────────────────── */}
         <section className="fd-card mb-16 px-7 pt-9 pb-12 text-center">
-          <h2 className="font-display font-semibold text-[28px] tracking-tight m-0 mb-2">
+          <h2 className="font-display font-medium text-[28px] tracking-tight m-0 mb-2">
             Saber qué dice la ley es la mitad
           </h2>
-          <p className="font-mono text-sm text-muted m-0 mb-[22px]">
+          <p className="font-prose text-sm text-muted m-0 mb-[22px]">
             La otra mitad es tener tus facturas ordenadas para poder reclamar.
             Subes el PDF y Factura lo lee por ti.
           </p>

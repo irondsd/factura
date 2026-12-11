@@ -197,7 +197,7 @@ function Header({
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           {title}
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           <span className="text-ink">{MEASURE[measure]}</span> · Máximo{" "}
           {percent(max.value)} ({shortTitle(max.title)}) · Mínimo{" "}
           {percent(min.value)} ({shortTitle(min.title)}) · Último dato{" "}

@@ -187,7 +187,7 @@ export function LocationsField({
         </ul>
       )}
       {options.length === 0 && chosen.length === 0 && (
-        <p className="mt-2 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+        <p className="mt-2 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
           Todavía no hay ubicaciones. Créalas desde la portada del CMS antes de
           publicar.
         </p>

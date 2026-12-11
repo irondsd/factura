@@ -37,14 +37,12 @@ export default async function CmsNewPage({ params }: Props) {
     <CmsShell actor={actor}>
       <Link
         href={cmsSectionPath(section.id)}
-        className="mb-6 inline-flex items-center gap-2 font-mono text-micro uppercase tracking-label-wide text-muted no-underline hover:text-accent"
+        className="mb-6 inline-flex items-center gap-2 font-prose text-xs text-muted no-underline hover:text-accent"
       >
         <CmsIcon name="arrowLeft" size="sm" />
         {section.label}
       </Link>
-      <h1 className="font-display font-semibold text-[30px] tracking-[-0.025em] leading-[1.1] mt-0 mb-7">
-        Nueva página
-      </h1>
+      <h1 className="mt-0 mb-7 fd-content-title">Nueva página</h1>
       <NewPageForm section={section} parentOptions={parentOptions} />
     </CmsShell>
   );

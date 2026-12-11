@@ -81,12 +81,8 @@ export async function CategoryHub({
 
         <header className="max-w-[640px] pt-7 pb-2">
           <Eyebrow tone="accent">{copy.eyebrow ?? "Tema"}</Eyebrow>
-          <h1 className="mt-[18px] mb-0 font-display text-[34px] leading-[1.06] font-semibold tracking-[-0.025em] sm:text-[44px]">
-            {category.title}
-          </h1>
-          <p className="mt-[18px] mb-0 font-mono text-[15px] leading-[1.7] text-muted">
-            {category.description}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{category.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{category.description}</p>
         </header>
 
         <div className="mt-12 border-t border-line">

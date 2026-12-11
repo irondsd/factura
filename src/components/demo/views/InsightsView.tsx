@@ -1,5 +1,7 @@
 "use client";
 
+import { WIDE_SHELL } from "@/components/landing/parts";
+
 import { useMemo, useState } from "react";
 import { Display, Eyebrow, RangeControl } from "@/components/charts";
 import { FilterPill } from "@/components/ui";
@@ -41,7 +43,7 @@ export function InsightsView({
   }, [series?.bounds.earliest, series?.bounds.latest, win.from, win.to]);
 
   return (
-    <div className="mx-auto max-w-[64rem] px-5 pt-8 pb-20">
+    <div className={WIDE_SHELL + " pt-8 pb-20"}>
       <div className="flex flex-wrap items-end justify-between gap-[14px]">
         <div>
           <Eyebrow>{tNav.insights}</Eyebrow>

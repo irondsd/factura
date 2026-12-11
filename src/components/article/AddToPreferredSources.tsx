@@ -131,7 +131,7 @@ export function AddToPreferredSources({
   };
 
   return (
-    <aside className="mt-12 flex flex-col gap-4 border border-line bg-card px-5 py-5 sm:flex-row sm:items-center sm:gap-7">
+    <aside className="mt-12 flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:gap-7 fd-panel">
       {/* `flex-1` rather than the natural width: without it the copy column
           keeps its shrink-to-fit size, the row's spare space collects between
           the paragraph and the button, and five lines of mono wrap in a column
@@ -146,7 +146,7 @@ export function AddToPreferredSources({
             someone hesitating over a Google dialog actually has, and it costs
             a clause. Four lines at this column width — mono is wide, and the
             block sits under a finished article, not in front of one. */}
-        <p className="m-0 font-mono text-[13.5px] leading-[1.6] text-pretty text-muted">
+        <p className="m-0 font-prose text-[13.5px] leading-[1.6] text-pretty text-muted">
           Agregá Factura a tus fuentes preferidas de Google y vas a ver nuestras
           notas más seguido en Noticias destacadas y en las respuestas con IA.
           Podés deshacerlo cuando quieras.

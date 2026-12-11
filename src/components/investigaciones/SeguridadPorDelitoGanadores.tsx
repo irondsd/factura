@@ -20,7 +20,7 @@ export function SeguridadPorDelitoGanadores() {
         {groups.map(({ type, rows }) => (
           <section key={type.id}>
             <h4 className="font-mono text-xs text-ink m-0">{type.label}</h4>
-            <p className="font-mono text-[11.5px] text-muted mt-1 leading-[1.5]">
+            <p className="font-prose text-[11.5px] text-muted mt-1 leading-[1.5]">
               {type.detail}
             </p>
             <ol className="mt-3 space-y-2 pl-5">
@@ -36,7 +36,7 @@ export function SeguridadPorDelitoGanadores() {
           </section>
         ))}
       </div>
-      <p className="font-mono text-xs text-muted mt-5 leading-[1.6]">
+      <p className="font-prose text-xs text-muted mt-5 leading-[1.6]">
         No son probabilidades personales: el divisor es la población residente.
         En barrios de fuerte circulación diaria, sobre todo el centro, esa tasa
         puede sobrestimar la exposición de quien vive allí.

@@ -21,7 +21,8 @@ type Tab = "done" | "dismissed";
 
 const COLUMNS =
   "grid grid-cols-[64px_minmax(0,1fr)_auto] gap-4 md:grid-cols-[72px_minmax(0,1fr)_180px_90px_130px]";
-const ROW_RULE = "border-t border-[color-mix(in_srgb,var(--line)_60%,transparent)]";
+const ROW_RULE =
+  "border-t border-[color-mix(in_srgb,var(--line)_60%,transparent)]";
 
 /** Dismissed tasks have no dismissal timestamp of their own; the last update
  * is the dismissal unless someone edited the task afterwards. */
@@ -105,7 +106,11 @@ export function TaskArchive({
       </TaskHeading>
 
       <div className="flex flex-col">
-        <div className="-ml-3 flex gap-1" role="group" aria-label="Tipo de archivo">
+        <div
+          className="-ml-3 flex gap-1"
+          role="group"
+          aria-label="Tipo de archivo"
+        >
           <TabPill active={tab === "done"} onClick={() => setTab("done")}>
             Completadas · {lists.done.length}
           </TabPill>
@@ -149,7 +154,10 @@ export function TaskArchive({
               {task.reference}
             </span>
             <Link
-              href={taskHref(task.reference, tab === "done" ? "archive" : "dismissed")}
+              href={taskHref(
+                task.reference,
+                tab === "done" ? "archive" : "dismissed",
+              )}
               className="truncate font-medium text-ink no-underline after:absolute after:inset-0 focus-visible:outline-none"
             >
               {task.title}
@@ -199,7 +207,7 @@ function TabPill({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "cursor-pointer border-none bg-transparent px-3 py-1 font-mono text-micro uppercase tracking-label transition-colors",
+        "cursor-pointer border-none bg-transparent px-3 py-1 font-prose text-xs transition-colors",
         active
           ? "text-accent underline decoration-dotted underline-offset-8"
           : "text-muted hover:text-ink",

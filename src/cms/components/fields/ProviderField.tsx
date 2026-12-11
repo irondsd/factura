@@ -78,7 +78,7 @@ export function ProviderInput({
   return (
     <div className="grid gap-6">
       <div className="grid gap-3">
-        <p className="m-0 font-mono text-[12px] leading-[1.5] text-muted">
+        <p className="m-0 font-prose text-[12px] leading-[1.5] text-muted">
           El nombre de la empresa sale del campo «Proveedor» de la barra
           lateral. Cada campo es opcional: uno vacío no se dibuja.
         </p>

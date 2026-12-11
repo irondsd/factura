@@ -17,7 +17,7 @@ import { cn } from "@/lib/cn";
 export function VersionDiff({ comparison }: { comparison: VersionComparison }) {
   if (!comparison.baseline || !comparison.diff) {
     return (
-      <p className="font-mono text-[13px] leading-[1.7] text-muted border border-dashed border-line px-5 py-8 text-center">
+      <p className="font-prose text-[13px] leading-[1.7] text-muted border border-dashed border-line px-5 py-8 text-center">
         Esta página no se ha publicado nunca, así que no hay versión publicada
         con la que compararla.
       </p>
@@ -28,10 +28,10 @@ export function VersionDiff({ comparison }: { comparison: VersionComparison }) {
 
   return (
     <div>
-      <h3 className="font-mono text-micro uppercase tracking-label-wide text-accent m-0 mb-2">
+      <h3 className="font-mono text-micro uppercase tracking-label-wide text-accent-text m-0 mb-2">
         Comparación
       </h3>
-      <p className="font-mono text-[12px] leading-[1.7] text-muted m-0 mb-5">
+      <p className="font-prose text-[12px] leading-[1.7] text-muted m-0 mb-5">
         <span className="text-ink">{candidate.label}</span>{" "}
         <time dateTime={candidate.at}>
           ({formatContentDateTime(candidate.at)})
@@ -44,7 +44,7 @@ export function VersionDiff({ comparison }: { comparison: VersionComparison }) {
       </p>
 
       {diff.identical ? (
-        <p className="font-mono text-[13px] leading-[1.7] text-muted border border-dashed border-line px-5 py-8 text-center">
+        <p className="font-prose text-[13px] leading-[1.7] text-muted border border-dashed border-line px-5 py-8 text-center">
           No hay diferencias: las dos versiones son idénticas.
         </p>
       ) : (
@@ -130,7 +130,7 @@ function BodyChanges({
         {hunks.map((hunk, index) => (
           <div key={index}>
             {hunk.skipped > 0 && (
-              <p className="m-0 border-b border-line px-3 py-1 font-mono text-[11px] text-muted">
+              <p className="m-0 border-b border-line px-3 py-1 font-prose text-[11px] text-muted">
                 … {hunk.skipped}{" "}
                 {hunk.skipped === 1
                   ? "línea sin cambios"

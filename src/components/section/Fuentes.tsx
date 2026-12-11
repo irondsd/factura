@@ -82,7 +82,7 @@ export function Fuentes({
       )}
 
       {license && (
-        <p className="mt-5 mb-0 font-mono text-[13px] leading-[1.7] text-muted">
+        <p className="mt-5 mb-0 font-prose text-[13px] leading-[1.7] text-muted">
           Las tablas y series derivadas de esta página se publican bajo{" "}
           <a
             href={license.url}

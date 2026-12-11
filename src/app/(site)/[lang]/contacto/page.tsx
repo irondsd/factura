@@ -62,12 +62,8 @@ export default async function ContactPage({ params }: Props) {
         {/* ── Head ─────────────────────────────────────────────── */}
         <header className="max-w-[640px] pt-14 pb-2">
           <Eyebrow tone="accent">{c.eyebrow}</Eyebrow>
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-[18px] mb-0">
-            {c.title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {c.intro}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{c.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{c.intro}</p>
         </header>
 
         <div className="mt-11 mb-16 grid gap-12 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-16">
@@ -79,7 +75,7 @@ export default async function ContactPage({ params }: Props) {
             <ul className="list-none p-0 m-0 border-t border-line">
               {c.channels.map((channel) => (
                 <li key={channel.id} className="border-b border-line py-[18px]">
-                  <p className="font-mono text-[15px] text-ink m-0 mb-1">
+                  <p className="font-prose text-[15px] text-ink m-0 mb-1">
                     {channel.label}
                   </p>
                   {channel.email && (
@@ -102,10 +98,10 @@ export default async function ContactPage({ params }: Props) {
           {/* ── Form ───────────────────────────────────────────── */}
           <section className="fd-card px-6 pt-7 pb-8 sm:px-8">
             <Eyebrow tone="accent">{c.formEyebrow}</Eyebrow>
-            <h2 className="font-display font-semibold text-[26px] tracking-tight mt-2.5 mb-1.5">
+            <h2 className="font-display font-medium text-[26px] tracking-tight mt-2.5 mb-1.5">
               {c.formTitle}
             </h2>
-            <p className="font-mono text-sm leading-[1.7] text-muted mt-0 mb-2">
+            <p className="font-prose text-sm leading-[1.7] text-muted mt-0 mb-2">
               {c.formIntro}
             </p>
             <p

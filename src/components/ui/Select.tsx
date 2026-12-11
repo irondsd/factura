@@ -12,7 +12,7 @@ export function Select({
       {...props}
       className={cn(
         FIELD_BASE,
-        "cursor-pointer appearance-none pr-8",
+        "fd-select cursor-pointer",
         "disabled:cursor-not-allowed disabled:opacity-55",
         className,
       )}

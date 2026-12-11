@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 
 // Global MDX component map — REQUIRED by `@next/mdx` in the App Router. Maps the
 // HTML that markdown compiles to onto the site's paper aesthetic (font-display
-// headings, font-mono body, accent links/code) so guides need no `prose` plugin.
+// headings, sans-serif body, accent links and mono code) so guides need no `prose` plugin.
 // Shared article furniture (CTAs, related links, sources) is exposed here so
 // every MDX page can use it without an import. Data figures are deliberately
 // imported by the pages that render them: putting charts in this global map
@@ -25,7 +25,7 @@ import { cn } from "@/lib/cn";
 // Internal links use next/link for client nav; external open in a new tab.
 function Anchor({ href = "", children }: React.ComponentProps<"a">) {
   const cls =
-    "text-accent underline decoration-dotted underline-offset-[3px] hover:decoration-solid";
+    "text-accent-text underline decoration-line underline-offset-4 hover:decoration-current";
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={cls}>
@@ -44,7 +44,7 @@ const components: MDXComponents = {
   h2: ({ children, ...p }) => (
     <h2
       {...p}
-      className="group font-display font-semibold text-[28px] sm:text-[32px] tracking-[-0.02em] leading-[1.15] mt-12 mb-4 scroll-mt-24"
+      className="group font-display font-medium text-[28px] sm:text-[32px] tracking-[-0.02em] leading-[1.15] mt-12 mb-4 scroll-mt-24"
     >
       {children}
       {/* rehype-slug gives every h2 its id; these are the table of contents'
@@ -55,7 +55,7 @@ const components: MDXComponents = {
   h3: ({ children, ...p }) => (
     <h3
       {...p}
-      className="font-display font-semibold text-[21px] sm:text-[23px] tracking-[-0.015em] mt-9 mb-3 scroll-mt-24"
+      className="font-display font-medium text-[21px] sm:text-[23px] tracking-[-0.015em] mt-9 mb-3 scroll-mt-24"
     >
       {children}
     </h3>
@@ -63,24 +63,20 @@ const components: MDXComponents = {
   h4: ({ children, ...p }) => (
     <h4
       {...p}
-      className="font-mono text-[13px] uppercase tracking-label-wide text-muted mt-8 mb-2 scroll-mt-24"
+      className="mt-8 mb-2 scroll-mt-24 font-prose text-base font-semibold text-ink"
     >
       {children}
     </h4>
   ),
-  p: ({ children }) => (
-    <p className="font-mono text-[15px] leading-[1.75] text-ink/90 my-5">
-      {children}
-    </p>
-  ),
+  p: ({ children }) => <p className="fd-prose my-5">{children}</p>,
   a: Anchor,
   ul: ({ children }) => (
-    <ul className="font-mono text-[15px] leading-[1.7] text-ink/90 my-5 pl-5 list-disc marker:text-accent space-y-2">
+    <ul className="fd-prose my-5 pl-5 list-disc marker:text-accent space-y-2">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="font-mono text-[15px] leading-[1.7] text-ink/90 my-5 pl-5 list-decimal marker:text-muted space-y-2">
+    <ol className="fd-prose my-5 pl-5 list-decimal marker:text-muted space-y-2">
       {children}
     </ol>
   ),
@@ -90,7 +86,7 @@ const components: MDXComponents = {
   ),
   em: ({ children }) => <em className="italic">{children}</em>,
   blockquote: ({ children }) => (
-    <blockquote className="border-l-2 border-accent pl-5 my-6 font-mono text-[15px] leading-[1.7] text-muted italic [&_p]:my-2">
+    <blockquote className="my-6 rounded-r-md border-l-2 border-accent bg-paper-tint py-2 pr-4 pl-5 font-prose text-base leading-relaxed text-muted [&_p]:my-2">
       {children}
     </blockquote>
   ),
@@ -98,7 +94,7 @@ const components: MDXComponents = {
     // Inline code only; fenced blocks arrive wrapped in <pre> (see below).
     <code
       className={cn(
-        "font-mono text-[0.9em] bg-[var(--accent-soft)] border border-line px-[5px] py-px text-ink",
+        "rounded-sm border border-line bg-paper-tint font-mono text-[0.9em] px-[5px] py-px text-ink",
         className,
       )}
     >
@@ -106,25 +102,25 @@ const components: MDXComponents = {
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="font-mono text-[13px] leading-[1.6] bg-[var(--accent-soft)] border border-line p-4 my-6 overflow-x-auto [&_code]:bg-transparent [&_code]:border-0 [&_code]:p-0">
+    <pre className="fd-panel my-6 overflow-x-auto p-4 font-mono text-[13px] leading-relaxed [&_code]:bg-transparent [&_code]:border-0 [&_code]:p-0">
       {children}
     </pre>
   ),
   hr: () => <hr className="border-0 border-t border-line my-10" />,
   table: ({ children }) => (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full border-collapse font-mono text-[14px]">
+    <div className="fd-panel my-6 overflow-x-auto">
+      <table className="w-full border-collapse font-prose text-sm">
         {children}
       </table>
     </div>
   ),
   th: ({ children }) => (
-    <th className="text-left font-medium uppercase text-micro tracking-label-wide text-muted border-b border-line py-2 pr-4">
+    <th className="border-b border-line bg-paper-tint px-3 py-2 text-left text-xs font-medium text-muted">
       {children}
     </th>
   ),
   td: ({ children }) => (
-    <td className="border-b border-line/60 py-2 pr-4 text-ink/90 align-top">
+    <td className="border-b border-line/60 px-3 py-2 align-top text-ink/90">
       {children}
     </td>
   ),
@@ -135,7 +131,7 @@ const components: MDXComponents = {
     <img
       src={typeof src === "string" ? src : ""}
       alt={alt ?? ""}
-      className="my-6 w-full border border-line"
+      className="my-6 w-full rounded-panel border border-line"
     />
   ),
   // Custom components available unqualified inside guide MDX:

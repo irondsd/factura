@@ -268,7 +268,7 @@ export function Mapa({
               line, which meant the one figure a reader might be comparing
               against vanished exactly when they went looking for something to
               compare — the region's own value belongs in the tooltip. */}
-          <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+          <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
             {view.stat}
           </p>
         </div>
@@ -484,7 +484,7 @@ export function Mapa({
         {dataDate}
       </p>
 
-      <p className="font-mono text-[11.5px] text-muted mt-2 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-2 leading-[1.6] opacity-85">
         {view.note}
       </p>
 

@@ -11,8 +11,7 @@ import { TAG_SWATCH } from "../display";
 
 export { STATUS_LABELS, TAG_LABELS, BOARD_STATUSES } from "../labels";
 
-const CAPTION =
-  "font-mono text-[10px] uppercase tracking-[0.14em] text-muted";
+const CAPTION = "font-mono text-[10px] uppercase tracking-[0.14em] text-muted";
 
 /** The design system's toggle pill: muted label at rest, inverted when on. */
 export function Pill({
@@ -30,8 +29,10 @@ export function Pill({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "cursor-pointer border-none px-3 py-1.5 font-mono text-micro uppercase tracking-label transition-colors",
-        active ? "bg-ink text-paper" : "bg-transparent text-muted hover:text-ink",
+        "cursor-pointer border-none px-3 py-1.5 font-prose text-xs transition-colors",
+        active
+          ? "bg-ink text-paper"
+          : "bg-transparent text-muted hover:text-ink",
       )}
     >
       {children}
@@ -66,7 +67,7 @@ export function TaskHeading({
           </Link>
         )}
         <span className="fd-label text-accent">{eyebrow}</span>
-        <h1 className="m-0 font-display text-[30px] leading-[1.15] font-semibold tracking-[-0.01em] text-pretty [overflow-wrap:anywhere] sm:text-[36px]">
+        <h1 className="m-0 text-pretty [overflow-wrap:anywhere] fd-content-title">
           {title}
         </h1>
         {children && (
@@ -111,7 +112,10 @@ export function TagPicker({
   disabled?: boolean;
 }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" disabled={disabled}>
+    <fieldset
+      className="m-0 flex flex-col gap-2 border-0 p-0"
+      disabled={disabled}
+    >
       <legend className={cn(CAPTION, "mb-2 p-0")}>Etiquetas</legend>
       <div className="flex flex-wrap gap-2">
         {TASK_TAGS.map((tag) => {
@@ -177,8 +181,8 @@ export function DescriptionEditor({
         labelledBy={labelId}
       />
       <span className="text-[11px] text-muted">
-        Markdown: listas, casillas, enlaces y bloques de código. ⌘/Ctrl +
-        clic abre un enlace. Pega o arrastra una captura (hasta 2 MB).
+        Markdown: listas, casillas, enlaces y bloques de código. ⌘/Ctrl + clic
+        abre un enlace. Pega o arrastra una captura (hasta 2 MB).
       </span>
     </div>
   );

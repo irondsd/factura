@@ -61,8 +61,7 @@ const fechaCorta = new Intl.DateTimeFormat("es-AR", {
   year: "numeric",
   timeZone: "UTC",
 });
-const fecha = (iso: string) =>
-  fechaCorta.format(new Date(`${iso}T00:00:00Z`));
+const fecha = (iso: string) => fechaCorta.format(new Date(`${iso}T00:00:00Z`));
 
 const mesCorto = new Intl.DateTimeFormat("es-AR", {
   month: "short",
@@ -96,7 +95,10 @@ function indiceUsado(detalle: Detalle): string {
   return `ICL ${valor(detalle.desde.valor)} → ${valor(detalle.hasta.valor)}`;
 }
 
-function mensajeError(resultado: Extract<Resultado, { ok: false }>, indice: Indice) {
+function mensajeError(
+  resultado: Extract<Resultado, { ok: false }>,
+  indice: Indice,
+) {
   switch (resultado.error) {
     case "monto":
       return "Ingresá el alquiler con el que empezó el contrato.";
@@ -159,7 +161,7 @@ export function CalculadoraAlquiler() {
         <p className="font-mono text-micro uppercase tracking-label-wide text-muted">
           Calculadora de alquiler
         </p>
-        <p className="mt-1 font-mono text-xs leading-[1.6] text-muted opacity-85">
+        <p className="mt-1 font-prose text-xs leading-[1.6] text-muted opacity-85">
           Cuánto pagás después de cada ajuste por ICL o por IPC, con los índices
           oficiales publicados.
         </p>
@@ -188,9 +190,7 @@ export function CalculadoraAlquiler() {
           />
         </Field>
         <div className="flex flex-col gap-[5px]">
-          <span className={microLabel}>
-            Índice del contrato
-          </span>
+          <span className={microLabel}>Índice del contrato</span>
           <SegmentedControl
             label="Índice del contrato"
             size={38}
@@ -234,7 +234,9 @@ export function CalculadoraAlquiler() {
               value={desfaseIpc}
               onChange={(e) => setDesfaseIpc(Number(e.target.value) as 0 | 1)}
             >
-              <option value={0}>Los del período (abril usa enero a marzo)</option>
+              <option value={0}>
+                Los del período (abril usa enero a marzo)
+              </option>
               <option value={1}>
                 Un mes antes (abril usa diciembre a febrero)
               </option>
@@ -243,7 +245,10 @@ export function CalculadoraAlquiler() {
         )}
       </div>
 
-      <div aria-live="polite" className="mt-6 min-h-[1.6em] text-[15px] leading-[1.6]">
+      <div
+        aria-live="polite"
+        className="mt-6 min-h-[1.6em] text-[15px] leading-[1.6]"
+      >
         {!resultado.ok ? (
           <p className="text-muted">{mensajeError(resultado, indice)}</p>
         ) : actual?.monto != null ? (

@@ -41,7 +41,7 @@ export function Metodologia({ value }: { value?: MethodologyMetadata }) {
     >
       <h2
         id={`${METHODOLOGY_SECTION.id}-title`}
-        className="group font-display font-semibold text-[28px] sm:text-[32px] tracking-[-0.02em] leading-[1.15] mt-0 mb-5"
+        className="group font-display font-medium text-[28px] sm:text-[32px] tracking-[-0.02em] leading-[1.15] mt-0 mb-5"
       >
         {METHODOLOGY_SECTION.text}
         <HeadingLink id={METHODOLOGY_SECTION.id} />
@@ -68,7 +68,7 @@ export function Metodologia({ value }: { value?: MethodologyMetadata }) {
             >
               {label}
             </dt>
-            <dd className="m-0 font-mono text-[13px] leading-[1.65] text-pretty">
+            <dd className="m-0 font-prose text-[13px] leading-[1.65] text-pretty">
               {text}
             </dd>
           </div>

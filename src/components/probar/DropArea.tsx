@@ -45,7 +45,7 @@ export function DropArea({
     <div className="flex flex-col gap-6">
       <div
         className={cn(
-          "flex flex-col items-center gap-2.5 border-2 border-dashed bg-card/55 px-8 py-10 text-center transition-colors sm:py-14",
+          "fd-paper-stage flex flex-col items-center gap-2.5 border-2 border-dashed px-8 py-10 text-center transition-colors sm:py-14",
           dragging ? "border-accent bg-card" : "border-line",
           busy && "opacity-60",
         )}
@@ -57,7 +57,7 @@ export function DropArea({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex cursor-pointer flex-col items-center gap-2.5 outline-none"
+          className="flex cursor-pointer flex-col items-center gap-2.5 rounded-md"
         >
           <span className="font-display text-2xl leading-none sm:text-[28px]">
             {p.dropTitle}
@@ -91,10 +91,10 @@ export function DropArea({
         }}
       />
 
-      <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+      <div className="grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2">
         <div className="flex flex-col gap-2 bg-card px-5 py-4">
           <span className={microLabel}>{p.retentionTextTitle}</span>
-          <p className="font-mono text-[13px] leading-[1.6] text-ink">
+          <p className="font-prose text-[13px] leading-[1.6] text-ink">
             {p.retentionTextBody}
           </p>
         </div>

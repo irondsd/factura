@@ -62,7 +62,7 @@ export function CollapsibleField({
         aria-controls={`${id}-body`}
         onClick={() => setOpen((current) => !current)}
         className={cn(
-          "flex w-full cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 mb-1.5 text-left font-mono text-micro uppercase tracking-label-wide transition-colors hover:text-accent",
+          "flex w-full cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 mb-1.5 text-left font-prose text-xs transition-colors hover:text-accent",
           invalid ? "text-[var(--vendor-ochre)]" : "text-muted",
         )}
       >
@@ -100,7 +100,7 @@ export function CollapsibleField({
       >
         {children}
         {help && (
-          <p className="font-mono text-[12px] leading-[1.6] text-muted mt-1.5 mb-0">
+          <p className="font-prose text-[12px] leading-[1.6] text-muted mt-1.5 mb-0">
             {help}
           </p>
         )}

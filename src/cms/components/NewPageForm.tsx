@@ -145,7 +145,7 @@ export function NewPageForm({
           }}
           className={inputClass}
         />
-        <p className="font-mono text-[12px] text-muted mt-1.5 mb-0">
+        <p className="font-prose text-[12px] text-muted mt-1.5 mb-0">
           {publicSectionPath(section.id)}/{fullSlug || "…"}
         </p>
       </Field>
@@ -173,13 +173,13 @@ export function NewPageForm({
       {error && (
         <p
           role="alert"
-          className="border-l-2 border-[var(--vendor-ochre)] pl-4 py-2 font-mono text-[13px] leading-[1.6] text-ink mb-5"
+          className="border-l-2 border-[var(--vendor-ochre)] pl-4 py-2 font-prose text-[13px] leading-[1.6] text-ink mb-5"
         >
           {error}
         </p>
       )}
 
-      <p className="font-mono text-[12px] leading-[1.6] text-muted mb-5">
+      <p className="font-prose text-[12px] leading-[1.6] text-muted mb-5">
         Se crea como borrador: no se ve en el sitio público hasta que la
         publiques.
       </p>
@@ -187,7 +187,7 @@ export function NewPageForm({
       <button
         type="submit"
         disabled={busy || !title || !slug}
-        className="inline-flex items-center justify-center gap-2 border border-accent bg-accent px-4 py-2 font-mono text-micro uppercase tracking-label-wide text-paper disabled:opacity-50"
+        className="inline-flex items-center justify-center gap-2 border border-accent-text bg-accent-text px-4 py-2 font-prose text-xs text-paper disabled:opacity-50 rounded-md"
       >
         <CmsIcon name="add" size="sm" />
         {busy ? "Creando…" : "Crear borrador"}
@@ -207,14 +207,14 @@ function Field({
 }) {
   return (
     <div className="mb-6">
-      <label className="block font-mono text-micro uppercase tracking-label-wide text-muted mb-1.5">
+      <label className="block font-prose text-xs text-muted mb-1.5">
         {label}
         <span className="text-accent ml-1" aria-hidden="true">
           *
         </span>
       </label>
       {children}
-      <p className="font-mono text-[12px] leading-[1.6] text-muted mt-1.5 mb-0">
+      <p className="font-prose text-[12px] leading-[1.6] text-muted mt-1.5 mb-0">
         {help}
       </p>
     </div>

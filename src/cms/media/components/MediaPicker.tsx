@@ -127,14 +127,14 @@ export function MediaPicker({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="font-mono text-micro uppercase tracking-label-wide text-muted"
+              className="font-prose text-xs text-muted"
             >
               Cerrar
             </button>
           </div>
 
           {items.length === 0 ? (
-            <p className="mt-3 font-mono text-[12px] text-muted">
+            <p className="mt-3 font-prose text-[12px] text-muted">
               {pending
                 ? "Buscando…"
                 : "No hay imágenes. Súbelas en /cms/media primero."}

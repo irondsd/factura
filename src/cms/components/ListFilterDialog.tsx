@@ -243,7 +243,7 @@ function FilterForm({
             type="button"
             onClick={() => setDraft(clearedCmsFilters(draft))}
             disabled={pending || countActiveCmsFilters(draft) === 0}
-            className="cursor-pointer border border-dashed border-line px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className="cursor-pointer border border-dashed border-line px-3 py-2 font-prose text-xs text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45 rounded-md"
           >
             Limpiar
           </button>
@@ -327,7 +327,7 @@ function FilterField({
       </span>
       {children(labelId)}
       {help && (
-        <p className="mt-1 mb-0 font-mono text-[12px] leading-[1.5] text-muted">
+        <p className="mt-1 mb-0 font-prose text-[12px] leading-[1.5] text-muted">
           {help}
         </p>
       )}

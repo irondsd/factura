@@ -49,7 +49,7 @@ export function DataFigure({
             {header.title}
           </h3>
           {header.subtitle && (
-            <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+            <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
               {header.subtitle}
             </p>
           )}
@@ -59,13 +59,13 @@ export function DataFigure({
       {children}
 
       {caption && (
-        <figcaption className="font-mono text-xs text-muted mt-4 leading-[1.6]">
+        <figcaption className="font-prose text-xs text-muted mt-4 leading-[1.6]">
           {caption}
         </figcaption>
       )}
 
       {note && (
-        <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+        <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
           {note}
         </p>
       )}

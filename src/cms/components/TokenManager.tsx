@@ -47,7 +47,7 @@ export function TokenManager({ initial }: { initial: CmsApiTokenSummary[] }) {
     <>
       {fresh && (
         <section className="mb-6 border border-accent bg-card p-4">
-          <p className="font-mono text-micro uppercase tracking-label-wide text-accent">
+          <p className="font-mono text-micro uppercase tracking-label-wide text-accent-text">
             Cópialo ahora: no volverá a mostrarse
           </p>
           <code className="mt-3 block break-all font-mono text-[13px]">
@@ -68,7 +68,7 @@ export function TokenManager({ initial }: { initial: CmsApiTokenSummary[] }) {
           if (name.trim()) create();
         }}
       >
-        <label className="flex-1 font-mono text-micro uppercase tracking-label-wide text-muted">
+        <label className="flex-1 font-prose text-xs text-muted">
           Nombre
           <input
             className="mt-1 w-full border border-line bg-paper px-3 py-2 text-ink"

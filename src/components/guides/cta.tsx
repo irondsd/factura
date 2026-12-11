@@ -85,12 +85,15 @@ function blankCopy(children: React.ReactNode): boolean {
  * with the rail running the full height of either. */
 export function TopCta({ children }: { children?: React.ReactNode }) {
   return (
-    <aside className="receipt-edge mt-7 flex gap-4 border border-accent bg-card px-6 pt-[22px] pb-[30px] sm:gap-6">
+    <aside className="fd-panel mt-7 flex gap-4 bg-paper-tint px-5 py-5 sm:gap-6 sm:px-6">
       {/* Decorative: the rail says "live", and a screen reader gets that from
           the copy and the link instead. */}
       <span
         aria-hidden
-        className={cn(styles.rail, "w-[3px] flex-none self-stretch bg-accent")}
+        className={cn(
+          styles.rail,
+          "w-[3px] flex-none self-stretch rounded-full bg-accent",
+        )}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -100,7 +103,7 @@ export function TopCta({ children }: { children?: React.ReactNode }) {
               button. `flex-wrap` because at 320px the pair is wider than the
               column once the rail and the padding are taken out. */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="bg-ok px-[7px] py-[3px] font-mono text-[9.5px] tracking-label text-card uppercase">
+            <span className="rounded-sm bg-card px-2 py-1 font-prose text-xs text-ink">
               Gratis
             </span>
             <span className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
@@ -110,7 +113,7 @@ export function TopCta({ children }: { children?: React.ReactNode }) {
           {/* `text-pretty` because the copy is one or two lines at the
               article's column width, and the second line is otherwise a
               two-word orphan. */}
-          <p className="m-0 font-mono text-[14px] leading-[1.55] text-pretty text-ink">
+          <p className="m-0 font-prose text-[14px] leading-[1.55] text-pretty text-ink">
             {blankCopy(children) ? DEFAULT_TOP_CTA : children}
           </p>
         </div>
@@ -156,8 +159,8 @@ export function TopCta({ children }: { children?: React.ReactNode }) {
  * with ink on hover. */
 export function TopCtaOld({ children }: { children?: React.ReactNode }) {
   return (
-    <aside className="mt-7 flex flex-col gap-3 border border-line bg-card px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <p className="font-mono text-[13.5px] leading-[1.55] text-pretty text-ink/90 m-0">
+    <aside className="mt-7 flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 fd-panel">
+      <p className="font-prose text-[13.5px] leading-[1.55] text-pretty text-ink/90 m-0">
         {blankCopy(children) ? DEFAULT_TOP_CTA : children}
       </p>
       <Button
@@ -196,11 +199,11 @@ export function ClosingCta({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="my-10 border border-line bg-card px-5 py-7 sm:px-7">
+    <section className="my-10 px-5 py-7 sm:px-7 fd-panel">
       {/* Paired with the "Sin cuenta" eyebrow on <ProbarCta/>: the two blocks
           are the same offer at the two prices a reader can pay. */}
       <Eyebrow tone="accent">Con una cuenta</Eyebrow>
-      <h2 className="font-display font-semibold text-[24px] sm:text-[27px] tracking-[-0.02em] leading-[1.15] mt-3 mb-0">
+      <h2 className="font-display font-medium text-[24px] sm:text-[27px] tracking-[-0.02em] leading-[1.15] mt-3 mb-0">
         {title ?? "Tus facturas, ordenadas solas"}
       </h2>
       {/* A div, not a <p> — same reason as <ProbarCta/>: MDX gives block
@@ -249,12 +252,12 @@ export function ClosingCta({
  * on a laptop; two sentences and a button is what the space can afford. */
 export function AsideCta() {
   return (
-    <aside className="border border-line bg-card px-3.5 py-3.5">
+    <aside className="px-3.5 py-3.5 fd-panel">
       <Eyebrow tone="accent">Con una cuenta</Eyebrow>
       <p className="font-display font-semibold text-[17px] leading-[1.2] tracking-tight text-ink mt-1.5 mb-0">
         Tu propia serie
       </p>
-      <p className="font-mono text-[12.5px] leading-[1.5] text-muted mt-1.5 mb-0">
+      <p className="font-prose text-[12.5px] leading-[1.5] text-muted mt-1.5 mb-0">
         Sube tus boletas y se arma sola, mes a mes.
       </p>
       <Button
