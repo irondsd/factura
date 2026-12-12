@@ -113,7 +113,7 @@ export function ContentArticle({
             680px article, a 40px gutter and the 220px contents. Below that the
             aside renders nothing and this is the single column it always was. */}
         <div className="flex gap-10">
-          <article className="w-full min-w-0 max-w-[680px] pt-10 pb-16">
+          <article className="w-full min-w-0 max-w-[680px] pt-8 pb-14">
             <Breadcrumbs
               className="mb-7"
               items={[
@@ -192,7 +192,7 @@ export function ContentArticle({
               label={section.tocLabel}
             />
 
-            <div className="mt-8 border-t border-line pt-2">{children}</div>
+            <div className="mt-6 border-t border-line pt-2">{children}</div>
 
             <LocationLinks
               locations={locations}

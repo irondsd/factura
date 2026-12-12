@@ -57,7 +57,7 @@ export function MediaPicker({
   return (
     <div aria-describedby={describedBy}>
       {selected ? (
-        <div className="flex items-start gap-3 border border-line bg-card p-2">
+        <div className="rounded-md flex items-start gap-3 border border-line bg-card p-2">
           <span className="block h-[54px] w-[96px] shrink-0 overflow-hidden bg-paper">
             {selected.src && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -105,14 +105,14 @@ export function MediaPicker({
             setOpen(true);
             load("");
           }}
-          className="w-full border border-dashed border-line px-3 py-4 font-mono text-[13px] text-muted hover:border-accent hover:text-accent"
+          className="rounded-md w-full border border-dashed border-line px-3 py-4 font-mono text-[13px] text-muted hover:border-accent hover:text-accent"
         >
           {value && pending ? "Cargando…" : "Elegir de la biblioteca"}
         </button>
       )}
 
       {open && (
-        <div className="mt-2 border border-line bg-card p-3">
+        <div className="rounded-md mt-2 border border-line bg-card p-3">
           <div className="flex gap-2">
             <input
               autoFocus
@@ -122,7 +122,7 @@ export function MediaPicker({
                 load(event.target.value);
               }}
               placeholder="Buscar imágenes"
-              className="flex-1 border border-line bg-paper px-2 py-1.5 font-mono text-[13px]"
+              className="rounded-md flex-1 border border-line bg-paper px-2 py-1.5 font-mono text-[13px]"
             />
             <button
               type="button"
@@ -151,7 +151,7 @@ export function MediaPicker({
                       onAssetChange?.(asset);
                       setOpen(false);
                     }}
-                    className="block w-full border border-line hover:border-accent"
+                    className="rounded-md block w-full border border-line hover:border-accent"
                     title={asset.displayName}
                   >
                     <span className="flex aspect-[16/9] items-center justify-center overflow-hidden bg-paper">

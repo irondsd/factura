@@ -843,7 +843,7 @@ export function PageEditor({
       )}
 
       {status === "published" && (
-        <p className="border border-line bg-card px-4 py-3 font-prose text-[12px] leading-[1.6] text-muted mb-6">
+        <p className="rounded-md border border-line bg-card px-4 py-3 font-prose text-[12px] leading-[1.6] text-muted mb-6">
           Esta página está publicada. Lo que guardas acá es un borrador privado:
           el sitio público sigue mostrando la última versión publicada hasta que
           pulses «Publicar».
@@ -1185,7 +1185,7 @@ function PreviewPane({ src, dirty }: { src: string; dirty: boolean }) {
       <iframe
         src={src}
         title="Vista previa de la página guardada"
-        className="w-full h-[70vh] border border-line bg-paper"
+        className="rounded-md w-full h-[70vh] border border-line bg-paper"
       />
     </div>
   );
@@ -1498,7 +1498,7 @@ function RenamePanel({
             onChange={(event) => setSegment(event.target.value)}
             autoComplete="off"
             spellCheck={false}
-            className="w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
+            className="rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
           />
 
           <p className="font-prose text-[12px] leading-[1.6] text-muted mt-3 mb-0">
@@ -1621,7 +1621,7 @@ function DeletePanel({
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
             autoComplete="off"
-            className="w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
+            className="rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
           />
           <ReferencesWarning
             pageId={pageId}
@@ -1692,7 +1692,7 @@ function ConflictNotice({ body }: { body: string }) {
         readOnly
         value={body}
         aria-label="Tu versión sin guardar, para copiar"
-        className="w-full h-40 border border-line bg-paper p-3 font-mono text-[12px] text-ink"
+        className="rounded-md w-full h-40 border border-line bg-paper p-3 font-mono text-[12px] text-ink"
       />
       <button
         type="button"

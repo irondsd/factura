@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 // The card every statistics and research figure is drawn on.
 //
 // 61 of the 62 figures in `estadisticas/`, `investigaciones/` and `maps/` open
-// with the same `<figure className="fd-card my-8 px-5 pt-5 pb-4">`, and close
+// with the same `<figure className="fd-card my-7 px-4 pt-4 pb-3.5">`, and close
 // with the same two paragraphs of small print in the same two class strings.
 // This is that, named.
 //
@@ -42,9 +42,9 @@ export function DataFigure({
   children: ReactNode;
 }) {
   return (
-    <figure className={className ?? "fd-card my-8 px-5 pt-5 pb-4"}>
+    <figure className={className ?? "fd-card my-7 px-4 pt-4 pb-3.5"}>
       {header && (
-        <div className="mb-4">
+        <div className="mb-3">
           <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
             {header.title}
           </h3>

@@ -50,7 +50,7 @@ export function FinancialChart({
   const y = (value: number) => 24 + ((high - value) / span) * 204;
   const ticks = [high, high - span / 2, low];
   return (
-    <figure className="my-8 min-w-0 border border-line bg-paper p-4 sm:p-6">
+    <figure className="rounded-panel my-8 min-w-0 border border-line bg-paper p-4 sm:p-6">
       <figcaption>
         <h3 className="mt-0 mb-2 text-xl text-ink">{chart.title}</h3>
         <p className="m-0 text-sm text-muted">
@@ -266,7 +266,7 @@ export function IndicadoresFinancieros({
                 type="button"
                 aria-pressed={currency === unit}
                 onClick={() => setCurrency(unit)}
-                className={`min-h-11 cursor-pointer border border-ink px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${currency === unit ? "bg-ink text-paper" : "bg-paper text-ink"}`}
+                className={`rounded-md min-h-11 cursor-pointer border border-ink px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${currency === unit ? "bg-ink text-paper" : "bg-paper text-ink"}`}
               >
                 {unit === "ARS" ? "Pesos (ARS)" : "Dólares (USD)"}
               </button>

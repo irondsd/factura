@@ -212,7 +212,7 @@ export function CampaignForm() {
             ref={errorSummary}
             role="alert"
             tabIndex={-1}
-            className="mb-5 border border-accent bg-card p-4 font-mono text-[13px] leading-relaxed focus:outline-accent"
+            className="rounded-md mb-5 border border-accent bg-card p-4 font-mono text-[13px] leading-relaxed focus:outline-accent"
           >
             <p className="m-0">{error}</p>
             {Object.entries(errors).length > 0 && (
@@ -292,7 +292,7 @@ export function CampaignForm() {
                 <div
                   key={index}
                   id={`campaign-${prefix}`}
-                  className="grid min-w-0 gap-4 border border-line bg-paper p-4"
+                  className="rounded-md grid min-w-0 gap-4 border border-line bg-paper p-4"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="m-0 mr-auto font-display text-[18px] font-medium">
@@ -466,7 +466,7 @@ export function CampaignForm() {
         {sent !== null && (
           <p
             role="status"
-            className="mb-5 border border-line bg-card p-4 font-prose text-[13px] leading-relaxed"
+            className="rounded-md mb-5 border border-line bg-card p-4 font-prose text-[13px] leading-relaxed"
           >
             Resend aceptó {sent} {sent === 1 ? "correo" : "correos"}. La entrega
             final depende del proveedor del destinatario. Edita el formulario
@@ -502,7 +502,7 @@ export function CampaignForm() {
         className="min-w-0 lg:sticky lg:top-6 lg:self-start"
         aria-label="Vista previa del correo"
       >
-        <div className="border border-line bg-card p-5">
+        <div className="rounded-md border border-line bg-card p-5">
           <h2 className="m-0 font-display text-[22px] font-medium">
             Vista previa
           </h2>
@@ -526,7 +526,7 @@ export function CampaignForm() {
                 srcDoc={preview.html}
                 sandbox=""
                 referrerPolicy="no-referrer"
-                className="h-[720px] w-full border border-line bg-paper"
+                className="rounded-md h-[720px] w-full border border-line bg-paper"
               />
             </>
           ) : (
@@ -568,7 +568,7 @@ function BlockButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-11 items-center justify-center border border-line text-muted hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-35"
+      className="rounded-md flex size-11 items-center justify-center border border-line text-muted hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-35"
     >
       <CmsIcon name={icon} />
     </button>

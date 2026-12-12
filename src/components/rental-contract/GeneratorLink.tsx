@@ -23,7 +23,7 @@ export function GeneratorLink({ slug }: { slug: string }) {
       </p>
       <Link
         href={contractPath(type)}
-        className="inline-block border border-accent bg-accent px-4 py-2 font-mono text-[13px] text-white no-underline hover:bg-ink hover:border-ink"
+        className="rounded-md inline-block border border-accent bg-accent px-4 py-2 font-mono text-[13px] text-white no-underline hover:bg-ink hover:border-ink"
       >
         Crear contrato {type === "vivienda" ? "de vivienda" : "comercial"}
       </Link>

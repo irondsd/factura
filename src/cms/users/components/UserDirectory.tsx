@@ -43,7 +43,7 @@ export function UserDirectory({
 
   return (
     <>
-      <dl className="mt-8 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+      <dl className="rounded-md mt-8 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
         <Metric label="Cuentas" value={metrics.totalUsers} detail="en total" />
         <Metric
           label="Nuevas"
@@ -82,7 +82,7 @@ export function UserDirectory({
               type="search"
               defaultValue={query.search ?? ""}
               maxLength={120}
-              className="min-h-11 min-w-0 flex-1 border border-line bg-paper px-3 font-mono text-[13px] text-ink outline-none placeholder:text-muted/70 focus:border-accent"
+              className="rounded-md min-h-11 min-w-0 flex-1 border border-line bg-paper px-3 font-mono text-[13px] text-ink outline-none placeholder:text-muted/70 focus:border-accent"
               placeholder="ana@ejemplo.com"
             />
             <button

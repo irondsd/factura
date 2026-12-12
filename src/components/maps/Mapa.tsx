@@ -456,7 +456,7 @@ export function Mapa({
             // a 58 px column — and that squeezed width then fed back into the
             // clamp below, pinning it there. Sized by its content instead,
             // capped, and only then positioned.
-            className="pointer-events-none absolute z-10 w-max max-w-[15rem] -translate-x-1/2 -translate-y-full border border-line bg-card px-2 py-1 font-mono text-[11px] leading-snug shadow-pop"
+            className="rounded-md pointer-events-none absolute z-10 w-max max-w-[15rem] -translate-x-1/2 -translate-y-full border border-line bg-card px-2 py-1 font-mono text-[11px] leading-snug shadow-pop"
             style={{
               left: clamp(
                 pointer.x,

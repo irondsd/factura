@@ -139,7 +139,7 @@ function ChartTooltip({
   const row = active ? payload?.[0]?.payload : undefined;
   if (!row) return null;
   return (
-    <div className="bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[210px]">
+    <div className="rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[210px]">
       <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
         {row.title}
       </div>
@@ -313,7 +313,7 @@ function MultiTooltip({
   if (rows.length === 0) return null;
 
   return (
-    <div className="bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[220px]">
+    <div className="rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[220px]">
       <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
         {row.title} · variación interanual
       </div>

@@ -208,20 +208,23 @@
     background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 15px 15px;
   }
+  .fd-media {
+    @apply rounded-md border border-line;
+  }
   .fd-tinted-panel {
     @apply rounded-panel border border-line bg-paper-tint;
   }
   .fd-content-title {
     @apply font-display font-medium text-ink text-balance;
-    font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+    font-size: clamp(1.95rem, 3.7vw, 2.85rem);
     line-height: 1.05;
     letter-spacing: -0.045em;
   }
   .fd-lede {
-    @apply max-w-[66ch] font-prose text-base leading-relaxed text-muted text-pretty;
+    @apply max-w-[70ch] font-prose text-[15px] leading-relaxed text-muted text-pretty;
   }
   .fd-prose {
-    @apply font-prose text-base leading-[1.75] text-ink/90;
+    @apply font-prose text-[15px] leading-[1.7] text-ink/90;
   }
   .fd-control {
     @apply box-border rounded-md border border-line bg-card px-3 py-2 font-prose text-sm font-normal text-ink;
@@ -419,33 +422,6 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
-}
-
-/* Torn-receipt zigzag along the bottom edge */
-.receipt-edge,
-.receipt-edge-sm {
-  --zz: 11px;
-  --receipt-tear: conic-gradient(
-      from -45deg at bottom,
-      #0000,
-      #000 1deg 89deg,
-      #0000 90deg
-    )
-    50% / var(--zz) 100%;
-}
-.receipt-edge {
-  -webkit-mask: var(--receipt-tear);
-  mask: var(--receipt-tear);
-}
-
-/* The same tear, but only from the `sm` breakpoint up. For a surface that is a
-   receipt popover on a desktop and a flush bottom sheet on a phone — a torn
-   edge along the bottom of the screen would just leak the page through. */
-@media (min-width: 40rem) {
-  .receipt-edge-sm {
-    -webkit-mask: var(--receipt-tear);
-    mask: var(--receipt-tear);
-  }
 }
 
 /* Ledger ruling behind extracted text.

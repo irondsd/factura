@@ -46,7 +46,7 @@ export function TokenManager({ initial }: { initial: CmsApiTokenSummary[] }) {
   return (
     <>
       {fresh && (
-        <section className="mb-6 border border-accent bg-card p-4">
+        <section className="rounded-panel mb-6 border border-accent bg-card p-4">
           <p className="font-mono text-micro uppercase tracking-label-wide text-accent-text">
             Cópialo ahora: no volverá a mostrarse
           </p>
@@ -71,14 +71,14 @@ export function TokenManager({ initial }: { initial: CmsApiTokenSummary[] }) {
         <label className="flex-1 font-prose text-xs text-muted">
           Nombre
           <input
-            className="mt-1 w-full border border-line bg-paper px-3 py-2 text-ink"
+            className="rounded-md mt-1 w-full border border-line bg-paper px-3 py-2 text-ink"
             value={name}
             maxLength={60}
             onChange={(event) => setName(event.target.value)}
           />
         </label>
         <button
-          className="self-end border border-ink bg-ink px-4 py-2 font-mono text-micro text-paper disabled:opacity-50"
+          className="rounded-md self-end border border-ink bg-ink px-4 py-2 font-mono text-micro text-paper disabled:opacity-50"
           disabled={!name.trim() || pending}
         >
           Crear token
@@ -94,7 +94,10 @@ export function TokenManager({ initial }: { initial: CmsApiTokenSummary[] }) {
               ? "Vencido"
               : null;
           return (
-            <li key={token.id} className="border border-line bg-card p-4">
+            <li
+              key={token.id}
+              className="rounded-md border border-line bg-card p-4"
+            >
               <div className="flex items-center gap-3">
                 <strong className="font-display">{token.name}</strong>
                 {state ? (

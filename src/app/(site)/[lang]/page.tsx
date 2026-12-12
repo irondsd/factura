@@ -24,9 +24,9 @@ import { cn } from "@/lib/cn";
 import { demoOverview } from "@/lib/demo/fixtures";
 import { formatMoney, formatMonth } from "@/lib/format";
 
-const SECTION = cn(WIDE_SHELL, "py-12 sm:py-16 lg:py-20");
+const SECTION = cn(WIDE_SHELL, "py-10 sm:py-12 lg:py-16");
 const SECTION_HEADING =
-  "font-display text-[clamp(1.9rem,4vw,3.4rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance";
+  "font-display text-[clamp(1.7rem,3.5vw,2.8rem)] leading-[1.1] font-medium tracking-[-0.035em] text-balance";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -73,17 +73,17 @@ export default async function LandingPage({ params }: Props) {
         <section
           className={cn(
             WIDE_SHELL,
-            "grid items-center gap-8 py-12 md:grid-cols-[0.93fr_1.07fr] md:gap-10 lg:gap-16 lg:py-[clamp(74px,6.5vw,100px)]",
+            "grid items-center gap-8 py-12 md:grid-cols-[0.93fr_1.07fr] md:gap-10 lg:gap-16 lg:py-[clamp(56px,5vw,76px)]",
           )}
         >
           <div className="min-w-0">
             <p className="mb-4 font-prose text-xs text-accent-text">
               {l.hero.eyebrow}
             </p>
-            <h1 className="max-w-[11ch] font-display text-[clamp(3rem,6.7vw,6.1rem)] leading-[0.99] font-medium tracking-[-0.055em] text-balance">
+            <h1 className="max-w-[11ch] font-display text-[clamp(2.65rem,5.75vw,5.1rem)] leading-[0.99] font-medium tracking-[-0.055em] text-balance">
               {l.hero.title}
             </h1>
-            <p className="mt-5 max-w-[39ch] text-[clamp(1.04rem,1.65vw,1.25rem)] leading-relaxed text-pretty text-ink-secondary">
+            <p className="mt-5 max-w-[39ch] text-[clamp(1rem,1.4vw,1.125rem)] leading-relaxed text-pretty text-ink-secondary">
               {l.hero.body}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -144,7 +144,7 @@ export default async function LandingPage({ params }: Props) {
 
         <TrustBlock
           locale={locale}
-          className={cn(WIDE_SHELL, "mb-12 sm:mb-16 lg:mb-20")}
+          className={cn(WIDE_SHELL, "mb-10 sm:mb-12 lg:mb-16")}
         />
 
         <div className="border-y border-line bg-paper-tint">

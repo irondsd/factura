@@ -51,7 +51,7 @@ const tickStyle = {
 } as const;
 
 const card =
-  "bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
+  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 /** Year from `YYYY-MM`; the month belongs in the tooltip. */
 const yearOf = (period: string) => period.slice(0, 4);

@@ -111,7 +111,7 @@ export async function SectionArticle({
         <div className="flex gap-10">
           {/* Wider than a guide's 680px: these pages are mostly figures, and a
               chart with seventy-eight columns wants every pixel it can get. */}
-          <article className="w-full min-w-0 max-w-[760px] pt-10 pb-16">
+          <article className="w-full min-w-0 max-w-[760px] pt-8 pb-14">
             <Breadcrumbs
               className="mb-7"
               items={[
@@ -177,7 +177,7 @@ export async function SectionArticle({
 
             <TocInline headings={headings} label="En esta página" />
 
-            <div className="mt-8 border-t border-line pt-2">
+            <div className="mt-6 border-t border-line pt-2">
               {/* Bound here rather than in mdx-components.tsx: the global map
                   can't know which page is rendering, so the route injects the
                   resolved content and the MDX just places a bare tag where the

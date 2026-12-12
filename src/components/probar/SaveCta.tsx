@@ -23,7 +23,7 @@ export function SaveCta({
   const p = t;
 
   return (
-    <div className="receipt-edge flex flex-col gap-4 border border-line bg-card px-5 pt-6 pb-11 sm:flex-row sm:items-center sm:gap-6">
+    <div className="rounded-panel flex flex-col gap-4 border border-line bg-card px-5 pt-6 pb-11 sm:flex-row sm:items-center sm:gap-6">
       <div className="flex flex-1 flex-col gap-1.5">
         <h2 className="font-display text-xl leading-tight sm:text-2xl">
           {interpolate(p.saveTitle, { count })}

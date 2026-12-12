@@ -503,7 +503,7 @@ function NewTaskDialog({
         aria-labelledby="new-task-title"
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="receipt-edge box-border flex w-full max-w-[640px] flex-col gap-[22px] border border-line bg-card px-5 pt-6 pb-11 shadow-receipt outline-none sm:px-7 sm:pt-7"
+        className="rounded-panel box-border flex w-full max-w-[640px] flex-col gap-[22px] border border-line bg-card px-5 pt-6 pb-11 shadow-receipt outline-none sm:px-7 sm:pt-7"
       >
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-1.5">

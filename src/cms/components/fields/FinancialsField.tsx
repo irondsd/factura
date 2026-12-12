@@ -95,7 +95,7 @@ export function FinancialsInput({
         Mostrar equivalentes en USD (importes originales en millones de ARS)
       </label>
       {value?.usdConversion && (
-        <fieldset className="min-w-0 space-y-3 border border-line p-3">
+        <fieldset className="rounded-panel min-w-0 space-y-3 border border-line p-3">
           <legend className="px-1 text-sm">Conversión a USD</legend>
           <label className="grid gap-1 text-sm">
             Método y límites de comparación
@@ -205,7 +205,7 @@ export function FinancialsInput({
       {charts.map((chart, index) => (
         <fieldset
           key={index}
-          className="min-w-0 space-y-3 border border-line p-3"
+          className="rounded-panel min-w-0 space-y-3 border border-line p-3"
         >
           <legend className="px-1 text-sm">Gráfico {index + 1}</legend>
           <RemoveEntry

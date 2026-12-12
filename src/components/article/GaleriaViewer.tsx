@@ -80,7 +80,7 @@ export function GaleriaViewer({
               }`}
               className="group flex w-full cursor-zoom-in flex-col gap-2 text-left"
             >
-              <span className="relative block aspect-4/3 w-full overflow-hidden border border-line bg-card transition-colors group-hover:border-accent">
+              <span className="rounded-md relative block aspect-4/3 w-full overflow-hidden border border-line bg-card transition-colors group-hover:border-accent">
                 <Image
                   src={image.src}
                   alt={image.alt}
@@ -429,7 +429,7 @@ function Lightbox({
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="flex h-11 w-11 items-center justify-center border border-line bg-card font-mono text-[15px] text-muted transition-colors hover:border-accent hover:text-accent"
+          className="rounded-md flex h-11 w-11 items-center justify-center border border-line bg-card font-mono text-[15px] text-muted transition-colors hover:border-accent hover:text-accent"
         >
           ✕
         </button>
@@ -564,7 +564,7 @@ function Arrow({
       aria-label={label}
       className={cn(
         "absolute top-1/2 z-10 flex h-12 w-9 -translate-y-1/2 items-center justify-center",
-        "border border-line bg-card font-mono text-[22px] leading-none text-muted",
+        "rounded-md border border-line bg-card font-mono text-[22px] leading-none text-muted",
         "transition-colors hover:border-accent hover:text-accent sm:w-12",
         side === "left" ? "right-full mr-2 sm:mr-3" : "left-full ml-2 sm:ml-3",
       )}

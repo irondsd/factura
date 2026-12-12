@@ -163,7 +163,7 @@ export function LocationsField({
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-30 mt-1 max-h-60 w-full list-none overflow-auto border border-line bg-paper p-1 shadow-lg"
+          className="rounded-md absolute z-30 mt-1 max-h-60 w-full list-none overflow-auto border border-line bg-paper p-1 shadow-lg"
         >
           {suggestions.map((option, index) => (
             <li

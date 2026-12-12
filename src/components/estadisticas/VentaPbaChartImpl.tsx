@@ -42,7 +42,7 @@ const tickStyle = {
 } as const;
 
 const card =
-  "bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
+  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 export type SerieRow = {
   /** `YYYY-MM`, the join key. */

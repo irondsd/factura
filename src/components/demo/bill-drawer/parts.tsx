@@ -241,7 +241,7 @@ export function ExtractedFields({
   return (
     <div className="px-6 pb-1">
       <p className={cn(microLabel, "mb-1.5")}>{t.extractedFields}</p>
-      <div className="border border-line bg-paper">
+      <div className="rounded-md border border-line bg-paper">
         {entries.map(([k, v], i) => (
           <div
             key={k}
@@ -270,7 +270,7 @@ export function LabeledRow({
   return (
     <div className="px-6 pb-1">
       <p className={cn(microLabel, "mb-1.5")}>{label}</p>
-      <div className="flex items-center gap-2.5 border border-line py-2.5 px-3 bg-paper">
+      <div className="rounded-md flex items-center gap-2.5 border border-line py-2.5 px-3 bg-paper">
         {children}
       </div>
     </div>
@@ -320,7 +320,7 @@ export function ExtractedText({ text }: { text: string }) {
   return (
     <div className="pt-4 px-6 pb-1">
       <p className={cn(microLabel, "mb-1.5")}>{t.extractedText}</p>
-      <pre className="ruled font-mono text-[12.5px] whitespace-pre-wrap text-ink bg-paper border border-line pt-1 px-3 pb-2.5 max-h-[240px] overflow-y-auto">
+      <pre className="rounded-md ruled font-mono text-[12.5px] whitespace-pre-wrap text-ink bg-paper border border-line pt-1 px-3 pb-2.5 max-h-[240px] overflow-y-auto">
         {text}
       </pre>
     </div>

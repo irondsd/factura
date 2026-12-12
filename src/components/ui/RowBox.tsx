@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
  * by dashed hairlines. */
 export function RowBox({ rows }: { rows: [string, string][] }) {
   return (
-    <div className="border border-line bg-paper">
+    <div className="rounded-md border border-line bg-paper">
       {rows.map(([k, v], i) => (
         <div
           key={k}

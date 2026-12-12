@@ -76,7 +76,7 @@ export function DemoBillDrawer({
             {/* parser used — read-only in the demo */}
             <div className="pt-4 px-6 pb-1">
               <p className={cn(microLabel, "mb-1.5")}>{tb.parser}</p>
-              <div className="flex items-center gap-2.5 border border-line py-2.5 px-3 bg-paper">
+              <div className="rounded-md flex items-center gap-2.5 border border-line py-2.5 px-3 bg-paper">
                 <span className="font-mono text-xs flex-1">
                   {bill.parserKey ? (
                     <>

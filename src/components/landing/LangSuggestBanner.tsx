@@ -61,7 +61,7 @@ export function LangSuggestBanner() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-[320px] border border-line bg-card shadow-pop px-4 py-3">
+    <div className="rounded-md fixed bottom-4 right-4 z-50 max-w-[320px] border border-line bg-card shadow-pop px-4 py-3">
       <p className="font-prose text-xs text-ink leading-[1.5]">
         {t.suggestText}
       </p>

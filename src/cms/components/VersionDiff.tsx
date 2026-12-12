@@ -126,7 +126,7 @@ function BodyChanges({
       </h4>
       {/* Its own scroll container: a long code line must not push the whole
           editor sideways. */}
-      <div className="overflow-x-auto border border-line bg-card">
+      <div className="rounded-md overflow-x-auto border border-line bg-card">
         {hunks.map((hunk, index) => (
           <div key={index}>
             {hunk.skipped > 0 && (

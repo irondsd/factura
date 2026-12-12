@@ -139,7 +139,7 @@ function Card({ insight }: { insight: InsightCard }) {
   return (
     <Link
       href={insight.href}
-      className="group flex w-full flex-col border border-line bg-card px-5 pt-5 pb-4 text-ink no-underline transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none"
+      className="rounded-md group flex w-full flex-col border border-line bg-card px-5 pt-5 pb-4 text-ink no-underline transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none"
     >
       <span className="font-mono text-micro tracking-label text-muted uppercase">
         {formatContentDateShort(insightInstant(insight.date))}
@@ -152,7 +152,7 @@ function Card({ insight }: { insight: InsightCard }) {
       </p>
       <span className="mt-auto flex items-end justify-between gap-3 pt-6">
         {insight.category ? (
-          <span className="min-w-0 border border-line bg-paper px-2 py-1 font-mono text-[10.5px] leading-[1.4] tracking-label text-muted uppercase">
+          <span className="rounded-md min-w-0 border border-line bg-paper px-2 py-1 font-mono text-[10.5px] leading-[1.4] tracking-label text-muted uppercase">
             {insight.category}
           </span>
         ) : (
@@ -184,7 +184,7 @@ function ArrowButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex size-10 cursor-pointer items-center justify-center border border-line bg-card font-mono text-[15px] text-ink transition-colors",
+        "rounded-md flex size-10 cursor-pointer items-center justify-center border border-line bg-card font-mono text-[15px] text-ink transition-colors",
         "hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink",
       )}
     >

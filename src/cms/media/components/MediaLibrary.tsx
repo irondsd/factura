@@ -422,7 +422,7 @@ export function MediaLibrary({
         <button
           onClick={reconcile}
           disabled={pending}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-line px-2 py-1.5 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-50"
+          className="rounded-md mt-6 inline-flex w-full items-center justify-center gap-2 border border-line px-2 py-1.5 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-50"
           title="Vuelve a derivar el uso desde las páginas y compara el bucket con el catálogo"
         >
           <CmsIcon name="refresh" size="sm" />
@@ -438,7 +438,7 @@ export function MediaLibrary({
             onKeyDown={(event) => event.key === "Enter" && refresh()}
             onBlur={() => refresh()}
             placeholder="Buscar por nombre, archivo o texto alternativo"
-            className="min-w-[240px] flex-1 border border-line bg-card px-3 py-2 font-mono text-[13px]"
+            className="rounded-md min-w-[240px] flex-1 border border-line bg-card px-3 py-2 font-mono text-[13px]"
           />
           <button
             onClick={() => input.current?.click()}
@@ -461,7 +461,7 @@ export function MediaLibrary({
         </div>
 
         {notice && (
-          <p className="mb-4 border border-line bg-card px-3 py-2 font-prose text-[12px] text-muted">
+          <p className="rounded-md mb-4 border border-line bg-card px-3 py-2 font-prose text-[12px] text-muted">
             {notice}{" "}
             <button className="underline" onClick={() => setNotice(null)}>
               cerrar
@@ -521,7 +521,10 @@ export function MediaLibrary({
         ) : (
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {assets.map((asset) => (
-              <li key={asset.id} className="border border-line bg-card">
+              <li
+                key={asset.id}
+                className="rounded-md border border-line bg-card"
+              >
                 <Link
                   href={`/cms/media/${asset.id}`}
                   className="block no-underline text-ink"

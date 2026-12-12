@@ -73,7 +73,7 @@ export function ListFilterDialog({
         {active > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -right-1.5 -top-1.5 inline-flex size-4 items-center justify-center border border-accent bg-accent font-mono text-[10px] leading-none text-paper"
+            className="rounded-md absolute -right-1.5 -top-1.5 inline-flex size-4 items-center justify-center border border-accent bg-accent font-mono text-[10px] leading-none text-paper"
           >
             {active}
           </span>

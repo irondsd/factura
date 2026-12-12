@@ -133,7 +133,7 @@ export function EmbedFigureControls({
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="fixed inset-0 m-auto w-[min(620px,calc(100%-2rem))] max-w-none border border-line bg-card p-0 text-ink shadow-pop backdrop:bg-ink/45"
+        className="rounded-panel fixed inset-0 m-auto w-[min(620px,calc(100%-2rem))] max-w-none border border-line bg-card p-0 text-ink shadow-pop backdrop:bg-ink/45"
       >
         <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-5">
@@ -167,7 +167,7 @@ export function EmbedFigureControls({
           <label htmlFor={`${id}-code`} className="fd-label mt-5 block">
             Código de inserción
           </label>
-          <div className="mt-2 flex border border-line bg-paper focus-within:border-accent">
+          <div className="rounded-md mt-2 flex border border-line bg-paper focus-within:border-accent">
             <input
               ref={codeRef}
               id={`${id}-code`}

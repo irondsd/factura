@@ -77,7 +77,7 @@ export function BarriosSubestimadosComparador() {
         {ordered.map(({ candidate, score }, index) => (
           <div
             key={candidate.id}
-            className="border border-line bg-paper/35 p-4"
+            className="rounded-md border border-line bg-paper/35 p-4"
           >
             <div className="flex items-baseline justify-between gap-4">
               <div className="font-display text-[20px] font-semibold text-ink">

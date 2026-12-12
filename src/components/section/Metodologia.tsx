@@ -36,12 +36,12 @@ export function Metodologia({ value }: { value?: MethodologyMetadata }) {
   return (
     <section
       id={METHODOLOGY_SECTION.id}
-      className="my-12 scroll-mt-24"
+      className="my-9 scroll-mt-24"
       aria-labelledby={`${METHODOLOGY_SECTION.id}-title`}
     >
       <h2
         id={`${METHODOLOGY_SECTION.id}-title`}
-        className="group font-display font-medium text-[28px] sm:text-[32px] tracking-[-0.02em] leading-[1.15] mt-0 mb-5"
+        className="group font-display font-medium text-[25px] sm:text-[29px] tracking-[-0.02em] leading-[1.15] mt-0 mb-4"
       >
         {METHODOLOGY_SECTION.text}
         <HeadingLink id={METHODOLOGY_SECTION.id} />
@@ -51,12 +51,9 @@ export function Metodologia({ value }: { value?: MethodologyMetadata }) {
           1px gap, so a block of two rows and a block of five are separated by
           exactly the same rule — and a row can never end up with a doubled
           border because its neighbour was left out. */}
-      <dl className="m-0 flex flex-col gap-px border border-line bg-line">
+      <dl className="m-0 flex flex-col gap-px overflow-hidden rounded-panel border border-line bg-line">
         {entries.map(({ key, label, text }) => (
-          <div
-            key={key}
-            className="flex flex-col gap-[5px] bg-card px-[18px] py-[15px]"
-          >
+          <div key={key} className="flex flex-col gap-[5px] bg-card px-4 py-3">
             {/* Limitations in accent: it is the line that says what the page
                 does *not* support, and a reader who skims the block should
                 still catch it. */}

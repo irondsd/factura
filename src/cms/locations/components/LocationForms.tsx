@@ -278,7 +278,7 @@ function RetireSection({ location }: { location: ContentLocationWithUsage }) {
         la usa.
       </p>
       {blocked && (
-        <div className="mt-5 border border-line bg-card p-4">
+        <div className="rounded-md mt-5 border border-line bg-card p-4">
           <p className="m-0 font-mono text-[12px] tracking-label-wide text-[var(--vendor-ochre)] uppercase">
             En uso en {location.usageCount}{" "}
             {location.usageCount === 1 ? "página" : "páginas"}
@@ -461,9 +461,9 @@ function ActionError({ error }: { error: string | null }) {
 }
 
 const INPUT =
-  "w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+  "rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
 const PRIMARY =
-  "cursor-pointer border border-accent bg-accent px-3 py-2 font-mono text-micro tracking-label-wide text-paper uppercase transition-colors hover:border-ink hover:bg-ink disabled:cursor-not-allowed disabled:opacity-45";
+  "rounded-md cursor-pointer border border-accent bg-accent px-3 py-2 font-mono text-micro tracking-label-wide text-paper uppercase transition-colors hover:border-ink hover:bg-ink disabled:cursor-not-allowed disabled:opacity-45";
 const SECONDARY =
   "cursor-pointer border border-line px-3 py-2 font-mono text-micro tracking-label-wide text-ink uppercase transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-45";
 const DANGER =

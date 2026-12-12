@@ -22,9 +22,9 @@ const BARE_BASE =
 
 const BTN_SIZES = {
   sm: "min-h-8 px-3 py-1.5 text-xs",
-  md: "min-h-10 px-3.5 py-2 text-sm",
-  lg: "min-h-11 px-4 py-2.5 text-sm",
-  xl: "min-h-12 px-5 py-3 text-base",
+  md: "min-h-10 px-3 py-1.5 text-[13px]",
+  lg: "min-h-11 px-3.5 py-2 text-[13px] sm:min-h-10",
+  xl: "min-h-11 px-4 py-2 text-sm",
 } as const;
 
 export type ButtonSize = keyof typeof BTN_SIZES;

@@ -15,7 +15,7 @@ export function ReceiptGeneratorLink({ slug }: { slug: string }) {
       </p>
       <Link
         href={RECEIPT_PATH}
-        className="inline-flex min-h-11 items-center border border-accent bg-accent px-4 py-2 font-mono text-[13px] text-white no-underline hover:bg-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="rounded-md inline-flex min-h-11 items-center border border-accent bg-accent px-4 py-2 font-mono text-[13px] text-white no-underline hover:bg-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Crear recibo de alquiler
       </Link>

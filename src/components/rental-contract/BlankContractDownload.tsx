@@ -52,7 +52,7 @@ export function BlankContractDownload({
         type="button"
         onClick={download}
         disabled={state === "working"}
-        className="inline-flex items-center justify-center border border-line bg-card px-5 py-3 font-mono text-[13px] text-ink transition-colors hover:border-ink disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="rounded-md inline-flex items-center justify-center border border-line bg-card px-5 py-3 font-mono text-[13px] text-ink transition-colors hover:border-ink disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {state === "working"
           ? "Preparando el PDF…"

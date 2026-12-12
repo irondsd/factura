@@ -76,8 +76,8 @@ export function Modal({
         tabIndex={-1}
         style={{ width: `min(${width}px, 94vw)` }}
         className={cn(
-          "receipt-edge relative flex max-h-[86vh] flex-col gap-3.5 overflow-auto",
-          "bg-card border border-line px-5 pt-5 pb-9 sm:px-6 sm:pt-6 sm:pb-11",
+          "rounded-panel relative flex max-h-[86vh] flex-col gap-3.5 overflow-auto",
+          "border border-line bg-card p-5 sm:p-6",
           "shadow-[0_18px_50px_rgba(33,29,22,0.3)] outline-none",
         )}
       >

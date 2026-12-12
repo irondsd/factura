@@ -45,7 +45,7 @@ export default async function CmsUsersPage({ searchParams }: Props) {
           </p>
           <h1 className="mt-2 mb-0 fd-content-title">Usuarios</h1>
         </div>
-        <span className="border border-line bg-card px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase">
+        <span className="rounded-md border border-line bg-card px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase">
           Solo lectura
         </span>
       </div>

@@ -54,7 +54,7 @@ export function NotifyCard({
   const count = fileNames.length;
 
   return (
-    <div className="receipt-edge flex flex-col gap-4 border border-accent/55 bg-card px-5 pt-6 pb-11 sm:flex-row sm:items-start sm:gap-6">
+    <div className="rounded-panel flex flex-col gap-4 border border-accent/55 bg-card px-5 pt-6 pb-11 sm:flex-row sm:items-start sm:gap-6">
       <div className="flex flex-1 flex-col gap-1.5">
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
           {interpolate(

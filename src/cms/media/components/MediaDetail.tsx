@@ -190,7 +190,7 @@ export function MediaDetail({
   return (
     <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_320px]">
       <div>
-        <div className="border border-line bg-card p-3">
+        <div className="rounded-md border border-line bg-card p-3">
           {asset.src ? (
             // A plain <img>, not next/image: this is the CMS's own inspector,
             // and an editor checking a master wants the master, not a resized
@@ -230,7 +230,7 @@ export function MediaDetail({
           <p className="text-micro uppercase tracking-label-wide text-muted">
             Para pegar en un artículo
           </p>
-          <code className="mt-1 block break-all border border-line bg-card px-3 py-2 font-mono text-[12px]">
+          <code className="rounded-md mt-1 block break-all border border-line bg-card px-3 py-2 font-mono text-[12px]">
             {markdown}
           </code>
           <button
@@ -325,7 +325,7 @@ export function MediaDetail({
 
       <aside className="font-mono text-[13px]">
         {message && (
-          <p className="mb-4 border border-line bg-card px-3 py-2 text-[12px]">
+          <p className="rounded-md mb-4 border border-line bg-card px-3 py-2 text-[12px]">
             {message}
           </p>
         )}
@@ -393,7 +393,7 @@ export function MediaDetail({
         <button
           onClick={save}
           disabled={pending}
-          className="mt-2 inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
+          className="rounded-md mt-2 inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
         >
           <CmsIcon name="save" size="sm" />
           Guardar
@@ -406,7 +406,7 @@ export function MediaDetail({
                 type="button"
                 onClick={() => setReplacing(true)}
                 disabled={pending}
-                className="inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent hover:bg-accent hover:text-paper disabled:opacity-50"
+                className="rounded-md inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent hover:bg-accent hover:text-paper disabled:opacity-50"
               >
                 <CmsIcon name="refresh" size="sm" />
                 Reemplazar imagen
@@ -418,7 +418,7 @@ export function MediaDetail({
               <button
                 onClick={trash}
                 disabled={pending || usage.length > 0 || portraitOf.length > 0}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-40"
+                className="rounded-md mt-4 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-40"
               >
                 <CmsIcon name="delete" size="sm" />
                 Mover a la papelera
@@ -436,7 +436,7 @@ export function MediaDetail({
               <button
                 onClick={restore}
                 disabled={pending}
-                className="inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
+                className="rounded-md inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
               >
                 <CmsIcon name="restore" size="sm" />
                 Restaurar
@@ -444,7 +444,7 @@ export function MediaDetail({
               <button
                 onClick={() => setConfirmingPurge(true)}
                 disabled={pending}
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-[var(--vendor-ochre)] hover:text-[var(--vendor-ochre)] disabled:opacity-50"
+                className="rounded-md mt-2 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-[var(--vendor-ochre)] hover:text-[var(--vendor-ochre)] disabled:opacity-50"
               >
                 <CmsIcon name="delete" size="sm" />
                 Eliminar definitivamente
@@ -510,7 +510,7 @@ export function MediaDetail({
                 setReplacementFile(event.target.files?.[0] ?? null);
                 setReplacementError(null);
               }}
-              className="mt-2 block w-full border border-line bg-card px-3 py-2 text-[12px] normal-case tracking-normal file:mr-3 file:border-0 file:bg-transparent file:font-mono file:text-micro file:uppercase file:tracking-label-wide file:text-accent"
+              className="rounded-md mt-2 block w-full border border-line bg-card px-3 py-2 text-[12px] normal-case tracking-normal file:mr-3 file:border-0 file:bg-transparent file:font-mono file:text-micro file:uppercase file:tracking-label-wide file:text-accent"
             />
           </label>
           <p className="mt-2 font-prose text-[11px] leading-[1.6] text-muted">

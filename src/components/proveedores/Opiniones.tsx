@@ -123,7 +123,7 @@ export function Opiniones({
   return (
     <section
       aria-labelledby="opiniones-bloque"
-      className="@container receipt-edge my-10 border border-line bg-card px-6 pt-6 pb-[34px]"
+      className="@container rounded-panel my-10 border border-line bg-card px-6 pt-6 pb-[34px]"
     >
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
         <h2

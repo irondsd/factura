@@ -70,7 +70,7 @@ export function TaskToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             className={cn(
-              "receipt-edge max-w-[min(360px,calc(100vw-32px))] border bg-card px-4 pt-3 pb-5 font-mono text-sm text-ink shadow-pop animate-[fd-toast-in_.15s_ease-out]",
+              "rounded-panel max-w-[min(360px,calc(100vw-32px))] border bg-card px-4 pt-3 pb-5 font-mono text-sm text-ink shadow-pop animate-[fd-toast-in_.15s_ease-out]",
               BORDER[toast.kind],
             )}
           >

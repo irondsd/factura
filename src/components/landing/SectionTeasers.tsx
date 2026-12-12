@@ -93,7 +93,7 @@ function TeaserLink({
         <ArticlePreview
           media={media}
           title={card.title}
-          className="border-x-0 border-t-0 border-b border-line bg-paper max-md:max-h-48 lg:max-h-[200px]"
+          className="rounded-none border-x-0 border-t-0 border-b border-line bg-paper max-md:max-h-48 lg:max-h-[200px]"
         />
       ) : (
         <div

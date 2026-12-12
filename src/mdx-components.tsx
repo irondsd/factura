@@ -44,7 +44,7 @@ const components: MDXComponents = {
   h2: ({ children, ...p }) => (
     <h2
       {...p}
-      className="group font-display font-medium text-[28px] sm:text-[32px] tracking-[-0.02em] leading-[1.15] mt-12 mb-4 scroll-mt-24"
+      className="group font-display font-medium text-[25px] sm:text-[29px] tracking-[-0.02em] leading-[1.15] mt-10 mb-3 scroll-mt-24"
     >
       {children}
       {/* rehype-slug gives every h2 its id; these are the table of contents'
@@ -55,7 +55,7 @@ const components: MDXComponents = {
   h3: ({ children, ...p }) => (
     <h3
       {...p}
-      className="font-display font-medium text-[21px] sm:text-[23px] tracking-[-0.015em] mt-9 mb-3 scroll-mt-24"
+      className="font-display font-medium text-[20px] sm:text-[22px] tracking-[-0.015em] mt-7 mb-2 scroll-mt-24"
     >
       {children}
     </h3>
@@ -68,15 +68,15 @@ const components: MDXComponents = {
       {children}
     </h4>
   ),
-  p: ({ children }) => <p className="fd-prose my-5">{children}</p>,
+  p: ({ children }) => <p className="fd-prose my-4">{children}</p>,
   a: Anchor,
   ul: ({ children }) => (
-    <ul className="fd-prose my-5 pl-5 list-disc marker:text-accent space-y-2">
+    <ul className="fd-prose my-4 pl-5 list-disc marker:text-accent space-y-2">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="fd-prose my-5 pl-5 list-decimal marker:text-muted space-y-2">
+    <ol className="fd-prose my-4 pl-5 list-decimal marker:text-muted space-y-2">
       {children}
     </ol>
   ),
@@ -131,7 +131,7 @@ const components: MDXComponents = {
     <img
       src={typeof src === "string" ? src : ""}
       alt={alt ?? ""}
-      className="my-6 w-full rounded-panel border border-line"
+      className="fd-media my-5 w-full"
     />
   ),
   // Custom components available unqualified inside guide MDX:
