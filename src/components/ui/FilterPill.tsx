@@ -18,17 +18,19 @@ export function FilterPill({
 }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-[7px] font-mono text-micro uppercase tracking-[0.12em] py-[5px] px-[11px] cursor-pointer border transition-colors",
+        "inline-flex min-h-8 items-center gap-2 rounded-md border px-2.5 py-1 font-prose text-xs transition-colors",
         active
           ? "border-ink bg-ink text-paper"
-          : "border-transparent bg-transparent text-muted",
+          : "border-line bg-card text-ink hover:border-accent",
       )}
     >
       {(color || colorClass) && (
         <span
-          className={cn("inline-block w-2 h-2", colorClass)}
+          className={cn("inline-block size-2 shrink-0 rounded-xs", colorClass)}
           style={color ? { background: color } : undefined}
         />
       )}

@@ -14,9 +14,9 @@ import { cn } from "@/lib/cn";
 export type LegalSection = { id: string; heading: string; body: string };
 
 const PROSE = cn(
-  "font-mono text-sm leading-[1.75] text-muted max-w-[68ch]",
+  "fd-prose max-w-[68ch]",
   "[&_p]:mb-3.5",
-  "[&_a]:text-accent [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-[3px]",
+  "[&_a]:text-accent-text [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-[3px]",
   "[&_strong]:text-ink [&_strong]:font-medium",
   "[&_.bullets]:list-none [&_.bullets]:p-0 [&_.bullets]:my-3.5 [&_.bullets]:flex [&_.bullets]:flex-col [&_.bullets]:gap-2",
   "[&_.bullets_li]:relative [&_.bullets_li]:pl-[22px] [&_.bullets_li]:before:content-['—'] [&_.bullets_li]:before:absolute [&_.bullets_li]:before:left-0 [&_.bullets_li]:before:text-accent",
@@ -50,12 +50,8 @@ export function LegalPage({
         {/* ── Head ─────────────────────────────────────────────── */}
         <header className="max-w-[680px] pt-14 pb-2">
           <Eyebrow tone="accent">{eyebrow}</Eyebrow>
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-[18px] mb-0">
-            {title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {intro}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{intro}</p>
           <p className="font-mono text-micro uppercase tracking-label-wide text-muted mt-5">
             {lastUpdatedLabel} · {updated}
           </p>
@@ -84,7 +80,7 @@ export function LegalPage({
         <div className="max-w-[680px] pb-16">
           {sections.map((s) => (
             <section key={s.id} id={s.id} className="pt-11 scroll-mt-24">
-              <h2 className="font-display font-semibold text-[23px] sm:text-[25px] tracking-tight m-0 mb-4">
+              <h2 className="font-display font-medium text-[23px] sm:text-[25px] tracking-tight m-0 mb-4">
                 {s.heading}
               </h2>
               <div

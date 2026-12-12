@@ -7,7 +7,10 @@ import { ArticleDateline } from "@/components/article/ArticleDateline";
 import { ArticlePreview } from "@/components/article/ArticlePreview";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { Faq } from "@/components/article/Faq";
-import { SuggestionAside, SuggestionFab } from "@/components/article/Suggestion";
+import {
+  SuggestionAside,
+  SuggestionFab,
+} from "@/components/article/Suggestion";
 import { TocInline, TocSidebar } from "@/components/article/Toc";
 import { Fuentes } from "@/components/section/Fuentes";
 import { Metodologia } from "@/components/section/Metodologia";
@@ -108,7 +111,7 @@ export async function SectionArticle({
         <div className="flex gap-10">
           {/* Wider than a guide's 680px: these pages are mostly figures, and a
               chart with seventy-eight columns wants every pixel it can get. */}
-          <article className="w-full min-w-0 max-w-[760px] pt-10 pb-16">
+          <article className="w-full min-w-0 max-w-[760px] pt-8 pb-14">
             <Breadcrumbs
               className="mb-7"
               items={[
@@ -139,9 +142,7 @@ export async function SectionArticle({
 
             <header className="pb-2">
               <Eyebrow tone="accent">{section.label}</Eyebrow>
-              <h1 className="font-display font-semibold text-[34px] sm:text-[44px] tracking-[-0.025em] leading-[1.06] mt-[18px] mb-0">
-                {meta.title}
-              </h1>
+              <h1 className="mt-[18px] mb-0 fd-content-title">{meta.title}</h1>
               <ArticleByline
                 author={credits.author}
                 factChecker={credits.factChecker}
@@ -176,7 +177,7 @@ export async function SectionArticle({
 
             <TocInline headings={headings} label="En esta página" />
 
-            <div className="mt-8 border-t border-line pt-2">
+            <div className="mt-6 border-t border-line pt-2">
               {/* Bound here rather than in mdx-components.tsx: the global map
                   can't know which page is rendering, so the route injects the
                   resolved content and the MDX just places a bare tag where the

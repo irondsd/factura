@@ -115,8 +115,8 @@
   "landing": {
     "hero": {
       "eyebrow": "A bill ledger for the home",
-      "title": "Do you know what your home really costs you?",
-      "body": "Upload your bills as PDFs and turn what you spend into a history you can actually read.",
+      "title": "Your bills, in order.",
+      "body": "Upload your electricity, gas and water bills. Factura reads each PDF and shows what you spend month by month.",
       "cta": "Get started",
       "ctaSecondary": "See how it works",
       "trust": "Stored securely · re-parsed anytime"
@@ -137,7 +137,7 @@
       }
     ],
     "peekInside": "A peek inside",
-    "peekCaption": "Palermo · June 2026 so far · 3 of 4 bills in, one awaiting.",
+    "peekCaption": "{property} · {month} · {bills} · {usd}",
     "demo": {
       "eyebrow": "Try it with sample data",
       "title": "See a month's bills become a ledger.",
@@ -204,8 +204,9 @@
     "footerReview": "Review us on"
   },
   "peek": {
-    "period": "Palermo · June 2026 so far",
-    "billsIn": "3 of 4 bills in",
+    "monthTotal": "Monthly total",
+    "sample": "Sample data in ARS",
+    "completedMonths": "Across complete months in the ledger",
     "awaiting": "1 awaiting",
     "whereMoneyGoes": "Where the money goes",
     "totalSpend": "Total spend over time",

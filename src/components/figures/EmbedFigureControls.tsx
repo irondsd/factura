@@ -133,15 +133,15 @@ export function EmbedFigureControls({
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="fixed inset-0 m-auto w-[min(620px,calc(100%-2rem))] max-w-none border border-line bg-card p-0 text-ink shadow-pop backdrop:bg-ink/45"
+        className="rounded-panel fixed inset-0 m-auto w-[min(620px,calc(100%-2rem))] max-w-none border border-line bg-card p-0 text-ink shadow-pop backdrop:bg-ink/45"
       >
         <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-5">
             <div>
-              <p className="fd-label m-0 text-accent">Compartir datos</p>
+              <p className="fd-label m-0 text-accent-text">Compartir datos</p>
               <h2
                 id={`${id}-title`}
-                className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight"
+                className="mt-2 font-display text-2xl font-medium leading-tight tracking-tight"
               >
                 Insertar esta visualización
               </h2>
@@ -159,7 +159,7 @@ export function EmbedFigureControls({
             </form>
           </div>
 
-          <p className="mt-3 max-w-[52ch] font-mono text-xs leading-relaxed text-muted">
+          <p className="mt-3 max-w-[52ch] font-prose text-xs leading-relaxed text-muted">
             Copiá y pegá este código en el HTML de tu sitio. La visualización se
             mantendrá actualizada y conservará el enlace a la fuente.
           </p>
@@ -167,7 +167,7 @@ export function EmbedFigureControls({
           <label htmlFor={`${id}-code`} className="fd-label mt-5 block">
             Código de inserción
           </label>
-          <div className="mt-2 flex border border-line bg-paper focus-within:border-accent">
+          <div className="rounded-md mt-2 flex border border-line bg-paper focus-within:border-accent">
             <input
               ref={codeRef}
               id={`${id}-code`}

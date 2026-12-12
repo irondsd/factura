@@ -50,10 +50,8 @@ export default async function LocationsPage() {
         />
         <header className="max-w-[680px] pt-7 pb-2">
           <Eyebrow>Geografía</Eyebrow>
-          <h1 className="mt-2.5 mb-0 font-display text-[30px] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[40px]">
-            {TITLE}
-          </h1>
-          <p className="mt-4 mb-0 font-mono text-[13px] leading-[1.6] text-muted">
+          <h1 className="mt-2.5 mb-0 fd-content-title">{TITLE}</h1>
+          <p className="mt-4 mb-0 font-prose text-[13px] leading-[1.6] text-muted">
             {DESCRIPTION}
           </p>
         </header>
@@ -96,7 +94,7 @@ export default async function LocationsPage() {
                 >
                   <h2
                     id={`inicial-${group.letter}`}
-                    className="m-0 mb-2 font-display text-[15px] leading-[1.2] font-semibold text-accent sm:mb-0 sm:w-4 sm:flex-none"
+                    className="m-0 mb-2 font-display text-[15px] leading-[1.2] font-medium text-accent sm:mb-0 sm:w-4 sm:flex-none"
                   >
                     {group.letter}
                   </h2>
@@ -127,7 +125,7 @@ export default async function LocationsPage() {
             </div>
           </>
         ) : (
-          <p className="mt-12 mb-16 border-y border-line py-6 font-mono text-[13px] text-muted">
+          <p className="mt-12 mb-16 border-y border-line py-6 font-prose text-[13px] text-muted">
             Todavía no hay contenido publicado con ubicación.
           </p>
         )}

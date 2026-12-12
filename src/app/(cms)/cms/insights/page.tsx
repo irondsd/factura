@@ -23,17 +23,15 @@ export default async function CmsInsightsPage() {
     <CmsShell actor={actor}>
       <Link
         href="/cms"
-        className="font-mono text-micro tracking-label-wide text-muted uppercase no-underline transition-colors hover:text-accent"
+        className="font-prose text-xs text-muted no-underline transition-colors hover:text-accent"
       >
         ← Secciones
       </Link>
-      <p className="mt-5 mb-0 font-mono text-micro tracking-label-wide text-accent uppercase">
+      <p className="mt-5 mb-0 font-mono text-micro tracking-label-wide text-accent-text uppercase">
         Contenido
       </p>
-      <h1 className="mt-2 mb-0 font-display text-[30px] font-semibold tracking-[-0.025em]">
-        Destacados
-      </h1>
-      <p className="mt-3 mb-0 max-w-[68ch] font-mono text-[14px] leading-[1.7] text-muted">
+      <h1 className="mt-2 mb-0 fd-content-title">Destacados</h1>
+      <p className="mt-3 mb-0 max-w-[68ch] font-prose text-[14px] leading-[1.7] text-muted">
         Datos breves que apuntan a una página. Cada uno aparece en el índice de
         su sección — /guias, /noticias, /estadisticas, /investigaciones — y, si
         lo marcas, también en la portada. Solo se muestran los que apuntan a una

@@ -67,12 +67,8 @@ export async function SectionIndex({
         />
 
         <header className="max-w-[640px] pt-7 pb-2">
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-0 mb-0">
-            {title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {intro}
-          </p>
+          <h1 className="mt-0 mb-0 fd-content-title">{title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{intro}</p>
         </header>
 
         <CategoryChips
@@ -88,7 +84,7 @@ export async function SectionIndex({
           className="mt-12"
         />
 
-        <div className="mt-12 border-t border-line">
+        <div className="mt-10">
           <SectionList section={section} pages={pages} />
         </div>
 

@@ -69,7 +69,7 @@ export function ContentColumnSettings({
             onClick={() => setOpen(true)}
             aria-label="Elegir columnas"
             title="Elegir columnas"
-            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center border border-line bg-paper text-muted transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
+            className="rounded-md inline-flex size-9 shrink-0 cursor-pointer items-center justify-center border border-line bg-paper text-muted transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none"
           >
             <CmsIcon name="settings" size="sm" />
           </button>
@@ -84,7 +84,7 @@ export function ContentColumnSettings({
           title="Columnas visibles"
           onClose={() => setOpen(false)}
         >
-          <p className="mt-3 mb-0 font-mono text-[13px] leading-[1.6] text-muted">
+          <p className="mt-3 mb-0 font-prose text-[13px] leading-[1.6] text-muted">
             Usa las flechas para cambiar el orden. Esta selección se guarda en
             este navegador solo para {sectionLabel}.
           </p>

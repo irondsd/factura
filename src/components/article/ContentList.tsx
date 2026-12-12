@@ -34,18 +34,21 @@ export async function ContentList({
   );
 
   return (
-    <ul className="list-none p-0 m-0">
+    <ul className="m-0 grid list-none gap-3 p-0">
       {items.map((item) => (
-        <li key={item.key} className="border-b border-line">
+        <li
+          key={item.key}
+          className="fd-panel min-w-0 transition-colors hover:border-accent focus-within:border-accent"
+        >
           {/* A stretched link: the row is clickable, but the anchor is only
               the title (its `::after` covers the row), so the link's text is
               the headline rather than the badge, date and summary with it. */}
-          <div className="group relative flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-[22px] py-6">
+          <div className="group relative flex flex-col sm:flex-row sm:items-start gap-4 p-4 sm:gap-5 sm:p-5">
             {media.get(item.previewMediaId ?? "") && (
               <ArticlePreview
                 media={media.get(item.previewMediaId ?? "")}
                 title={item.title}
-                className="flex-none w-full sm:w-40"
+                className="w-full flex-none rounded-md sm:w-40"
               />
             )}
             <div className="w-full min-w-0 sm:flex-1">
@@ -55,7 +58,7 @@ export async function ContentList({
                 </Badge>
               )}
               <div className="flex flex-col gap-y-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
-                <Title className="min-w-0 font-display font-semibold text-[20px] sm:text-[23px] tracking-tight text-ink m-0 transition-colors group-hover:text-accent">
+                <Title className="min-w-0 font-display font-medium text-[20px] sm:text-[23px] tracking-tight text-ink m-0 transition-colors group-hover:text-accent">
                   <Link
                     href={item.href}
                     className="text-inherit no-underline after:absolute after:inset-0 after:content-['']"
@@ -68,7 +71,7 @@ export async function ContentList({
                   {formatContentDate(item.date)}
                 </span>
               </div>
-              <p className="font-mono text-sm leading-[1.7] text-muted max-w-[70ch] mt-2 mb-0">
+              <p className="font-prose text-sm leading-relaxed text-muted max-w-[70ch] mt-2 mb-0">
                 {item.summary}
               </p>
             </div>

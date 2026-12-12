@@ -9,7 +9,7 @@ export function Checkbox({
   return (
     <label
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-xs text-ink cursor-pointer",
+        "inline-flex items-center gap-2 font-prose text-sm text-ink cursor-pointer",
         className,
       )}
     >

@@ -130,9 +130,10 @@ describe("manifest bindings render what the site renders", () => {
   it("applies the site's markdown styling to prose", async () => {
     // The paper aesthetic lives in the global map. A database page that skipped
     // it would render unstyled HTML.
-    const html = await render("## Una sección\n\nUn párrafo.\n");
+    const html = await render("## Una sección\n\nUn párrafo con `código`.\n");
     expect(html).toContain("font-display");
-    expect(html).toContain("font-mono");
+    expect(html).toMatch(/<p class="fd-prose[^"]*">Un párrafo/);
+    expect(html).toMatch(/<code class="[^"]*font-mono/);
   });
 
   it("renders every registered component without throwing", async () => {

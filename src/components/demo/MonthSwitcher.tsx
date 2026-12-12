@@ -141,14 +141,14 @@ export function MonthSwitcher({
         aria-haspopup="dialog"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          labelCls,
-          "inline-flex cursor-pointer items-center gap-[7px] text-ink hover:text-accent",
+          "fd-control inline-flex cursor-pointer items-center gap-3 text-ink hover:border-accent",
         )}
       >
-        <span className="underline decoration-dotted underline-offset-[5px]">
-          {formatMonth(month, locale)}
-        </span>
-        <span className="text-[9px] tracking-normal">▼</span>
+        <span>{formatMonth(month, locale)}</span>
+        <span
+          aria-hidden="true"
+          className="-translate-y-0.5 size-1.5 rotate-45 border-r border-b border-ink/70"
+        />
       </button>
 
       {away && (
@@ -184,7 +184,7 @@ export function MonthSwitcher({
               // Phone: a bottom sheet, flush with the edge of the screen.
               "fixed inset-x-0 bottom-0 z-[61] border-t border-line bg-card px-[18px] pt-2.5 pb-[30px] shadow-[0_-8px_30px_-12px_rgb(33_29_22/0.35)]",
               // sm+: a torn receipt hanging off the month label.
-              "receipt-edge-sm sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-[calc(100%+10px)] sm:w-[min(560px,calc(100vw-2.5rem))] sm:border sm:px-4 sm:pt-3.5 sm:pb-[26px] sm:shadow-pop",
+              "rounded-t-panel sm:rounded-panel sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-[calc(100%+10px)] sm:w-[min(560px,calc(100vw-2.5rem))] sm:border sm:px-4 sm:pt-3.5 sm:pb-[26px] sm:shadow-pop",
             )}
           >
             {/* Sheet grabber. */}

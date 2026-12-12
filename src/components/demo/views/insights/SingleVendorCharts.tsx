@@ -117,7 +117,7 @@ export function SingleVendorCharts({
       ))}
 
       {d.fields.length === 0 && (
-        <p className="font-mono text-xs text-muted mt-4 mx-0.5 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-4 mx-0.5 leading-[1.6]">
           {ti.noExtraFields}
         </p>
       )}

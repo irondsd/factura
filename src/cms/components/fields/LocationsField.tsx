@@ -163,7 +163,7 @@ export function LocationsField({
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-30 mt-1 max-h-60 w-full list-none overflow-auto border border-line bg-paper p-1 shadow-lg"
+          className="rounded-md absolute z-30 mt-1 max-h-60 w-full list-none overflow-auto border border-line bg-paper p-1 shadow-lg"
         >
           {suggestions.map((option, index) => (
             <li
@@ -187,7 +187,7 @@ export function LocationsField({
         </ul>
       )}
       {options.length === 0 && chosen.length === 0 && (
-        <p className="mt-2 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+        <p className="mt-2 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
           Todavía no hay ubicaciones. Créalas desde la portada del CMS antes de
           publicar.
         </p>

@@ -122,12 +122,8 @@ export function DocsView() {
         <div className="mb-3.5">
           <Eyebrow>{doc.group}</Eyebrow>
         </div>
-        <h1 className="font-display font-semibold text-[32px] md:text-[38px] tracking-[-0.02em] leading-[1.1] mt-2 mb-0">
-          {doc.title}
-        </h1>
-        <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0 max-w-[62ch]">
-          {doc.lede}
-        </p>
+        <h1 className="mt-2 mb-0 fd-content-title">{doc.title}</h1>
+        <p className="mt-[18px] mb-0 fd-lede">{doc.lede}</p>
 
         {/* Body is trusted dictionary content authored alongside the app;
             PROSE is scoped here so it doesn't leak onto the lede/heading. */}

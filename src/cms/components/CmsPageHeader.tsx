@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui";
 import type { ReactNode } from "react";
 import { CmsIcon } from "../icons";
 
@@ -23,27 +24,21 @@ export function CmsPageHeader({
     <>
       <Link
         href={back.href}
-        className="inline-flex items-center gap-2 font-mono text-micro tracking-label-wide text-muted uppercase no-underline transition-colors hover:text-accent"
+        className="inline-flex items-center gap-2 font-prose text-xs text-muted no-underline transition-colors hover:text-accent"
       >
         <CmsIcon name="arrowLeft" size="sm" />
         {back.label}
       </Link>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="m-0 font-mono text-micro tracking-label-wide text-accent uppercase">
+          <p className="m-0 font-mono text-micro tracking-label-wide text-accent-text uppercase">
             {eyebrow}
           </p>
-          <h1 className="mt-2 mb-0 font-display text-[30px] font-semibold tracking-[-0.025em] break-words">
-            {title}
-          </h1>
+          <h1 className="fd-content-title mt-2 mb-0 break-words">{title}</h1>
         </div>
         {action}
       </div>
-      {children && (
-        <p className="mt-3 mb-0 max-w-[68ch] font-mono text-[14px] leading-[1.7] text-muted">
-          {children}
-        </p>
-      )}
+      {children && <p className="fd-lede mt-3 mb-0">{children}</p>}
     </>
   );
 }
@@ -53,7 +48,7 @@ export function CmsNotice({ children }: { children: ReactNode }) {
   return (
     <p
       role="status"
-      className="mt-6 mb-0 border-l-2 border-ok py-2 pl-4 font-mono text-[13px] text-ink"
+      className="mt-6 mb-0 border-l-2 border-ok py-2 pl-4 font-prose text-[13px] text-ink"
     >
       {children}
     </p>
@@ -69,12 +64,9 @@ export function CmsNewLink({
   children: ReactNode;
 }) {
   return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-2 border border-accent bg-accent px-3 py-2 font-mono text-micro tracking-label-wide text-paper uppercase no-underline transition-colors hover:border-ink hover:bg-ink"
-    >
+    <Button href={href} variant="solid">
       <CmsIcon name="add" size="sm" />
       {children}
-    </Link>
+    </Button>
   );
 }

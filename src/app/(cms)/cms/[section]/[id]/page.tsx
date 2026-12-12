@@ -116,7 +116,7 @@ export default async function CmsEditPage({ params }: Props) {
     <CmsShell actor={actor}>
       <Link
         href={cmsSectionPath(section.id)}
-        className="mb-6 inline-flex items-center gap-2 font-mono text-micro uppercase tracking-label-wide text-muted no-underline hover:text-accent"
+        className="mb-6 inline-flex items-center gap-2 font-prose text-xs text-muted no-underline hover:text-accent"
       >
         <CmsIcon name="arrowLeft" size="sm" />
         {section.label}

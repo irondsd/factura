@@ -34,24 +34,22 @@ export default async function CmsUsersPage({ searchParams }: Props) {
     <CmsShell actor={actor}>
       <Link
         href="/cms"
-        className="font-mono text-micro tracking-label-wide text-muted uppercase no-underline transition-colors hover:text-accent"
+        className="font-prose text-xs text-muted no-underline transition-colors hover:text-accent"
       >
         ← Secciones
       </Link>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="m-0 font-mono text-micro tracking-label-wide text-accent uppercase">
+          <p className="m-0 font-mono text-micro tracking-label-wide text-accent-text uppercase">
             Producto
           </p>
-          <h1 className="mt-2 mb-0 font-display text-[30px] font-semibold tracking-[-0.025em]">
-            Usuarios
-          </h1>
+          <h1 className="mt-2 mb-0 fd-content-title">Usuarios</h1>
         </div>
-        <span className="border border-line bg-card px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase">
+        <span className="rounded-md border border-line bg-card px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase">
           Solo lectura
         </span>
       </div>
-      <p className="mt-3 mb-0 max-w-[68ch] font-mono text-[14px] leading-[1.7] text-muted">
+      <p className="mt-3 mb-0 max-w-[68ch] font-prose text-[14px] leading-[1.7] text-muted">
         Altas y uso básico de Factura. La actividad se toma del último latido de
         una sesión autenticada; no mostramos ubicaciones, direcciones IP ni el
         contenido de las facturas.

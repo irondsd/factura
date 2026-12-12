@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Button } from "@/components/ui";
 import { Eyebrow, SHELL } from "@/components/landing/parts";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 
@@ -19,35 +19,23 @@ export function NotFoundScreen() {
   const locale = useLocale();
   const nf = t;
 
-  const link =
-    "font-mono text-micro uppercase tracking-label-wide no-underline transition-colors";
-
   return (
     <main className={SHELL}>
       <div className="flex min-h-[60vh] flex-col justify-center py-20">
         <Eyebrow tone="accent">{nf.eyebrow}</Eyebrow>
-        <h1 className="font-display font-semibold text-[34px] sm:text-[44px] tracking-[-0.025em] leading-[1.06] mt-[18px] mb-0">
-          {nf.title}
-        </h1>
-        <p className="font-mono text-sm leading-[1.7] text-muted mt-5 max-w-[46ch]">
+        <h1 className="mt-[18px] mb-0 fd-content-title">{nf.title}</h1>
+        <p className="font-prose text-sm leading-[1.7] text-muted mt-5 max-w-[46ch]">
           {nf.body}
         </p>
 
         <nav className="flex flex-wrap gap-x-6 gap-y-3 mt-9">
-          <Link href="/" className={`${link} text-accent`}>
-            {nf.home} →
-          </Link>
+          <Button href="/" variant="solid">
+            {nf.home}
+          </Button>
           {/* The guides are Spanish-only, so the shortcut to them is too —
               pointing an English reader at a Spanish section is a second dead
               end, not a recovery. */}
-          {locale === "es" && (
-            <Link
-              href="/guias"
-              className={`${link} text-muted hover:text-accent`}
-            >
-              {nf.guides} →
-            </Link>
-          )}
+          {locale === "es" && <Button href="/guias">{nf.guides}</Button>}
         </nav>
       </div>
     </main>

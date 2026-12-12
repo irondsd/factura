@@ -86,7 +86,7 @@ export function ArticleByline({
  * and nothing to optimize that would pay for the round trip. */
 function Portrait({ author }: { author: AuthorRef }) {
   const box =
-    "size-[35px] flex-none overflow-hidden border border-line bg-[var(--bone)]";
+    "size-[35px] flex-none overflow-hidden rounded-full border border-line bg-[var(--bone)]";
 
   if (author.image) {
     return (

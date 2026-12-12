@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Shared class for the square mono tab/pill buttons (active = inverted). Use
+/** Shared appearance for tab buttons and custom tab triggers. Use
  * directly when you need a custom button (key, title, etc.); otherwise <Tab>. */
 export function tabClass(active: boolean): string {
   return cn(
-    "font-mono text-micro uppercase tracking-[0.1em] py-[5px] px-2.5 cursor-pointer border transition-colors",
+    "rounded-md border px-2.5 py-1.5 font-prose text-xs transition-colors",
     active
-      ? "border-ink bg-ink text-paper"
-      : "border-line bg-transparent text-muted",
+      ? "border-line bg-paper-tint font-medium text-ink"
+      : "border-line bg-card text-muted hover:border-accent",
   );
 }
 
@@ -22,7 +22,12 @@ export function Tab({
   children: ReactNode;
 }) {
   return (
-    <button type="button" onClick={onClick} className={tabClass(active)}>
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={tabClass(active)}
+    >
       {children}
     </button>
   );

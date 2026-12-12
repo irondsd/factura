@@ -9,13 +9,13 @@ export function ReceiptGeneratorLink({ slug }: { slug: string }) {
       <p className="m-0 font-display text-[23px] font-semibold leading-snug">
         Completá un recibo de alquiler y descargalo en PDF
       </p>
-      <p className="mt-2 mb-4 font-mono text-[13px] leading-[1.8] text-ink/80">
+      <p className="mt-2 mb-4 font-prose text-[13px] leading-[1.8] text-ink/80">
         Dejá constancia del pago recibido o descargá el modelo en blanco para
         imprimir, gratis y sin cuenta. No reemplaza un comprobante fiscal.
       </p>
       <Link
         href={RECEIPT_PATH}
-        className="inline-flex min-h-11 items-center border border-accent bg-accent px-4 py-2 font-mono text-[13px] text-white no-underline hover:bg-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="rounded-md inline-flex min-h-11 items-center border border-accent bg-accent px-4 py-2 font-mono text-[13px] text-white no-underline hover:bg-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         Crear recibo de alquiler
       </Link>

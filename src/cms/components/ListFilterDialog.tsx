@@ -73,7 +73,7 @@ export function ListFilterDialog({
         {active > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -right-1.5 -top-1.5 inline-flex size-4 items-center justify-center border border-accent bg-accent font-mono text-[10px] leading-none text-paper"
+            className="rounded-md absolute -right-1.5 -top-1.5 inline-flex size-4 items-center justify-center border border-accent bg-accent font-mono text-[10px] leading-none text-paper"
           >
             {active}
           </span>
@@ -243,7 +243,7 @@ function FilterForm({
             type="button"
             onClick={() => setDraft(clearedCmsFilters(draft))}
             disabled={pending || countActiveCmsFilters(draft) === 0}
-            className="cursor-pointer border border-dashed border-line px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45"
+            className="cursor-pointer border border-dashed border-line px-3 py-2 font-prose text-xs text-muted transition-colors hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-45 rounded-md"
           >
             Limpiar
           </button>
@@ -327,7 +327,7 @@ function FilterField({
       </span>
       {children(labelId)}
       {help && (
-        <p className="mt-1 mb-0 font-mono text-[12px] leading-[1.5] text-muted">
+        <p className="mt-1 mb-0 font-prose text-[12px] leading-[1.5] text-muted">
           {help}
         </p>
       )}

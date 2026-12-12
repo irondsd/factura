@@ -177,7 +177,7 @@ export default async function CmsPreviewPage({ params, searchParams }: Props) {
           pinned={Boolean(revision)}
         />
         <div className="border border-[var(--vendor-ochre)] px-4 py-4">
-          <p className="font-mono text-[13px] leading-[1.6] text-ink mt-0 mb-2">
+          <p className="font-prose text-[13px] leading-[1.6] text-ink mt-0 mb-2">
             Esta versión no se puede mostrar todavía:
           </p>
           <pre className="font-mono text-[12px] leading-[1.6] text-muted whitespace-pre-wrap m-0">
@@ -341,7 +341,7 @@ function Banner({
           invisible: this is the preview's own chrome saying why the page below
           is missing something. */}
       {missing && missing.length > 0 && (
-        <p className="font-mono text-[12px] leading-[1.6] text-muted mt-2 mb-0">
+        <p className="font-prose text-[12px] leading-[1.6] text-muted mt-2 mb-0">
           Sin renderizar,{" "}
           {missing.length === 1 ? "el componente" : "los componentes"}{" "}
           {missing.map((name) => `<${name}>`).join(", ")}{" "}

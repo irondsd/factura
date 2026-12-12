@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FigureFrame } from "./FigureFrame";
 import { EmbedFigureControls } from "./EmbedFigureControls";
 
 export function EmbedFigure({
@@ -17,17 +18,20 @@ export function EmbedFigure({
   children: ReactNode;
 }) {
   return (
-    <div className="my-8" data-embed-figure={componentName}>
-      <div className="[&>.fd-card]:my-0 [&>.fd-card]:border-b-0">
+    <div className="my-7" data-embed-figure={componentName}>
+      <FigureFrame
+        attribution={
+          <EmbedFigureControls
+            sourceHref={sourceHref}
+            section={section}
+            componentName={componentName}
+            componentProps={componentProps}
+            title={title}
+          />
+        }
+      >
         {children}
-      </div>
-      <EmbedFigureControls
-        sourceHref={sourceHref}
-        section={section}
-        componentName={componentName}
-        componentProps={componentProps}
-        title={title}
-      />
+      </FigureFrame>
     </div>
   );
 }

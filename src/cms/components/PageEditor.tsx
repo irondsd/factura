@@ -800,11 +800,11 @@ export function PageEditor({
             </span>
           )}
         </div>
-        <h1 className="font-display font-semibold text-[28px] tracking-[-0.025em] leading-[1.15] m-0">
+        <h1 className="m-0 fd-content-title">
           {(values.title as string) || "Sin título"}
         </h1>
         {status === "draft" && (
-          <p className="font-mono text-[12px] text-muted mt-2 mb-0">
+          <p className="font-prose text-[12px] text-muted mt-2 mb-0">
             {publicPath}
           </p>
         )}
@@ -826,7 +826,7 @@ export function PageEditor({
           role="status"
           aria-live="polite"
           className={cn(
-            "border-l-2 pl-4 py-2 font-mono text-[13px] leading-[1.6] mb-5",
+            "border-l-2 pl-4 py-2 font-prose text-[13px] leading-[1.6] mb-5",
             notice.kind === "ok"
               ? "border-accent text-ink"
               : "border-[var(--vendor-ochre)] text-ink",
@@ -843,7 +843,7 @@ export function PageEditor({
       )}
 
       {status === "published" && (
-        <p className="border border-line bg-card px-4 py-3 font-mono text-[12px] leading-[1.6] text-muted mb-6">
+        <p className="rounded-md border border-line bg-card px-4 py-3 font-prose text-[12px] leading-[1.6] text-muted mb-6">
           Esta página está publicada. Lo que guardas acá es un borrador privado:
           el sitio público sigue mostrando la última versión publicada hasta que
           pulses «Publicar».
@@ -851,7 +851,7 @@ export function PageEditor({
       )}
 
       {status === "preview" && state.previewIsStale && (
-        <p className="border border-[var(--vendor-ochre)] px-4 py-3 font-mono text-[12px] leading-[1.6] text-ink mb-6">
+        <p className="border border-[var(--vendor-ochre)] px-4 py-3 font-prose text-[12px] leading-[1.6] text-ink mb-6">
           La vista previa pública quedó congelada antes de tu último guardado.
           Quien tenga el enlace ve la copia anterior hasta que pulses
           «Actualizar vista previa pública».
@@ -926,7 +926,7 @@ export function PageEditor({
                   ? undefined
                   : "No hay cambios sin guardar en esta pestaña."
               }
-              className="inline-flex w-1/2 cursor-pointer items-center justify-center gap-2 border border-accent bg-accent px-4 py-2 font-mono text-micro uppercase tracking-label-wide text-paper transition-colors hover:border-ink hover:bg-ink disabled:cursor-default disabled:opacity-50"
+              className="inline-flex w-1/2 cursor-pointer items-center justify-center gap-2 border border-accent-text bg-accent-text px-4 py-2 font-prose text-xs text-paper transition-colors hover:border-ink hover:bg-ink disabled:cursor-default disabled:opacity-50 rounded-md"
             >
               <CmsIcon
                 name={busy ? "spinner" : "save"}
@@ -940,7 +940,7 @@ export function PageEditor({
               onClick={check}
               disabled={busy}
               title="Comprueba la página contra todo lo que hace falta para publicarla"
-              className="inline-flex w-1/2 cursor-pointer items-center justify-center gap-2 border border-line px-4 py-2 font-mono text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-50"
+              className="inline-flex w-1/2 cursor-pointer items-center justify-center gap-2 border border-line px-4 py-2 font-prose text-xs text-muted hover:border-accent hover:text-accent disabled:opacity-50 rounded-md"
             >
               <CmsIcon name="checkAll" size="sm" />
               Validar
@@ -967,7 +967,7 @@ export function PageEditor({
 
           {grouped.map((group) => (
             <section key={group.id} className="mb-8">
-              <h2 className="font-mono text-micro uppercase tracking-label-wide text-accent border-b border-line pb-2 mb-4">
+              <h2 className="font-mono text-micro uppercase tracking-label-wide text-accent-text border-b border-line pb-2 mb-4">
                 {group.label}
               </h2>
               {group.fields.map(({ field, required }) => (
@@ -1135,7 +1135,7 @@ function Tabs({
           title={item.label}
           onClick={() => onChange(item.id)}
           className={cn(
-            "inline-flex items-center gap-1.5 whitespace-nowrap px-3 @min-[680px]:px-2.5 py-2 font-mono text-micro uppercase tracking-label-wide border-b-2 -mb-px transition-colors",
+            "inline-flex items-center gap-1.5 whitespace-nowrap px-3 @min-[680px]:px-2.5 py-2 font-prose text-xs border-b-2 -mb-px transition-colors",
             tab === item.id
               ? "border-accent text-accent"
               : "border-transparent text-muted hover:text-accent",
@@ -1167,7 +1167,7 @@ function PreviewPane({ src, dirty }: { src: string; dirty: boolean }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <p className="font-mono text-[12px] text-muted m-0">
+        <p className="font-prose text-[12px] text-muted m-0">
           {dirty
             ? "Muestra la última versión guardada, no los cambios sin guardar."
             : "Muestra la última versión guardada."}
@@ -1176,7 +1176,7 @@ function PreviewPane({ src, dirty }: { src: string; dirty: boolean }) {
           href={src}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-micro uppercase tracking-label-wide text-muted no-underline hover:text-accent"
+          className="inline-flex items-center gap-1.5 font-prose text-xs text-muted no-underline hover:text-accent"
         >
           Abrir en otra pestaña
           <CmsIcon name="externalLink" size="sm" />
@@ -1185,7 +1185,7 @@ function PreviewPane({ src, dirty }: { src: string; dirty: boolean }) {
       <iframe
         src={src}
         title="Vista previa de la página guardada"
-        className="w-full h-[70vh] border border-line bg-paper"
+        className="rounded-md w-full h-[70vh] border border-line bg-paper"
       />
     </div>
   );
@@ -1240,7 +1240,7 @@ function StatusControls({
 
   return (
     <section className="mb-8">
-      <h2 className="font-mono text-micro uppercase tracking-label-wide text-accent border-b border-line pb-2 mb-4">
+      <h2 className="font-mono text-micro uppercase tracking-label-wide text-accent-text border-b border-line pb-2 mb-4">
         Publicación
       </h2>
       <div className="flex flex-col gap-2">
@@ -1298,18 +1298,18 @@ function StatusControls({
       </div>
 
       {dirty && (
-        <p className="font-mono text-[11px] leading-[1.6] text-muted mt-2 mb-0">
+        <p className="font-prose text-[11px] leading-[1.6] text-muted mt-2 mb-0">
           Guarda los cambios: publicar y la vista previa pública trabajan sobre
           lo guardado.
         </p>
       )}
       {!dirty && !canPublish && (
-        <p className="font-mono text-[11px] leading-[1.6] text-muted mt-2 mb-0">
+        <p className="font-prose text-[11px] leading-[1.6] text-muted mt-2 mb-0">
           No hay nada nuevo que publicar: guarda un cambio primero.
         </p>
       )}
       {!dirty && canPublish && blocked && (
-        <p className="font-mono text-[11px] leading-[1.6] text-[var(--vendor-ochre)] mt-2 mb-0">
+        <p className="font-prose text-[11px] leading-[1.6] text-[var(--vendor-ochre)] mt-2 mb-0">
           {blockers} {blockers === 1 ? "error" : "errores"} que hay que resolver
           antes de publicar.{" "}
           <button
@@ -1353,7 +1353,7 @@ function Action({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-2 border px-3 py-2 text-left font-mono text-micro uppercase tracking-label-wide transition-colors disabled:cursor-default disabled:opacity-45",
+        "inline-flex cursor-pointer items-center gap-2 border px-3 py-2 text-left font-prose text-xs transition-colors disabled:cursor-default disabled:opacity-45 rounded-md",
         fill,
       )}
     >
@@ -1439,7 +1439,7 @@ function RenamePanel({
             {base}/{slug}
           </p>
           {redirects.length > 0 && (
-            <p className="font-mono text-[12px] leading-[1.6] text-muted mt-0 mb-3">
+            <p className="font-prose text-[12px] leading-[1.6] text-muted mt-0 mb-3">
               También responden, redirigiendo aquí:{" "}
               {redirects.map((old) => `${base}/${old}`).join(", ")}
             </p>
@@ -1448,7 +1448,7 @@ function RenamePanel({
             type="button"
             onClick={open}
             disabled={busy}
-            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-45"
+            className="inline-flex items-center gap-2 border border-line px-3 py-2 font-prose text-xs text-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-45 rounded-md"
           >
             <CmsIcon name="edit" size="sm" />
             Cambiar dirección
@@ -1462,7 +1462,7 @@ function RenamePanel({
             <>
               <label
                 htmlFor="cms-rename-parent"
-                className="block font-mono text-[12px] leading-[1.6] text-ink mb-2"
+                className="block font-prose text-[12px] leading-[1.6] text-ink mb-2"
               >
                 Página madre
               </label>
@@ -1483,7 +1483,7 @@ function RenamePanel({
           )}
           <label
             htmlFor="cms-rename"
-            className="block font-mono text-[12px] leading-[1.6] text-ink mb-2"
+            className="block font-prose text-[12px] leading-[1.6] text-ink mb-2"
           >
             Última parte de la URL. Minúsculas, números y guiones.
           </label>
@@ -1498,16 +1498,16 @@ function RenamePanel({
             onChange={(event) => setSegment(event.target.value)}
             autoComplete="off"
             spellCheck={false}
-            className="w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
+            className="rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
           />
 
-          <p className="font-mono text-[12px] leading-[1.6] text-muted mt-3 mb-0">
+          <p className="font-prose text-[12px] leading-[1.6] text-muted mt-3 mb-0">
             {published
               ? "La página cambia de dirección en el sitio público apenas confirmes. La dirección anterior queda redirigiendo a la nueva, así que los enlaces que ya existen siguen funcionando."
               : "Esta página nunca fue pública, así que la dirección anterior no queda redirigiendo: no había nada que enlazara a ella."}
           </p>
           {reparented && (
-            <p className="font-mono text-[12px] leading-[1.6] text-muted mt-2 mb-0">
+            <p className="font-prose text-[12px] leading-[1.6] text-muted mt-2 mb-0">
               {prefix
                 ? `La página pasa a colgar de /${prefix}.`
                 : "La página pasa a primer nivel."}{" "}
@@ -1515,7 +1515,7 @@ function RenamePanel({
             </p>
           )}
           {descendants.length > 0 && (
-            <p className="font-mono text-[12px] leading-[1.6] text-muted mt-2 mb-0">
+            <p className="font-prose text-[12px] leading-[1.6] text-muted mt-2 mb-0">
               Se mueven con ella {descendants.length}{" "}
               {descendants.length === 1
                 ? "página que cuelga"
@@ -1536,7 +1536,7 @@ function RenamePanel({
                 if (await onRename(next)) setArmed(false);
               }}
               disabled={busy || !changed}
-              className="inline-flex items-center gap-2 border border-accent bg-accent px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-paper transition-colors hover:border-ink hover:bg-ink disabled:opacity-45"
+              className="inline-flex items-center gap-2 border border-accent-text bg-accent-text px-3 py-2 font-prose text-xs text-paper transition-colors hover:border-ink hover:bg-ink disabled:opacity-45 rounded-md"
             >
               <CmsIcon name="arrowRight" size="sm" />
               {busy ? "…" : "Cambiar dirección"}
@@ -1545,7 +1545,7 @@ function RenamePanel({
               type="button"
               onClick={() => setArmed(false)}
               disabled={busy}
-              className="px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:text-accent disabled:opacity-45"
+              className="px-3 py-2 font-prose text-xs text-muted transition-colors hover:text-accent disabled:opacity-45"
             >
               Cancelar
             </button>
@@ -1582,7 +1582,7 @@ function DeletePanel({
       </h2>
 
       {!deletable && (
-        <p className="font-mono text-[12px] leading-[1.6] text-muted m-0">
+        <p className="font-prose text-[12px] leading-[1.6] text-muted m-0">
           Solo se eliminan borradores. Vuelve la página a borrador si quieres
           eliminarla.
         </p>
@@ -1590,7 +1590,7 @@ function DeletePanel({
 
       {deletable && !armed && (
         <>
-          <p className="font-mono text-[12px] leading-[1.6] text-muted mt-0 mb-3">
+          <p className="font-prose text-[12px] leading-[1.6] text-muted mt-0 mb-3">
             Se borra de la base de datos para siempre. No hay historial ni copia
             de la que recuperarla.
           </p>
@@ -1598,7 +1598,7 @@ function DeletePanel({
             type="button"
             onClick={() => setArmed(true)}
             disabled={busy}
-            className="inline-flex items-center gap-2 border border-accent px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-accent transition-colors hover:bg-accent hover:text-paper disabled:opacity-45"
+            className="inline-flex items-center gap-2 border border-accent px-3 py-2 font-prose text-xs text-accent transition-colors hover:bg-accent hover:text-paper disabled:opacity-45 rounded-md"
           >
             <CmsIcon name="delete" size="sm" />
             Eliminar esta página
@@ -1610,7 +1610,7 @@ function DeletePanel({
         <div className="border border-accent px-4 py-4">
           <label
             htmlFor="cms-delete-confirm"
-            className="block font-mono text-[12px] leading-[1.6] text-ink mb-3"
+            className="block font-prose text-[12px] leading-[1.6] text-ink mb-3"
           >
             Escribe <strong className="font-semibold">ELIMINAR</strong> para
             confirmar que esta página desaparece para siempre.
@@ -1621,7 +1621,7 @@ function DeletePanel({
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
             autoComplete="off"
-            className="w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
+            className="rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink focus:border-accent focus:outline-none"
           />
           <ReferencesWarning
             pageId={pageId}
@@ -1633,7 +1633,7 @@ function DeletePanel({
               type="button"
               onClick={onDelete}
               disabled={busy || !confirmed}
-              className="inline-flex items-center gap-2 border border-accent bg-accent px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-paper transition-colors hover:border-ink hover:bg-ink disabled:opacity-45"
+              className="inline-flex items-center gap-2 border border-accent-text bg-accent-text px-3 py-2 font-prose text-xs text-paper transition-colors hover:border-ink hover:bg-ink disabled:opacity-45 rounded-md"
             >
               <CmsIcon name="delete" size="sm" />
               {busy ? "…" : "Eliminar"}
@@ -1645,7 +1645,7 @@ function DeletePanel({
                 setTyped("");
               }}
               disabled={busy}
-              className="px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:text-accent disabled:opacity-45"
+              className="px-3 py-2 font-prose text-xs text-muted transition-colors hover:text-accent disabled:opacity-45"
             >
               Cancelar
             </button>
@@ -1666,7 +1666,7 @@ function DeletePanel({
 function MetadataDamageNotice({ detail }: { detail: string }) {
   return (
     <div className="border border-[var(--vendor-ochre)] px-4 py-4 mb-6">
-      <p className="font-mono text-[13px] leading-[1.6] text-ink mt-0 mb-2">
+      <p className="font-prose text-[13px] leading-[1.6] text-ink mt-0 mb-2">
         Los metadatos guardados de esta página no se pueden leer, así que los
         campos de la derecha aparecen vacíos. Complétalos y guarda: eso
         reemplaza lo que había.
@@ -1684,7 +1684,7 @@ function MetadataDamageNotice({ detail }: { detail: string }) {
 function ConflictNotice({ body }: { body: string }) {
   return (
     <div className="border border-[var(--vendor-ochre)] px-4 py-4 mb-6">
-      <p className="font-mono text-[13px] leading-[1.6] text-ink mt-0 mb-3">
+      <p className="font-prose text-[13px] leading-[1.6] text-ink mt-0 mb-3">
         Alguien más guardó esta página mientras la editabas. No se ha
         sobrescrito nada. Copia tu texto, recarga y vuelve a aplicarlo.
       </p>
@@ -1692,12 +1692,12 @@ function ConflictNotice({ body }: { body: string }) {
         readOnly
         value={body}
         aria-label="Tu versión sin guardar, para copiar"
-        className="w-full h-40 border border-line bg-paper p-3 font-mono text-[12px] text-ink"
+        className="rounded-md w-full h-40 border border-line bg-paper p-3 font-mono text-[12px] text-ink"
       />
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="mt-3 inline-flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent"
+        className="mt-3 inline-flex items-center gap-2 border border-line px-3 py-1.5 font-prose text-xs text-muted hover:border-accent hover:text-accent rounded-md"
       >
         <CmsIcon name="refresh" size="xs" />
         Recargar

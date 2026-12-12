@@ -205,7 +205,7 @@ function AddressForm({
 
   return (
     <Section title="Dirección">
-      <p className="m-0 font-mono text-[13px] leading-[1.6] text-muted">
+      <p className="m-0 font-prose text-[13px] leading-[1.6] text-muted">
         La dirección anterior seguirá funcionando con una redirección
         permanente. Esta operación está reservada a personas.
       </p>
@@ -272,13 +272,13 @@ function RetireSection({ location }: { location: ContentLocationWithUsage }) {
 
   return (
     <Section title="Eliminar">
-      <p className="m-0 font-mono text-[13px] leading-[1.6] text-muted">
+      <p className="m-0 font-prose text-[13px] leading-[1.6] text-muted">
         Se retirará <strong className="text-ink">{location.label}</strong> de
         las opciones y del sitio. Sólo se permite cuando ninguna revisión activa
         la usa.
       </p>
       {blocked && (
-        <div className="mt-5 border border-line bg-card p-4">
+        <div className="rounded-md mt-5 border border-line bg-card p-4">
           <p className="m-0 font-mono text-[12px] tracking-label-wide text-[var(--vendor-ochre)] uppercase">
             En uso en {location.usageCount}{" "}
             {location.usageCount === 1 ? "página" : "páginas"}
@@ -295,7 +295,7 @@ function RetireSection({ location }: { location: ContentLocationWithUsage }) {
               </li>
             ))}
           </ul>
-          <p className="mt-4 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+          <p className="mt-4 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
             Quita esta ubicación de esas revisiones antes de eliminarla.
           </p>
         </div>
@@ -327,7 +327,7 @@ function RetireSection({ location }: { location: ContentLocationWithUsage }) {
               type="button"
               disabled={pending}
               onClick={() => setConfirming(false)}
-              className="cursor-pointer px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase transition-colors hover:text-accent disabled:opacity-45"
+              className="cursor-pointer px-3 py-2 font-prose text-xs text-muted transition-colors hover:text-accent disabled:opacity-45"
             >
               Cancelar
             </button>
@@ -356,7 +356,7 @@ function Section({
 }) {
   return (
     <section className="mt-12 border-t border-line pt-6">
-      <h2 className="m-0 mb-4 font-display text-[20px] font-semibold tracking-[-0.015em]">
+      <h2 className="m-0 mb-4 font-display text-[20px] font-medium tracking-[-0.015em]">
         {title}
       </h2>
       {children}
@@ -418,7 +418,7 @@ function CancelLink({
       href="/cms/locations"
       aria-disabled={disabled}
       className={cn(
-        "ml-auto px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase no-underline transition-colors hover:text-accent",
+        "ml-auto px-3 py-2 font-prose text-xs text-muted no-underline transition-colors hover:text-accent",
         disabled && "pointer-events-none opacity-45",
       )}
     >
@@ -453,7 +453,7 @@ function ActionError({ error }: { error: string | null }) {
   return error ? (
     <p
       role="alert"
-      className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-mono text-[13px] text-ink"
+      className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-prose text-[13px] text-ink"
     >
       {error}
     </p>
@@ -461,9 +461,9 @@ function ActionError({ error }: { error: string | null }) {
 }
 
 const INPUT =
-  "w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+  "rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
 const PRIMARY =
-  "cursor-pointer border border-accent bg-accent px-3 py-2 font-mono text-micro tracking-label-wide text-paper uppercase transition-colors hover:border-ink hover:bg-ink disabled:cursor-not-allowed disabled:opacity-45";
+  "rounded-md cursor-pointer border border-accent bg-accent px-3 py-2 font-mono text-micro tracking-label-wide text-paper uppercase transition-colors hover:border-ink hover:bg-ink disabled:cursor-not-allowed disabled:opacity-45";
 const SECONDARY =
   "cursor-pointer border border-line px-3 py-2 font-mono text-micro tracking-label-wide text-ink uppercase transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-45";
 const DANGER =

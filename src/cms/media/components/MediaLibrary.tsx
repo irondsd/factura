@@ -340,7 +340,7 @@ export function MediaLibrary({
     >
       {dragging && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center border-2 border-dashed border-accent bg-paper/90">
-          <p className="font-mono text-[14px] text-accent">
+          <p className="font-prose text-[14px] text-accent-text">
             Suelta las imágenes para subirlas
           </p>
         </div>
@@ -422,7 +422,7 @@ export function MediaLibrary({
         <button
           onClick={reconcile}
           disabled={pending}
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-line px-2 py-1.5 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-50"
+          className="rounded-md mt-6 inline-flex w-full items-center justify-center gap-2 border border-line px-2 py-1.5 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-50"
           title="Vuelve a derivar el uso desde las páginas y compara el bucket con el catálogo"
         >
           <CmsIcon name="refresh" size="sm" />
@@ -438,11 +438,11 @@ export function MediaLibrary({
             onKeyDown={(event) => event.key === "Enter" && refresh()}
             onBlur={() => refresh()}
             placeholder="Buscar por nombre, archivo o texto alternativo"
-            className="min-w-[240px] flex-1 border border-line bg-card px-3 py-2 font-mono text-[13px]"
+            className="rounded-md min-w-[240px] flex-1 border border-line bg-card px-3 py-2 font-mono text-[13px]"
           />
           <button
             onClick={() => input.current?.click()}
-            className="inline-flex items-center justify-center gap-2 border border-accent px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-accent"
+            className="inline-flex items-center justify-center gap-2 border border-accent px-3 py-2 font-prose text-xs text-accent rounded-md"
           >
             <CmsIcon name="upload" size="sm" />
             Seleccionar imágenes
@@ -461,7 +461,7 @@ export function MediaLibrary({
         </div>
 
         {notice && (
-          <p className="mb-4 border border-line bg-card px-3 py-2 font-mono text-[12px] text-muted">
+          <p className="rounded-md mb-4 border border-line bg-card px-3 py-2 font-prose text-[12px] text-muted">
             {notice}{" "}
             <button className="underline" onClick={() => setNotice(null)}>
               cerrar
@@ -506,7 +506,7 @@ export function MediaLibrary({
         )}
 
         {view.kind === "trash" && (
-          <p className="mb-4 border border-line border-dashed px-3 py-2 font-mono text-[12px] text-muted">
+          <p className="mb-4 border border-line border-dashed px-3 py-2 font-prose text-[12px] text-muted">
             Los archivos en la papelera conservan sus bytes {graceDays} días y
             pueden restaurarse en cualquier momento. Nada se borra al quitar una
             imagen de una página: eso solo actualiza dónde se usa.
@@ -514,14 +514,17 @@ export function MediaLibrary({
         )}
 
         {assets.length === 0 ? (
-          <p className="border border-dashed border-line px-5 py-12 text-center font-mono text-[14px] text-muted">
+          <p className="border border-dashed border-line px-5 py-12 text-center font-prose text-[14px] text-muted">
             {emptyMessage(view)} Arrastra imágenes aquí para subirlas (máximo{" "}
             {formatBytes(maxBytes)} cada una).
           </p>
         ) : (
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {assets.map((asset) => (
-              <li key={asset.id} className="border border-line bg-card">
+              <li
+                key={asset.id}
+                className="rounded-md border border-line bg-card"
+              >
                 <Link
                   href={`/cms/media/${asset.id}`}
                   className="block no-underline text-ink"

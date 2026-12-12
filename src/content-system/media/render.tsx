@@ -55,7 +55,7 @@ export async function mediaComponents(
         // opens the CMS to find it.
         return (
           <span
-            className="my-6 block border border-dashed border-line px-4 py-6 text-center font-mono text-[12px] text-muted"
+            className="my-5 block rounded-md border border-dashed border-line px-4 py-6 text-center font-mono text-[12px] text-muted"
             data-media-unresolved={parsed.id}
           >
             Imagen no disponible
@@ -68,7 +68,7 @@ export async function mediaComponents(
           media={resolved}
           alt={alt ?? undefined}
           placement="article"
-          className="my-6 w-full border border-line"
+          className="fd-media my-5 w-full"
         />
       );
     },

@@ -51,11 +51,13 @@ export default function RentalReceiptPage() {
     <main className={SHELL}>
       <JsonLd data={faqPageLd(receiptFaq, "es")} />
       <header className="max-w-[790px] pt-12 sm:pt-16">
-        <p className="font-mono text-xs text-accent">Recibos de alquiler</p>
-        <h1 className="mt-4 font-display text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[48px]">
+        <p className="font-prose text-xs text-accent-text">
+          Recibos de alquiler
+        </p>
+        <h1 className="mt-4 fd-content-title">
           Modelo de recibo de alquiler para rellenar e imprimir
         </h1>
-        <p className="mt-5 max-w-[680px] font-mono text-[14px] leading-[1.8] text-ink/80">
+        <p className="mt-5 max-w-[680px] font-prose text-[14px] leading-[1.8] text-ink/80">
           Este modelo de recibo de alquiler para rellenar deja constancia de un
           pago en Argentina. Completá los datos y descargá el PDF gratis, sin
           crear una cuenta. Si preferís llenarlo a mano, bajá el modelo en
@@ -70,7 +72,7 @@ export default function RentalReceiptPage() {
             Completar el recibo online
           </a>
         </div>
-        <p className="mt-4 font-mono text-[12px] leading-[1.8] text-ink/80">
+        <p className="mt-4 font-prose text-[12px] leading-[1.8] text-ink/80">
           El recibo no reemplaza el comprobante fiscal de ARCA cuando
           corresponde emitirlo.
         </p>
@@ -139,7 +141,7 @@ export default function RentalReceiptPage() {
           </p>
         </section>
         <aside className="mt-10 border-l-2 border-accent bg-paper-tint px-5 py-4">
-          <h2 className="font-display text-[20px] font-semibold">Aviso</h2>
+          <h2 className="font-display text-[20px] font-medium">Aviso</h2>
           <p className={`${prose} mt-2 text-[13px]`}>
             Este modelo deja constancia de los datos que ingresás y se descarga
             sin firma. No verifica el pago, la identidad ni la autorización de

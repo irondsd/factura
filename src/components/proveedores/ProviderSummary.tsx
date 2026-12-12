@@ -118,7 +118,7 @@ export function ProviderSummary({
             </div>
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-3.5 @xl:gap-2.5">
-            <h2 className="m-0 font-display text-[26px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-ink @xl:text-[30px]">
+            <h2 className="m-0 font-display text-[26px] leading-[1.1] font-medium tracking-[-0.02em] text-balance text-ink @xl:text-[30px]">
               ¿Qué es {name}
               <span className="text-accent">?</span>
             </h2>

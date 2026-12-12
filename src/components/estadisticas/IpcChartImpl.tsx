@@ -139,7 +139,7 @@ function ChartTooltip({
   const row = active ? payload?.[0]?.payload : undefined;
   if (!row) return null;
   return (
-    <div className="bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[210px]">
+    <div className="rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[210px]">
       <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
         {row.title}
       </div>
@@ -197,7 +197,7 @@ function Header({
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           {title}
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           <span className="text-ink">{MEASURE[measure]}</span> · Máximo{" "}
           {percent(max.value)} ({shortTitle(max.title)}) · Mínimo{" "}
           {percent(min.value)} ({shortTitle(min.title)}) · Último dato{" "}
@@ -313,7 +313,7 @@ function MultiTooltip({
   if (rows.length === 0) return null;
 
   return (
-    <div className="bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[220px]">
+    <div className="rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[220px]">
       <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
         {row.title} · variación interanual
       </div>

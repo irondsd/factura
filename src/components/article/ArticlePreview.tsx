@@ -27,7 +27,7 @@ export function ArticlePreview({
       alt={alt}
       placement="preview"
       className={cn(
-        "w-full aspect-video object-cover border border-line bg-card",
+        "fd-media w-full aspect-video object-cover bg-card",
         className,
       )}
     />

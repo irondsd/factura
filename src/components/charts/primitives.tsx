@@ -33,21 +33,19 @@ export function ChartCard({
       // Recharts' ResponsiveContainer renders a fixed-width SVG, which would
       // otherwise pin a grid track's auto-minimum and stop `1fr` from
       // distributing width — collapsing the card. min-w-0 frees the track.
-      className={cn("bg-card border border-line min-w-0", className)}
+      className={cn("fd-panel min-w-0", className)}
       style={{ padding: pad }}
     >
       {(title || action) && (
         <div className="flex items-baseline justify-between gap-3 mb-[14px]">
           <div>
             {title && (
-              <p className="font-mono text-micro uppercase tracking-label-wide text-muted">
+              <p className="font-display text-lg font-medium leading-tight text-ink">
                 {title}
               </p>
             )}
             {caption && (
-              <p className="font-mono text-xs text-muted mt-1 opacity-85">
-                {caption}
-              </p>
+              <p className="mt-1 font-prose text-xs text-muted">{caption}</p>
             )}
           </div>
           {action}
@@ -103,7 +101,8 @@ export function Display({
   return (
     <Tag
       className={cn(
-        "font-display font-semibold tracking-tight text-ink",
+        "font-display tracking-tight text-ink",
+        Tag === "h1" ? "font-medium" : "font-semibold",
         className,
       )}
       style={{ fontSize: size }}

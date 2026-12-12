@@ -45,7 +45,7 @@ export function BarriosSubestimadosComparador() {
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           Cambiá la prioridad, no los datos
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           Precio y seguridad son posiciones oficiales; transporte, verde y
           futuro son evaluaciones editoriales publicadas en esta misma figura.
         </p>
@@ -77,7 +77,7 @@ export function BarriosSubestimadosComparador() {
         {ordered.map(({ candidate, score }, index) => (
           <div
             key={candidate.id}
-            className="border border-line bg-paper/35 p-4"
+            className="rounded-md border border-line bg-paper/35 p-4"
           >
             <div className="flex items-baseline justify-between gap-4">
               <div className="font-display text-[20px] font-semibold text-ink">

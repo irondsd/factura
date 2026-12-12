@@ -86,7 +86,7 @@ export function CmsSearch() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 cursor-pointer items-center gap-6 border border-line bg-transparent px-2.5 py-1.5 font-mono text-micro uppercase tracking-label text-muted transition-colors hover:border-ink hover:text-ink lg:min-h-0"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-6 border border-line bg-transparent px-2.5 py-1.5 font-prose text-xs text-muted transition-colors hover:border-ink hover:text-ink lg:min-h-0 rounded-md"
       >
         <span>Buscar</span>
         {/* The shortcut is shown where there is room for it and dropped where
@@ -183,7 +183,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
         aria-label="Buscar en el CMS"
         tabIndex={-1}
         className={cn(
-          "relative flex w-[min(880px,96vw)] flex-col border border-line bg-card shadow-pop outline-none",
+          "fd-panel relative flex w-[min(880px,96vw)] flex-col shadow-pop outline-none",
           tall ? "h-[min(760px,88vh)]" : "max-h-[88vh]",
         )}
       >
@@ -225,7 +225,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
               autoComplete="off"
               spellCheck={false}
               placeholder="Buscar en títulos y contenido…"
-              className="min-w-0 flex-1 border-0 bg-transparent p-0 font-display text-[21px] tracking-[-0.015em] text-ink outline-none placeholder:font-mono placeholder:text-[16px] placeholder:tracking-normal placeholder:text-muted"
+              className="min-w-0 flex-1 border-0 bg-transparent p-0 font-display text-[21px] tracking-[-0.015em] text-ink outline-none placeholder:font-prose placeholder:text-base placeholder:tracking-normal placeholder:text-muted"
             />
             {/* Only once there is something to clear, so the field is not
                 permanently carrying a control that would do nothing. */}
@@ -254,7 +254,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
             <button
               type="submit"
               disabled={!canSearch || busy}
-              className="shrink-0 cursor-pointer border border-ink bg-ink px-4 py-2 font-mono text-micro uppercase tracking-label-wide text-paper transition-colors hover:border-accent hover:bg-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-muted"
+              className="shrink-0 cursor-pointer border border-ink bg-ink px-4 py-2 font-prose text-xs text-paper transition-colors hover:border-accent hover:bg-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-muted rounded-md"
             >
               {/* The trailing arrow the site's own CTAs wear. */}
               {busy ? "…" : "Buscar →"}
@@ -270,7 +270,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                 onClick={() => toggleSection(section.id)}
               />
             ))}
-            <p className="ml-auto m-0 font-mono text-[12px] text-muted">
+            <p className="ml-auto m-0 font-prose text-[12px] text-muted">
               <Hint
                 busy={busy}
                 failed={failed}
@@ -291,7 +291,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
           // nothing on screen moves — only the highlighted area widens.
           <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2 sm:px-4">
             {busy && !hasResults ? (
-              <p className="my-10 text-center font-mono text-[13px] text-muted">
+              <p className="my-10 text-center font-prose text-[13px] text-muted">
                 Buscando…
               </p>
             ) : hasResults ? (
@@ -306,7 +306,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
                 ))}
               </ul>
             ) : (
-              <p className="my-8 text-center font-mono text-[13px] leading-[1.7] text-muted">
+              <p className="my-8 text-center font-prose text-[13px] leading-[1.7] text-muted">
                 Nada coincide con «{applied?.term ?? trimmed}»
                 {sections.length < ALL_SECTIONS.length &&
                   " en las secciones elegidas"}
@@ -379,7 +379,7 @@ function SectionChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "cursor-pointer border px-3 py-1 font-mono text-micro uppercase tracking-label-wide transition-colors",
+        "cursor-pointer border px-3 py-1 font-prose text-xs transition-colors rounded-md",
         active
           ? "border-accent text-accent"
           : "border-dashed border-line text-muted hover:border-ink hover:text-ink",
@@ -417,7 +417,7 @@ function SearchHitRow({
             <span className="font-mono text-micro uppercase tracking-label-wide text-accent">
               {section?.label ?? hit.section}
             </span>
-            <span className="min-w-0 font-display text-[16px] font-semibold tracking-[-0.01em]">
+            <span className="min-w-0 font-display text-[16px] font-medium tracking-[-0.01em]">
               {hit.title ? (
                 <Highlighted text={hit.title} term={term} />
               ) : (

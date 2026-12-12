@@ -60,11 +60,11 @@ export function CmsShell({
       {/* The banner says what this is on every screen. There is one CMS and it
           edits the live public site; a tab that looks like the app is exactly
           the confusion worth spending a header on. */}
-      <header className="sticky top-0 z-20 border-b border-line bg-[color-mix(in_srgb,var(--card)_70%,transparent)] backdrop-blur-[4px]">
-        <div className="relative mx-auto flex w-full max-w-[1100px] items-center gap-2 px-4 py-3 sm:px-5 lg:gap-8 lg:py-3.5">
+      <header className="sticky top-0 z-20 border-b border-line bg-[color-mix(in_srgb,var(--paper)_94%,transparent)] backdrop-blur-sm">
+        <div className="relative mx-auto flex w-full max-w-[var(--shell-wide)] items-center gap-2 px-4 py-3 sm:px-5 lg:gap-8 lg:py-3.5">
           <Link
             href="/cms"
-            className="shrink-0 font-display font-semibold text-[20px] tracking-[-0.01em] no-underline text-ink"
+            className="shrink-0 font-display font-medium text-[26px] tracking-[-0.04em] no-underline text-ink"
           >
             Factura<span className="text-accent">.</span>CMS
           </Link>
@@ -81,7 +81,7 @@ export function CmsShell({
             </div>
             <span
               aria-hidden="true"
-              className="grid size-[30px] place-items-center bg-ink font-mono text-[11px] tracking-[0.08em] text-paper"
+              className="grid size-8 place-items-center rounded-full border border-line bg-paper-tint font-mono text-xs text-ink"
             >
               {initials(displayName)}
             </span>
@@ -90,7 +90,7 @@ export function CmsShell({
           <details className="group lg:hidden">
             <summary
               aria-label="Menú del CMS"
-              className="flex size-11 cursor-pointer list-none items-center justify-center border border-line text-muted transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none [&::-webkit-details-marker]:hidden"
+              className="flex size-11 cursor-pointer list-none items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none [&::-webkit-details-marker]:hidden"
             >
               <CmsIcon name="menu" size="md" className="group-open:hidden" />
               <CmsIcon
@@ -99,23 +99,23 @@ export function CmsShell({
                 className="hidden group-open:block"
               />
             </summary>
-            <div className="absolute inset-x-0 top-full z-40 border-y border-line bg-paper px-4 py-3 shadow-pop sm:px-5">
+            <div className="absolute inset-x-0 top-full z-40 hidden border-y border-line bg-paper px-4 py-3 shadow-pop group-open:block sm:px-5">
               <nav className="flex flex-col" aria-label="CMS móvil">
                 {NAV.map((l) => (
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="flex min-h-11 items-center border-b border-line/70 font-mono text-micro uppercase tracking-label-wide text-ink no-underline transition-colors last:border-b-0 hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+                    className="flex min-h-11 items-center border-b border-line/70 font-prose text-sm text-ink no-underline transition-colors last:border-b-0 hover:text-accent focus-visible:text-accent focus-visible:outline-none"
                   >
                     {l.label}
                   </Link>
                 ))}
               </nav>
-              <div className="mt-3 flex items-center justify-between border-t border-line pt-3 font-mono text-micro uppercase tracking-label-wide">
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-3 font-prose text-xs">
                 <span className="flex min-w-0 items-center gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="grid size-[30px] shrink-0 place-items-center bg-ink text-[11px] tracking-[0.08em] text-paper normal-case"
+                    className="grid size-8 shrink-0 place-items-center rounded-full border border-line bg-paper-tint font-mono text-xs text-ink"
                   >
                     {initials(displayName)}
                   </span>
@@ -123,7 +123,7 @@ export function CmsShell({
                     {displayName}
                   </span>
                 </span>
-                <span className="ml-4 shrink-0 text-accent">
+                <span className="shrink-0 text-accent-text">
                   {ROLE_LABELS[actor.role]}
                 </span>
               </div>
@@ -132,7 +132,7 @@ export function CmsShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full min-w-0 max-w-[1100px] flex-1 px-4 py-7 sm:px-5 md:py-10">
+      <main className="mx-auto w-full min-w-0 max-w-[var(--shell-wide)] flex-1 px-4 py-6 sm:px-5 md:py-8">
         {children}
       </main>
 
@@ -141,7 +141,7 @@ export function CmsShell({
           what prove both). This line is here so nobody reads a link's presence
           or absence as the security boundary. */}
       <footer className="border-t border-line">
-        <div className="mx-auto w-full max-w-[1100px] px-4 py-4 font-mono text-micro leading-relaxed text-muted sm:px-5">
+        <div className="mx-auto w-full max-w-[var(--shell-wide)] px-4 py-4 font-prose text-xs leading-relaxed text-muted sm:px-5">
           Herramienta interna. Los cambios en páginas publicadas se ven en el
           sitio público en la siguiente visita.
         </div>

@@ -53,7 +53,7 @@ export function BarriosSubestimadosContraste() {
                 {item.reason}
               </span>
             </div>
-            <p className="font-mono text-xs leading-[1.65] text-muted m-0">
+            <p className="font-prose text-xs leading-[1.65] text-muted m-0">
               {item.detail}
             </p>
           </div>

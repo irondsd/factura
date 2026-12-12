@@ -157,7 +157,7 @@ export function AuthorForm({ author }: { author?: ContentAuthorWithUsage }) {
       {error && (
         <p
           role="alert"
-          className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-mono text-[13px] leading-[1.6] text-ink"
+          className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-prose text-[13px] leading-[1.6] text-ink"
         >
           {error}
         </p>
@@ -175,7 +175,7 @@ export function AuthorForm({ author }: { author?: ContentAuthorWithUsage }) {
           href="/cms/authors"
           aria-disabled={pending}
           className={cn(
-            "ml-auto px-3 py-2 font-mono text-micro tracking-label-wide text-muted uppercase no-underline transition-colors hover:text-accent",
+            "ml-auto px-3 py-2 font-prose text-xs text-muted no-underline transition-colors hover:text-accent",
             pending && "pointer-events-none opacity-45",
           )}
         >
@@ -209,4 +209,4 @@ function FormField({
 }
 
 const INPUT =
-  "w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+  "rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";

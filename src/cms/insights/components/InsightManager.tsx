@@ -132,14 +132,14 @@ export function InsightManager({
       {notice && (
         <p
           role="status"
-          className="mt-5 mb-0 border-l-2 border-ok py-2 pl-4 font-mono text-[13px] text-ink"
+          className="mt-5 mb-0 border-l-2 border-ok py-2 pl-4 font-prose text-[13px] text-ink"
         >
           {notice}
         </p>
       )}
 
       {shown.length === 0 ? (
-        <p className="mt-7 mb-0 border-y border-line py-6 font-mono text-[13px] text-muted">
+        <p className="mt-7 mb-0 border-y border-line py-6 font-prose text-[13px] text-muted">
           {insights.length === 0
             ? "Todavía no hay destacados."
             : "Ningún destacado coincide con el filtro."}
@@ -245,7 +245,7 @@ function InsightRow({
           <p className="mt-1.5 mb-0 text-[15px] font-semibold text-ink">
             {insight.title}
           </p>
-          <p className="mt-1 mb-0 font-mono text-[12.5px] leading-[1.6] text-ink/75">
+          <p className="mt-1 mb-0 font-prose text-[12.5px] leading-[1.6] text-ink/75">
             {insight.body}
           </p>
           <p className="mt-1.5 mb-0 break-all font-mono text-[12px] text-muted">
@@ -263,7 +263,7 @@ function InsightRow({
             )}
           </p>
           {hidden && (
-            <p className="mt-1.5 mb-0 font-mono text-[12px] text-[var(--vendor-ochre)]">
+            <p className="mt-1.5 mb-0 font-prose text-[12px] text-[var(--vendor-ochre)]">
               No se muestra: la página está en{" "}
               {page ? STATUS_LABEL[page.status] : "ningún lado"}.
             </p>
@@ -449,7 +449,7 @@ function InsightForm({
       {error && (
         <p
           role="alert"
-          className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-mono text-[13px] leading-[1.6] text-ink"
+          className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-prose text-[13px] leading-[1.6] text-ink"
         >
           {error}
         </p>
@@ -498,7 +498,7 @@ function RowButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
     <button
       type="button"
       {...props}
-      className="cursor-pointer border-0 bg-transparent p-0 font-mono text-micro tracking-label-wide text-muted uppercase transition-colors hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+      className="cursor-pointer border-0 bg-transparent p-0 font-prose text-xs text-muted transition-colors hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
     />
   );
 }

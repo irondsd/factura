@@ -35,7 +35,7 @@ export function BackToTop() {
         // Sits below the sticky header's z-40 — the two never overlap, and if
         // the mobile menu ever grows a scrim this stays under it.
         "fixed bottom-5 right-5 z-30 flex h-11 w-11 items-center justify-center",
-        "border border-line bg-card text-muted shadow-pop",
+        "rounded-md border border-line bg-card text-muted shadow-pop",
         "transition-[opacity,transform,color,border-color] duration-200 ease-out",
         "hover:border-accent hover:text-accent",
         shown

@@ -43,7 +43,7 @@ export function UserDirectory({
 
   return (
     <>
-      <dl className="mt-8 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+      <dl className="rounded-md mt-8 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
         <Metric label="Cuentas" value={metrics.totalUsers} detail="en total" />
         <Metric
           label="Nuevas"
@@ -71,7 +71,7 @@ export function UserDirectory({
         <form action="/cms/users" method="get" className="w-full max-w-[430px]">
           <label
             htmlFor="user-search"
-            className="mb-2 block font-mono text-micro font-medium tracking-label-wide text-muted uppercase"
+            className="mb-2 block font-prose text-xs font-medium text-muted"
           >
             Buscar por nombre o correo
           </label>
@@ -82,12 +82,12 @@ export function UserDirectory({
               type="search"
               defaultValue={query.search ?? ""}
               maxLength={120}
-              className="min-h-11 min-w-0 flex-1 border border-line bg-paper px-3 font-mono text-[13px] text-ink outline-none placeholder:text-muted/70 focus:border-accent"
+              className="rounded-md min-h-11 min-w-0 flex-1 border border-line bg-paper px-3 font-mono text-[13px] text-ink outline-none placeholder:text-muted/70 focus:border-accent"
               placeholder="ana@ejemplo.com"
             />
             <button
               type="submit"
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-l-0 border-line bg-card px-4 font-mono text-micro tracking-label-wide text-ink uppercase transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-l-0 border-line bg-card px-4 font-prose text-xs text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
             >
               <CmsIcon name="search" />
               Buscar
@@ -95,7 +95,7 @@ export function UserDirectory({
           </div>
         </form>
 
-        <p className="m-0 shrink-0 font-mono text-[12px] text-muted">
+        <p className="m-0 shrink-0 font-prose text-[12px] text-muted">
           {page.matching.toLocaleString("es-AR")}{" "}
           {page.matching === 1 ? "resultado" : "resultados"}
           {query.search && (
@@ -114,7 +114,7 @@ export function UserDirectory({
           <p className="m-0 font-display text-[20px] font-semibold text-ink">
             No encontramos usuarios
           </p>
-          <p className="mt-2 mb-0 font-mono text-[13px] leading-[1.6] text-muted">
+          <p className="mt-2 mb-0 font-prose text-[13px] leading-[1.6] text-muted">
             Prueba con otra parte del nombre o del correo.
           </p>
         </div>
@@ -200,7 +200,7 @@ function Metric({
       <dd className="mt-2 mb-0 font-display text-[28px] font-semibold leading-none tabular-nums text-ink">
         {value.toLocaleString("es-AR")}
       </dd>
-      <dd className="mt-2 mb-0 truncate font-mono text-[11px] text-muted">
+      <dd className="mt-2 mb-0 truncate font-prose text-[11px] text-muted">
         {detail}
       </dd>
     </div>
@@ -213,7 +213,7 @@ function UserRow({ user, now }: { user: CmsUserSummary; now: number }) {
     <tr className="border-b border-line/70 transition-colors hover:bg-card/70">
       <td className="py-4 pr-5 align-top">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-card font-display text-[13px] font-semibold text-ink">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-card font-display text-[13px] font-medium text-ink">
             {initials(label)}
           </span>
           <span className="min-w-0">

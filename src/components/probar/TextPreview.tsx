@@ -30,7 +30,7 @@ export function TextPreview({
     <div className="flex flex-col gap-1.5">
       <span className={microLabel}>{p.whatWeSaw}</span>
       <pre
-        className={`receipt-edge bg-card border border-line overflow-hidden whitespace-pre-wrap break-words font-mono text-ink/80 leading-[1.7] ${
+        className={`rounded-panel bg-card border border-line overflow-hidden whitespace-pre-wrap break-words font-mono text-ink/80 leading-[1.7] ${
           compact
             ? "max-h-[120px] p-2.5 text-[9.5px]"
             : "max-h-[260px] p-3.5 text-[10.5px]"

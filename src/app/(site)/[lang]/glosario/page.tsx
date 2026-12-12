@@ -67,15 +67,11 @@ export default async function GlossaryPage({ params }: Props) {
         {/* ── Head ─────────────────────────────────────────────── */}
         <header className="max-w-[680px] pt-14 pb-2">
           <Eyebrow tone="accent">{g.eyebrow}</Eyebrow>
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-[18px] mb-0">
-            {g.title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {g.intro}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{g.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{g.intro}</p>
           {/* The caveat belongs with the definitions, not in a section of its
               own: these describe the usual case, and bills vary. */}
-          <p className="font-mono text-[12.5px] leading-[1.65] text-muted mt-5 border-l-2 border-[var(--accent-line)] pl-3.5">
+          <p className="font-prose text-[12.5px] leading-[1.65] text-muted mt-5 border-l-2 border-[var(--accent-line)] pl-3.5">
             {g.note}
           </p>
         </header>
@@ -105,13 +101,13 @@ export default async function GlossaryPage({ params }: Props) {
         {/* ── Groups ───────────────────────────────────────────── */}
         {g.groups.map((group) => (
           <section key={group.id} id={group.id} className="pt-12 scroll-mt-20">
-            <h2 className="font-display font-semibold text-[23px] sm:text-[25px] tracking-tight m-0">
+            <h2 className="font-display font-medium text-[23px] sm:text-[25px] tracking-tight m-0">
               {group.label}
             </h2>
             {/* Group blurbs carry a link or two — same trusted-HTML rule. */}
             <p
               className={cn(
-                "font-mono text-[13.5px] leading-[1.7] text-muted mt-2 mb-0 max-w-[68ch]",
+                "font-prose text-[13.5px] leading-[1.7] text-muted mt-2 mb-0 max-w-[68ch]",
                 "[&_a]:text-accent [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-[3px]",
               )}
               dangerouslySetInnerHTML={{ __html: group.blurb }}
@@ -149,10 +145,10 @@ export default async function GlossaryPage({ params }: Props) {
 
         {/* ── Closing CTA ──────────────────────────────────────── */}
         <section className="fd-card mt-14 mb-16 px-7 pt-9 pb-12 text-center">
-          <h2 className="font-display font-semibold text-[28px] tracking-tight m-0 mb-2">
+          <h2 className="font-display font-medium text-[28px] tracking-tight m-0 mb-2">
             {g.ctaTitle}
           </h2>
-          <p className="font-mono text-sm text-muted m-0 mb-[22px]">
+          <p className="font-prose text-sm text-muted m-0 mb-[22px]">
             {g.ctaBody}
           </p>
           <Button

@@ -46,14 +46,17 @@ export function Resumen({ children }: { children?: React.ReactNode }) {
     // a screen reader should be able to find it as a landmark and skip it once
     // they have heard it. The sections that render this are Spanish-only (see
     // the note in `components/guides/cta.tsx`), so the label is inline Spanish.
-    <aside aria-label="Resumen" className="my-7 bg-paper-tint px-6 py-[22px]">
+    <aside
+      aria-label="Resumen"
+      className="fd-tinted-panel my-7 px-5 py-5 sm:px-6"
+    >
       {/* A div, not a p: MDX wraps the child prose in its own <p>, and a <p>
           inside a <p> is invalid HTML that React reports as a hydration
           failure. The child selectors give that wrapper the block's type —
           the article's size and family, at full ink rather than the body's
           90%, which is the whole of the emphasis here — and collapse the
           margins the markdown map would otherwise add inside the padding. */}
-      <div className="font-mono text-[15px] leading-[26px] text-ink text-pretty [&>p]:my-0 [&>p]:font-mono [&>p]:text-[15px] [&>p]:leading-[26px] [&>p]:text-ink [&>p+p]:mt-4">
+      <div className="fd-prose text-pretty [&>p]:my-0 [&>p+p]:mt-4">
         {children}
       </div>
     </aside>

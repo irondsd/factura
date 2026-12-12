@@ -182,7 +182,7 @@ export function TaskDetail({
 
         <aside
           aria-label="Estado de la tarea"
-          className="receipt-edge row-start-1 flex flex-col gap-[18px] border border-line bg-card px-5 pt-5 pb-8 md:sticky md:top-24 md:row-start-auto"
+          className="rounded-panel row-start-1 flex flex-col gap-[18px] border border-line bg-card px-5 pt-5 pb-8 md:sticky md:top-24 md:row-start-auto"
         >
           {archived ? (
             <div className="flex flex-col gap-[5px]">

@@ -15,6 +15,10 @@ import { cn } from "@/lib/cn";
 // usual `truncate` / `overflow-x-auto` escape hatches inside actually work.
 export const SHELL = "w-full max-w-[1040px] mx-auto px-5 sm:px-8";
 
+// The homepage fits a ledger beside the headline and three editorial previews.
+export const WIDE_SHELL =
+  "mx-auto w-full max-w-[var(--shell-wide)] px-5 sm:px-8";
+
 // Anchor props for every link that leaves the public site for the signed-in
 // app — sign-in, above all. A visitor reading the FAQ, halfway through a /probar
 // drop, or mid-guide loses their place if /login takes over the tab, and the
@@ -25,8 +29,7 @@ export const SHELL = "w-full max-w-[1040px] mx-auto px-5 sm:px-8";
 export const NEW_TAB = { target: "_blank", rel: "noopener" } as const;
 
 // Nav-link styling shared by the header and footer.
-export const NAV_LINK =
-  "font-mono text-micro uppercase tracking-[0.16em] text-muted no-underline whitespace-nowrap transition-colors hover:text-accent";
+export const NAV_LINK = "fd-nav-link whitespace-nowrap";
 
 // `size` is a raw CSS font-size, so the landing hero can hand it a `clamp()`
 // that scales the wordmark with the viewport while every other placement keeps
@@ -34,7 +37,7 @@ export const NAV_LINK =
 export function Wordmark({ size = 34 }: { size?: number | string }) {
   return (
     <span
-      className="font-display font-semibold tracking-tight text-ink leading-none"
+      className="font-display font-medium tracking-tight text-ink leading-none"
       style={{ fontSize: size }}
     >
       Factura<span className="text-accent">.</span>
@@ -55,8 +58,8 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "font-mono text-micro uppercase tracking-label-wide",
-        tone === "accent" ? "text-accent" : "text-muted",
+        "fd-label",
+        tone === "accent" && "text-accent-text",
         className,
       )}
     >

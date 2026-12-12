@@ -62,7 +62,7 @@ function formatExact(v: number, currency: string): string {
 }
 
 const tooltipBox =
-  "bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
+  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 const tooltipHeader = "uppercase tracking-[0.14em] text-muted mb-1.5";
 

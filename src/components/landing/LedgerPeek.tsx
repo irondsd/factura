@@ -1,295 +1,213 @@
-import type { Locale } from "@/i18n/config";
-import { getI18n } from "@/i18n/server";
+import { interpolate, type Dictionary, type Locale } from "@/i18n/config";
+import type { demoOverview } from "@/lib/demo/fixtures";
+import { formatMoney, formatMonth, formatMonthShort } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { Eyebrow, Wordmark } from "./parts";
 
-// A faithful, static slice of the product's Overview screen — used as the
-// "peek inside" on the landing page. Purely visual: no data, no interactivity.
-// Vendor swatch colors come from the shared .vbg-* classes (globals.css); only
-// genuinely dynamic values (bar heights, the donut ring) use inline styles, the
-// same way the real chart components do.
+type Overview = ReturnType<typeof demoOverview>;
 
-type Vendor = "dark-earth" | "burnt-orange" | "taupe" | "sage";
-
-const SHARE: {
-  name: string;
-  pct: number;
-  vendor: Vendor;
-  awaiting?: boolean;
-}[] = [
-  { name: "Expensas", pct: 84, vendor: "dark-earth" },
-  { name: "MetroGAS", pct: 6, vendor: "burnt-orange", awaiting: true },
-  { name: "Personal", pct: 6, vendor: "taupe" },
-  { name: "Edesur", pct: 4, vendor: "sage" },
-];
-
-const vbg: Record<Vendor, string> = {
-  "dark-earth": "vbg-dark-earth",
-  "burnt-orange": "vbg-burnt-orange",
-  taupe: "vbg-taupe",
-  sage: "vbg-sage",
+type Props = {
+  overview: Overview;
+  locale: Locale;
+  t: Dictionary;
 };
 
-// Conic ring for the donut, built from the cumulative share. Uses vendor CSS
-// vars (no raw hex), but the gradient itself can't be a utility class.
-const donutRing = (() => {
-  const varOf: Record<Vendor, string> = {
-    "dark-earth": "var(--vendor-dark-earth)",
-    "burnt-orange": "var(--vendor-burnt-orange)",
-    taupe: "var(--vendor-taupe)",
-    sage: "var(--vendor-sage)",
-  };
-  let at = 0;
-  const stops = SHARE.map((s) => {
-    const start = at;
-    at += s.pct;
-    return `${varOf[s.vendor]} ${start}% ${at}%`;
+export function LedgerSummary({ overview, locale, t }: Props) {
+  const series = overview.byCurrency.ARS.series.slice(-6);
+  const ceiling = Math.max(...series.map((entry) => entry.total), 1);
+  const received = overview.awaiting.filter((bill) => bill.received);
+  const billsIn = interpolate(t.overview.billsIn, {
+    in: overview.billsIn,
+    expected: overview.billsExpected,
   });
-  return `conic-gradient(from -90deg, ${stops.join(", ")})`;
-})();
 
-export async function LedgerPeek({
-  compact = false,
-  locale,
-}: {
-  compact?: boolean;
-  locale: Locale;
-}) {
-  const { t } = await getI18n(locale);
   return (
-    <div className="receipt-edge bg-card border border-line shadow-receipt">
-      {/* faux top bar */}
-      <div className="flex items-center justify-between gap-3 py-3 px-4 border-b border-line">
-        <div className="flex items-center gap-[18px] flex-wrap">
-          <Wordmark size={16} />
-          <div className="flex gap-3.5">
-            <PeekNav active>{t.nav.overview}</PeekNav>
-            <PeekNav>{t.nav.insights}</PeekNav>
-            <PeekNav>{t.nav.bills}</PeekNav>
-          </div>
+    <figure className="fd-paper-stage min-w-0 rounded-[20px] px-3 pt-4 sm:px-6 sm:pt-6 lg:px-9 lg:pt-8">
+      <div className="fd-panel overflow-hidden shadow-receipt">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-3 sm:px-5">
+          <span className="font-display text-xl leading-none font-semibold">
+            {overview.property.nickname}
+          </span>
+          <span className="font-mono text-xs text-ink-secondary">
+            {formatMonth(overview.month, locale)}
+          </span>
         </div>
-      </div>
-
-      {/* total block */}
-      <div className="pt-[18px] px-[18px] pb-4">
-        <div className="mb-2">
-          <Eyebrow>{t.peek.period}</Eyebrow>
-        </div>
-        <div className="font-display font-semibold text-[42px] tracking-tight leading-none text-ink">
-          $ 429.638
-        </div>
-        <div className="font-mono text-[11.5px] text-muted mt-2.5">
-          {t.peek.billsIn} · ≈ US$ 295,39 ·{" "}
-          <span className="text-accent">{t.peek.awaiting}</span>
-        </div>
-      </div>
-
-      <SpendChart locale={locale} />
-
-      {/* vendor-share card */}
-      <div className="border-t border-line pt-4 px-[18px] pb-7">
-        <div className="flex items-center justify-between mb-4">
-          <Eyebrow className="text-ink tracking-[0.14em]">
-            {t.peek.whereMoneyGoes}
-          </Eyebrow>
-          <MiniToggle left="ARS" right="USD" />
-        </div>
-        <div
-          className={cn(
-            "flex items-center gap-[22px]",
-            compact ? "flex-nowrap" : "flex-wrap",
-          )}
-        >
-          {/* donut */}
-          <div
-            className="relative w-[124px] h-[124px] rounded-full flex-none"
-            style={{ background: donutRing }}
-          >
-            {/* Currency alone in the hole. The app's own donut labels itself
-                "por proveedor" underneath, but this ring is drawn at the
-                landing page's smaller scale, where that line runs into the
-                ring on both sides — and the heading over it already says
-                where the money goes. */}
-            <div className="absolute inset-[22px] rounded-full bg-card flex items-center justify-center">
-              <span className="font-display font-semibold text-[19px] tracking-[-0.01em]">
-                AR$
-              </span>
+        <div className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+            <div>
+              <p className="mb-1 font-mono text-xs text-ink-secondary">
+                {t.peek.monthTotal}
+              </p>
+              <p className="font-display text-[clamp(2rem,4vw,3rem)] leading-none font-semibold tracking-[-0.04em]">
+                {formatMoney(overview.thisMonthTotal, "ARS")}
+              </p>
             </div>
-          </div>
-          {/* legend */}
-          <div className="flex-1 min-w-[160px] flex flex-col gap-[9px]">
-            {SHARE.map((s) => (
-              <div key={s.name} className="flex items-center gap-[9px]">
-                <span
-                  className={cn("w-[11px] h-[11px] flex-none", vbg[s.vendor])}
-                />
-                <span className="font-mono text-[13px] text-ink whitespace-nowrap">
-                  {s.awaiting && <span className="text-accent">△ </span>}
-                  {s.name}
-                </span>
-                <span className="ml-auto font-mono text-[13px] font-medium text-ink">
-                  {s.pct}%
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PeekNav({
-  children,
-  active,
-}: {
-  children: React.ReactNode;
-  active?: boolean;
-}) {
-  return (
-    <span
-      className={cn(
-        "font-mono text-[10px] tracking-[0.14em] uppercase underline-offset-[3px]",
-        active ? "text-accent underline decoration-dotted" : "text-muted",
-      )}
-    >
-      {children}
-    </span>
-  );
-}
-
-// Decorative ARS/USD (or 12 MO/24 MO) toggle — the left segment reads active.
-function MiniToggle({ left, right }: { left: string; right: string }) {
-  return (
-    <div className="inline-flex border border-line">
-      <span className="font-mono text-[9.5px] tracking-[0.08em] py-[3px] px-[7px] uppercase bg-ink text-paper">
-        {left}
-      </span>
-      <span className="font-mono text-[9.5px] tracking-[0.08em] py-[3px] px-[7px] uppercase text-muted">
-        {right}
-      </span>
-    </div>
-  );
-}
-
-// Monthly vendor breakdown in thousands of pesos; trailing months are still
-// filling in (rendered as a single gray "incomplete" bar).
-type Month =
-  | {
-      m: string;
-      expensas: number;
-      personal: number;
-      metrogas: number;
-      edesur: number;
-    }
-  | { m: string; incomplete: number };
-
-const MONTHS: Month[] = [
-  { m: "Jul", expensas: 430, personal: 18, metrogas: 55, edesur: 17 },
-  { m: "Aug", expensas: 435, personal: 15, metrogas: 62, edesur: 18 },
-  { m: "Sep", expensas: 430, personal: 16, metrogas: 20, edesur: 14 },
-  { m: "Oct", expensas: 440, personal: 17, metrogas: 28, edesur: 15 },
-  { m: "Nov", expensas: 438, personal: 16, metrogas: 25, edesur: 16 },
-  { m: "Dec", expensas: 435, personal: 15, metrogas: 24, edesur: 16 },
-  { m: "Jan", expensas: 432, personal: 14, metrogas: 12, edesur: 14 },
-  { m: "Feb", expensas: 428, personal: 16, metrogas: 20, edesur: 14 },
-  { m: "Mar", expensas: 455, personal: 18, metrogas: 30, edesur: 19 },
-  { m: "Apr", incomplete: 515 },
-  { m: "May", incomplete: 520 },
-  { m: "Jun", incomplete: 430 },
-];
-
-const MAX = 600; // $600k ceiling
-const GRID_Y = [600, 450, 300, 150, 0];
-const STACK: {
-  key: "expensas" | "personal" | "metrogas" | "edesur";
-  vbg: string;
-}[] = [
-  { key: "expensas", vbg: "vbg-dark-earth" },
-  { key: "personal", vbg: "vbg-taupe" },
-  { key: "metrogas", vbg: "vbg-burnt-orange" },
-  { key: "edesur", vbg: "vbg-sage" },
-];
-
-async function SpendChart({ locale }: { locale: Locale }) {
-  const { t } = await getI18n(locale);
-  return (
-    <div className="border-t border-line py-4 px-[18px]">
-      <div className="flex items-start justify-between gap-2.5 mb-[26px]">
-        <div>
-          <Eyebrow className="text-ink tracking-[0.14em] whitespace-nowrap">
-            {t.peek.totalSpend}
-          </Eyebrow>
-          <div className="font-mono text-[11px] text-muted mt-1">
-            {t.peek.stackedByVendor}
-          </div>
-        </div>
-        <MiniToggle left="ARS" right="USD" />
-      </div>
-
-      {/* plot */}
-      <div className="relative h-[132px] pl-[34px]">
-        {GRID_Y.map((v, i) => (
-          <div
-            key={v}
-            className="absolute left-0 right-0 h-0"
-            style={{ top: `${(i / (GRID_Y.length - 1)) * 100}%` }}
-          >
-            <span className="absolute left-0 top-0 -translate-y-1/2 font-mono text-[8.5px] text-muted whitespace-nowrap">
-              {v === 0 ? "$0" : `$${v}k`}
+            <span className="rounded bg-paper-tint px-2 py-1 font-mono text-micro text-ink-secondary">
+              {billsIn}
             </span>
-            <div className="absolute left-[34px] right-0 top-0 border-t border-dotted border-line" />
           </div>
-        ))}
-        {/* bars */}
-        <div className="absolute left-[34px] right-0 top-0 bottom-0 flex items-end gap-1">
-          {MONTHS.map((d) => (
-            <div key={d.m} className="flex-1 h-full flex flex-col-reverse">
-              {"incomplete" in d ? (
-                <div
-                  className="bg-[color-mix(in_srgb,var(--muted)_45%,var(--paper))]"
-                  style={{ height: `${(d.incomplete / MAX) * 100}%` }}
-                />
-              ) : (
-                STACK.map((o) => (
-                  <div
-                    key={o.key}
-                    className={o.vbg}
-                    style={{ height: `${(d[o.key] / MAX) * 100}%` }}
+
+          <ul
+            aria-label={t.peek.totalSpend}
+            className="mt-5 mb-3 grid list-none grid-cols-6 gap-2 p-0 sm:gap-3"
+          >
+            {series.map(({ month, total }, i) => (
+              <li
+                key={month}
+                className="flex min-w-0 flex-col gap-1 text-center font-mono text-micro text-ink-secondary"
+              >
+                <span aria-hidden="true" className="flex h-[74px] items-end">
+                  <span
+                    className={cn(
+                      "w-full rounded-t",
+                      i === series.length - 1 ? "bg-accent" : "bg-line",
+                    )}
+                    style={{ height: `${(total / ceiling) * 96}%` }}
                   />
-                ))
-              )}
-            </div>
-          ))}
+                </span>
+                <span aria-hidden="true">
+                  {formatMonthShort(month, locale)}
+                </span>
+                <span className="sr-only">
+                  {formatMonth(month, locale)}: {formatMoney(total, "ARS")}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <table
+            aria-label={t.bills.title}
+            className="w-full border-collapse font-prose text-[13px]"
+          >
+            <thead className="text-left text-ink-secondary">
+              <tr className="border-t border-line">
+                <th scope="col" className="py-1.5 font-medium">
+                  {t.bills.thVendor}
+                </th>
+                <th scope="col" className="py-1.5 text-right font-medium">
+                  {t.bills.thAmount}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {received.map((bill) => (
+                <tr key={bill.accountId} className="border-t border-line">
+                  <th scope="row" className="py-1.5 text-left font-normal">
+                    {bill.vendor.displayName}
+                  </th>
+                  <td className="py-1.5 text-right font-mono">
+                    {formatMoney(bill.amount, "ARS")}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
+      <figcaption className="py-2.5 text-center font-mono text-micro text-ink-secondary">
+        {t.peek.sample}
+      </figcaption>
+    </figure>
+  );
+}
 
-      {/* month labels */}
-      <div className="flex gap-1 pl-[34px] mt-1.5">
-        {MONTHS.map((d) => (
-          <span
-            key={d.m}
-            className="flex-1 text-center font-mono text-[8.5px] text-muted"
+export function LedgerPeek({ overview, locale, t }: Props) {
+  const { series, share } = overview.byCurrency.ARS;
+  const ceiling = Math.max(...series.map((entry) => entry.total), 1);
+  const vendorsById = new Map(
+    overview.vendors.map((vendor) => [vendor.id, vendor]),
+  );
+  const total = share.reduce((sum, entry) => sum + entry.value, 0);
+  const stops = [];
+  let offset = 0;
+  for (const entry of share) {
+    const end = offset + (entry.value / total) * 100;
+    stops.push(`${vendorsById.get(entry.vendorId)?.color} ${offset}% ${end}%`);
+    offset = end;
+  }
+
+  return (
+    <div className="fd-panel grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+      <figure className="min-w-0">
+        <figcaption>
+          <h3 className="font-display text-xl font-medium">
+            {t.peek.totalSpend}
+          </h3>
+          <p className="font-prose text-sm text-ink-secondary">
+            {t.peek.stackedByVendor} · ARS
+          </p>
+        </figcaption>
+        <ul className="mt-4 grid list-none grid-cols-6 gap-x-2.5 gap-y-3 p-0 sm:grid-cols-12 sm:gap-x-1.5">
+          {series.map(({ month, total, byVendor }) => (
+            <li
+              key={month}
+              className="min-w-0 text-center font-mono text-micro text-ink-secondary"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-16 items-end border-b border-line sm:h-28"
+              >
+                <span
+                  className="flex w-full flex-col-reverse overflow-hidden rounded-t-sm"
+                  style={{ height: `${(total / ceiling) * 100}%` }}
+                >
+                  {overview.vendors.map((vendor) => (
+                    <span
+                      key={vendor.id}
+                      style={{
+                        flexGrow: byVendor[vendor.id] ?? 0,
+                        background: vendor.color,
+                      }}
+                    />
+                  ))}
+                </span>
+              </span>
+              <span aria-hidden="true">{formatMonthShort(month, locale)}</span>
+              <span className="sr-only">
+                {formatMonth(month, locale)}: {formatMoney(total, "ARS")}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+      <figure className="min-w-0 border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+        <figcaption className="mb-4">
+          <h3 className="font-display text-xl font-medium">
+            {t.peek.whereMoneyGoes}
+          </h3>
+          <p className="font-prose text-sm text-ink-secondary">
+            {t.peek.completedMonths}
+          </p>
+        </figcaption>
+        <div className="flex flex-wrap items-center gap-4">
+          <div
+            aria-hidden="true"
+            className="grid size-24 shrink-0 place-items-center rounded-full sm:size-28"
+            style={{ background: `conic-gradient(${stops.join(", ")})` }}
           >
-            {t.months.short[d.m as keyof typeof t.months.short]}
-          </span>
-        ))}
-      </div>
-
-      {/* legend */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3.5 pl-[34px]">
-        {[
-          ["Edesur", "vbg-sage"],
-          ["MetroGAS", "vbg-burnt-orange"],
-          ["Personal", "vbg-taupe"],
-          ["Expensas", "vbg-dark-earth"],
-        ].map(([name, klass]) => (
-          <span key={name} className="inline-flex items-center gap-1.5">
-            <span className={cn("w-[9px] h-[9px] flex-none", klass)} />
-            <span className="font-mono text-[10.5px] text-muted">{name}</span>
-          </span>
-        ))}
-      </div>
+            <span className="grid size-16 place-items-center rounded-full bg-card font-mono text-sm">
+              ARS
+            </span>
+          </div>
+          <ul className="m-0 grid flex-1 list-none gap-2 p-0 font-prose text-sm">
+            {share.map(({ vendorId, value }) => {
+              const vendor = vendorsById.get(vendorId)!;
+              return (
+                <li key={vendorId} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="size-2.5 shrink-0 rounded-sm"
+                    style={{ background: vendor.color }}
+                  />
+                  <span>{vendor.displayName}</span>
+                  <span className="ml-auto font-mono text-xs">
+                    {Math.round((value / total) * 100)}%
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </figure>
     </div>
   );
 }

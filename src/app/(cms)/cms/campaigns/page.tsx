@@ -16,17 +16,15 @@ export default async function CmsCampaignsPage() {
     <CmsShell actor={actor}>
       <Link
         href="/cms"
-        className="font-mono text-micro uppercase tracking-label-wide text-muted no-underline hover:text-accent"
+        className="font-prose text-xs text-muted no-underline hover:text-accent"
       >
         ← Secciones
       </Link>
-      <p className="mt-5 mb-2 font-mono text-micro uppercase tracking-label-wide text-accent">
+      <p className="mt-5 mb-2 font-mono text-micro uppercase tracking-label-wide text-accent-text">
         Envío manual
       </p>
-      <h1 className="m-0 font-display text-[30px] font-semibold tracking-[-0.025em]">
-        Campañas
-      </h1>
-      <p className="mt-3 mb-7 max-w-[70ch] font-mono text-[14px] leading-[1.7] text-muted">
+      <h1 className="m-0 fd-content-title">Campañas</h1>
+      <p className="mt-3 mb-7 max-w-[70ch] font-prose text-[14px] leading-[1.7] text-muted">
         Escribe un correo en español y envíalo a usuarios registrados. Cada
         persona recibe su propio mensaje.
       </p>

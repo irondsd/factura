@@ -3,11 +3,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-// The one segmented switch: a hairline-bordered row of mono uppercase segments,
-// the selected one inverted to ink. Drives the EN/ES switch, the header's
-// property switcher, the per-chart ARS/USD toggle and the Insights range
-// presets — every variant those needed is a prop here, so they can't drift
-// apart again.
+// Shared switch for language, currency and date ranges.
 
 export type SegmentedOption<T extends string | number> = {
   value: T;
@@ -23,16 +19,13 @@ export type SegmentedOption<T extends string | number> = {
 /** The compact end of the scale — the per-chart ARS/USD switch. */
 const DEFAULT_SIZE = 22;
 
-/** The segment box, inside the group's two hairlines. `size` is the height you
- * measure on the control itself, so the border has to come back off it. */
-const innerFor = (size: number) => size - 2;
+/** The segment box inside the group’s border and inset. */
+const innerFor = (size: number) => size - 4;
 
 /** Type and padding ride the height, so one `size` describes the whole control.
  *
  * Type grows far more slowly than the box (and stops at 12px): past a point a
- * taller segment should read as more chrome around the same small mono label,
- * not as bigger text — 16px uppercase mono is a different design language than
- * this one. Height and side padding carry the difference instead. */
+ * taller segment gives the label more room without dominating the chart. */
 const fontFor = (size: number) =>
   Math.min(11.5, Math.max(9, Math.round(6 + innerFor(size) * 0.2)));
 const padFor = (size: number) => Math.round(innerFor(size) * 0.5);
@@ -79,8 +72,8 @@ export function SegmentedControl<T extends string | number>({
       role="group"
       aria-label={label}
       className={cn(
-        "inline-flex border border-line",
-        transparent ? "bg-transparent" : "bg-card",
+        "inline-flex gap-0.5 rounded-md border border-line p-px",
+        transparent ? "bg-transparent" : "bg-paper-tint",
         className,
       )}
     >
@@ -102,11 +95,11 @@ export function SegmentedControl<T extends string | number>({
             // match.
             style={{ minHeight, fontSize, paddingInline, paddingBlock: 2 }}
             className={cn(
-              "inline-flex items-center justify-center text-center font-mono uppercase leading-tight tracking-label transition-colors",
+              "inline-flex items-center justify-center rounded-sm text-center font-prose leading-tight transition-colors",
               dividers && "border-r border-line last:border-r-0",
               active
-                ? "cursor-default bg-ink text-paper"
-                : "cursor-pointer bg-transparent text-muted enabled:hover:text-accent",
+                ? "cursor-default bg-card font-medium text-ink ring-1 ring-inset ring-line"
+                : "cursor-pointer bg-transparent text-muted enabled:hover:text-accent-text",
             )}
           >
             {o.label}

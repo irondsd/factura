@@ -318,7 +318,7 @@ function BodyImageDialog({
     >
       <p
         id={descriptionId}
-        className="mt-3 mb-4 font-mono text-[13px] leading-[1.6] text-muted"
+        className="mt-3 mb-4 font-prose text-[13px] leading-[1.6] text-muted"
       >
         Elige una imagen lista para usar y confirma cómo debe describirse en
         esta página.
@@ -341,7 +341,7 @@ function BodyImageDialog({
         <div className="mt-4 border-t border-line pt-4">
           <label
             htmlFor={altId}
-            className="block font-mono text-micro uppercase tracking-label-wide text-muted"
+            className="block font-prose text-xs text-muted"
           >
             Texto alternativo
           </label>
@@ -350,9 +350,9 @@ function BodyImageDialog({
             value={alt}
             disabled={decorative}
             onChange={(event) => setAlt(event.target.value)}
-            className="mt-2 w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink outline-none focus:border-accent disabled:opacity-45"
+            className="rounded-md mt-2 w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink outline-none focus:border-accent disabled:opacity-45"
           />
-          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 font-mono text-[12px] text-muted">
+          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 font-prose text-[12px] text-muted">
             <input
               type="checkbox"
               checked={decorative}

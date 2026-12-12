@@ -9,7 +9,10 @@ import type { MediaRef } from "@/content-system/media/repository";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { CategoryChips } from "@/components/guides/CategoryChips";
 import { TopCta } from "@/components/guides/cta";
-import { SuggestionAside, SuggestionFab } from "@/components/article/Suggestion";
+import {
+  SuggestionAside,
+  SuggestionFab,
+} from "@/components/article/Suggestion";
 import { TocInline, TocSidebar } from "@/components/article/Toc";
 import { Eyebrow, SHELL } from "@/components/landing/parts";
 import type { ContentCategory } from "@/content-system/categories/types";
@@ -110,7 +113,7 @@ export function ContentArticle({
             680px article, a 40px gutter and the 220px contents. Below that the
             aside renders nothing and this is the single column it always was. */}
         <div className="flex gap-10">
-          <article className="w-full min-w-0 max-w-[680px] pt-10 pb-16">
+          <article className="w-full min-w-0 max-w-[680px] pt-8 pb-14">
             <Breadcrumbs
               className="mb-7"
               items={[
@@ -142,9 +145,7 @@ export function ContentArticle({
 
             <header className="pb-2">
               <Eyebrow tone="accent">{section.singular}</Eyebrow>
-              <h1 className="font-display font-semibold text-[34px] sm:text-[44px] tracking-[-0.025em] leading-[1.06] mt-[18px] mb-0">
-                {title}
-              </h1>
+              <h1 className="mt-[18px] mb-0 fd-content-title">{title}</h1>
               <ArticleByline
                 author={credits?.author}
                 factChecker={credits?.factChecker}
@@ -191,7 +192,7 @@ export function ContentArticle({
               label={section.tocLabel}
             />
 
-            <div className="mt-8 border-t border-line pt-2">{children}</div>
+            <div className="mt-6 border-t border-line pt-2">{children}</div>
 
             <LocationLinks
               locations={locations}

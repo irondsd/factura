@@ -399,7 +399,7 @@ export function InflacionChart({ chart }: { chart: ChartId }) {
         <p className="font-mono text-micro uppercase tracking-label-wide text-muted">
           {spec.title}
         </p>
-        <p className="font-mono text-xs text-muted mt-1 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1 opacity-85 leading-[1.6]">
           {spec.caption}
         </p>
       </figcaption>
@@ -423,7 +423,7 @@ export function InflacionChart({ chart }: { chart: ChartId }) {
         )}
       </div>
 
-      <p className="font-mono text-xs text-muted mt-3 leading-[1.6]">
+      <p className="font-prose text-xs text-muted mt-3 leading-[1.6]">
         Último dato ({LAST_UPDATED}):{" "}
         {spec.kind === "line"
           ? spec.lines
@@ -462,7 +462,7 @@ export function InflacionChart({ chart }: { chart: ChartId }) {
         </ul>
       )}
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6]">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6]">
         {spec.note} Fuente: INDEC (IPC, Gran Buenos Aires)
         {spec.kind === "line" &&
         spec.lines.some((l) => l.label === "En dólares")

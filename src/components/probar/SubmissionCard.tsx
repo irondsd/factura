@@ -124,7 +124,7 @@ export function SubmissionCard({
   const body = (
     <div className="flex min-w-0 flex-col gap-4">
       {s.error ? (
-        <p className="font-mono text-xs text-accent">{s.error}</p>
+        <p className="font-prose text-xs text-accent-text">{s.error}</p>
       ) : s.reading ? (
         <div className="flex flex-col gap-3">
           <p className="font-display text-xl leading-tight">{p.stepReading}</p>

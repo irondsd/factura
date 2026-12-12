@@ -38,12 +38,8 @@ export default async function ProbarPage({ params }: Props) {
       <main className={SHELL}>
         <header className="max-w-[640px] pt-14 pb-2">
           <Eyebrow tone="accent">{p.eyebrow}</Eyebrow>
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-[18px] mb-0">
-            {p.title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {p.intro}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{p.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{p.intro}</p>
         </header>
 
         <div className="pt-10 pb-20">

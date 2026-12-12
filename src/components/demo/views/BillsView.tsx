@@ -1,5 +1,7 @@
 "use client";
 
+import { WIDE_SHELL } from "@/components/landing/parts";
+
 import { type ComponentType, useMemo, useState } from "react";
 import { Display, Eyebrow } from "@/components/charts/primitives";
 import { Badge, Button, FilterPill, Select } from "@/components/ui";
@@ -97,7 +99,7 @@ export function BillsView({
   const safePage = d?.page ?? 0;
 
   return (
-    <div className="mx-auto max-w-[64rem] px-5 pt-8 pb-20">
+    <div className={WIDE_SHELL + " pt-8 pb-20"}>
       <Eyebrow>
         {tNav.bills} ·{" "}
         {propertyId ? propName(propertyId) : tCommon.allProperties}
@@ -123,7 +125,7 @@ export function BillsView({
         ))}
       </div>
 
-      <div className="overflow-x-auto [-webkit-overflow-scrolling:touch] mt-4">
+      <div className="fd-panel mt-4 overflow-x-auto p-3 [-webkit-overflow-scrolling:touch] sm:p-5">
         <table className="w-full min-w-[440px] border-collapse">
           <thead>
             <tr>
