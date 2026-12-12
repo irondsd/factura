@@ -18,7 +18,7 @@ export function ChartCard({
   caption,
   action,
   children,
-  pad = 20,
+  pad = 16,
   className,
 }: {
   title?: ReactNode;
@@ -72,8 +72,8 @@ export function Eyebrow({
   return (
     <Tag
       className={cn(
-        "font-mono text-micro uppercase tracking-[0.22em]",
-        tone === "accent" ? "text-accent" : "text-muted",
+        "fd-label",
+        tone === "accent" && "text-accent-text",
         className,
       )}
     >

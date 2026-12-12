@@ -1,58 +1,85 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { useT } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/cn";
 
-/** The sliding right-hand drawer chrome: dimmed overlay + panel with a 240ms
- * open/close transition. Owns only the animation; the body is supplied by the
- * caller via a render prop that receives an animated `close()`.
- *
- * `openKey` is the open signal (the bill id) — when it flips from null to a
- * value the panel resets to its open position, so reopening the *same* bill
- * (whose data is cached) still animates in rather than staying off-screen. */
+// Use the browser's modal focus management, including returning focus to the
+// ledger when the drawer unmounts. A keyed panel resets scroll for each bill.
 export function BillDrawerShell({
   openKey,
-  onClose,
-  children,
-}: {
-  openKey: string | null;
+  ...props
+}: PanelProps & { openKey: string | null }) {
+  return openKey ? <Panel key={openKey} {...props} /> : null;
+}
+
+type PanelProps = {
   onClose: () => void;
   children: (close: () => void) => ReactNode;
-}) {
-  const [closing, setClosing] = useState(false);
-  const [openedKey, setOpenedKey] = useState<string | null>(null);
+};
 
-  if (openKey && openKey !== openedKey) {
-    setOpenedKey(openKey);
-    setClosing(false);
-  } else if (!openKey && openedKey) {
-    setOpenedKey(null);
+function Panel({ onClose, children }: PanelProps) {
+  const nav = useT("nav");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [closing, setClosing] = useState(false);
+  const finishClose = useEffectEvent(onClose);
+
+  useEffect(() => {
+    if (!closing) return;
+    const timer = window.setTimeout(() => finishClose(), 240);
+    return () => window.clearTimeout(timer);
+  }, [closing]);
+
+  useLayoutEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => {
+      element.close();
+    };
+  }, []);
+
+  function close() {
+    if (closing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    setClosing(true);
   }
 
-  if (!openKey) return null;
-
-  const close = () => {
-    setClosing(true);
-    setTimeout(onClose, 240);
-  };
-
   return (
-    <div className="fixed inset-0 z-[70] flex justify-end">
+    <dialog
+      ref={dialog}
+      aria-label={nav.bills}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-ink backdrop:bg-transparent open:flex open:justify-end"
+    >
       <div
         onClick={close}
         className={cn(
-          "absolute inset-0 bg-[color-mix(in_srgb,var(--ink)_28%,transparent)] transition-opacity duration-[240ms]",
+          "absolute inset-0 bg-ink/30 motion-safe:transition-opacity duration-[240ms]",
           closing ? "opacity-0" : "opacity-100",
         )}
       />
       <div
+        tabIndex={-1}
         className={cn(
-          "relative w-[min(460px,92vw)] h-full bg-card border-l border-line shadow-pop overflow-y-auto transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0,0.2,1)]",
-          closing ? "translate-x-full" : "translate-x-0",
+          "relative focus-visible:outline-accent-text focus-visible:-outline-offset-2 h-full w-[min(460px,94vw)] overflow-y-auto overscroll-contain rounded-l-panel border-l border-line bg-card shadow-pop motion-safe:transition-transform duration-[240ms] motion-safe:starting:translate-x-full",
+          closing && "translate-x-full",
         )}
       >
         {children(close)}
       </div>
-    </div>
+    </dialog>
   );
 }
