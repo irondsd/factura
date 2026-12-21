@@ -7,9 +7,8 @@ import { LandingLanguageSwitch } from "@/i18n/LandingLanguageSwitch";
 import { localizedHref } from "@/i18n/routing";
 import { getI18n } from "@/i18n/server";
 
-// Footer for every public page — the landing included. It spans the full
-// viewport with its contents in the shared SHELL column, so it lines up with
-// the header even on the landing, whose body is a much narrower column.
+// Footer for every public page. The contents use the same shell as the
+// corresponding header.
 //
 // A directory of the site: the brand block (wordmark, blurb, the social
 // profiles in `src/config/social.ts`), then the three titled columns from
@@ -39,16 +38,23 @@ const LINK = cn(
 export async function SiteFooter({
   locale,
   showLanguageSwitch = true,
+  contentClassName = SHELL,
 }: {
   locale: Locale;
   showLanguageSwitch?: boolean;
+  contentClassName?: string;
 }) {
   const { t } = await getI18n(locale);
   const columns = siteFooterColumns(t, locale);
 
   return (
     <footer className="@container mt-2 font-mono text-ink">
-      <div className={cn(SHELL, "pt-10 pb-7 @min-[600px]:pt-14 @min-[600px]:pb-10")}>
+      <div
+        className={cn(
+          contentClassName,
+          "pt-10 pb-7 @min-[600px]:pt-14 @min-[600px]:pb-10",
+        )}
+      >
         <div
           className={cn(
             "grid grid-cols-2 gap-x-5 gap-y-8",
@@ -135,7 +141,10 @@ export async function SiteFooter({
                 >
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <a href={localizedHref(link.href, locale)} className={LINK}>
+                      <a
+                        href={localizedHref(link.href, locale)}
+                        className={LINK}
+                      >
                         {link.label}
                       </a>
                     </li>

@@ -148,6 +148,13 @@
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-tint: var(--paper-tint);
+  --color-paper-stage: color-mix(
+    in srgb,
+    var(--paper-tint) 93%,
+    var(--accent)
+  );
+  --color-ink-secondary: color-mix(in srgb, var(--ink) 43%, var(--muted));
+  --color-accent-text: color-mix(in srgb, var(--accent) 77%, var(--ink));
   --color-card: var(--card);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -160,6 +167,7 @@
   --color-trustpilot: #00b67a;
   --font-display: var(--font-fraunces);
   --font-mono: var(--font-plex-mono);
+  --font-prose: ui-sans-serif, system-ui, sans-serif;
 
   /* Custom design tokens not covered by Tailwind defaults. (The default spacing
      scale 1=4px…4=16px already matches --space-*, and text-xs/sm/base/lg/xl/2xl
@@ -171,6 +179,7 @@
   --tracking-label-wider: 0.25em;
   --tracking-label-widest: 0.3em;
   --radius-md: 8px;
+  --radius-panel: 14px;
   --shadow-pop: 0 10px 30px -12px rgb(33 29 22 / 0.25);
   --shadow-receipt: 0 1px 0 var(--line), 0 8px 24px -12px rgb(33 29 22 / 0.25);
 }
@@ -185,6 +194,10 @@
   /* Ledger / receipt surface. */
   .fd-card {
     @apply bg-card border border-line;
+  }
+  /* A roomier Factura surface for feature panels and editorial cards. */
+  .fd-panel {
+    @apply rounded-panel border border-line bg-card;
   }
   /* A panel of blank paper — the page's own dotted grid, on the page's own
      ground. Stands in for a picture a page doesn't have, so a card without a

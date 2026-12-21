@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MobileMenu } from "@/components/landing/MobileMenu";
-import { NAV_LINK } from "@/components/landing/parts";
+import { HOME_SHELL, NAV_LINK, Wordmark } from "@/components/landing/parts";
+import { Button } from "@/components/ui";
 import type { Dictionary, Locale } from "@/i18n/config";
 import { localizedHref } from "@/i18n/routing";
 import { getI18n } from "@/i18n/server";
@@ -166,47 +167,59 @@ export async function SiteNav({
   locale,
   active,
   variant = "bar",
-  className,
 }: {
   locale: Locale;
   active?: string;
-  variant?: "bar" | "inline";
-  className?: string;
+  variant?: "bar" | "home";
 }) {
   const { t } = await getI18n(locale);
   const { links, signIn } = siteNavLinks(t, locale);
-  const all = [...links, signIn];
-
-  if (variant === "inline") {
+  if (variant === "home") {
     return (
-      <nav
-        className={cn(
-          "flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 min-[720px]:gap-x-5",
-          className,
-        )}
-      >
-        {all.map((link) => (
+      <header className="border-b border-line">
+        <nav
+          className={cn(
+            HOME_SHELL,
+            "grid grid-cols-[1fr_auto] items-center gap-x-4 pt-3.5 font-prose min-[960px]:min-h-[76px] min-[960px]:grid-cols-[auto_1fr_auto] min-[960px]:gap-x-7 min-[960px]:py-0",
+          )}
+        >
           <Link
-            key={link.href}
-            href={localizedHref(link.href, locale)}
-            className={cn(NAV_LINK, link.href === active && ACTIVE_LINK)}
+            href={localizedHref("/", locale)}
+            className="col-start-1 row-start-1 w-fit no-underline"
           >
-            {link.label}
+            <Wordmark size={32} />
           </Link>
-        ))}
-      </nav>
+          <ul className="col-span-full row-start-2 m-0 flex list-none flex-wrap gap-x-4 gap-y-0.5 p-0 py-2.5 text-sm min-[960px]:col-span-1 min-[960px]:col-start-2 min-[960px]:row-start-1 min-[960px]:justify-center min-[1150px]:gap-x-6">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={localizedHref(link.href, locale)}
+                  className="flex min-h-8 items-center text-ink-secondary no-underline hover:text-accent-text hover:underline hover:underline-offset-4"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Button
+            href={localizedHref(signIn.href, locale)}
+            size="md"
+            presentation="prose"
+            className="col-start-2 row-start-1 min-[960px]:col-start-3"
+          >
+            {signIn.label}
+          </Button>
+        </nav>
+      </header>
     );
   }
+
+  const all = [...links, signIn];
 
   return (
     <>
       {/* Desktop: full nav row. */}
-      <nav
-        className={cn(
-          "hidden items-center gap-[26px] min-[900px]:flex",
-          className,
-        )}
-      >
+      <nav className="hidden items-center gap-[26px] min-[900px]:flex">
         {all.map((link) => (
           <Link
             key={link.href}

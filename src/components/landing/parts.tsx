@@ -15,6 +15,9 @@ import { cn } from "@/lib/cn";
 // usual `truncate` / `overflow-x-auto` escape hatches inside actually work.
 export const SHELL = "w-full max-w-[1040px] mx-auto px-5 sm:px-8";
 
+// The homepage fits a ledger beside the headline and three editorial previews.
+export const HOME_SHELL = "mx-auto w-full max-w-[1280px] px-5 sm:px-8";
+
 // Anchor props for every link that leaves the public site for the signed-in
 // app — sign-in, above all. A visitor reading the FAQ, halfway through a /probar
 // drop, or mid-guide loses their place if /login takes over the tab, and the

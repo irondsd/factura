@@ -23,7 +23,7 @@ import { cn } from "@/lib/cn";
 // a `text-xs` from the size table no matter which is written last, so the base
 // has to stay out of font-size and letter-spacing altogether.
 const BTN_BASE =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border font-mono uppercase leading-none cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap border leading-none cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
  * The base for the variants that aren't a box. `border-none` undoes the border
@@ -47,6 +47,14 @@ const BTN_SIZES = {
   // more slowly than the type, or a wide label starts to come apart.
   xl: "py-3 px-[26px] text-[13px] tracking-[0.12em]",
 } as const;
+
+// Sentence-case boxed actions opt into the prose typography and softer corners.
+const PROSE_SIZES: Record<keyof typeof BTN_SIZES, string> = {
+  sm: "min-h-8 px-3 py-1.5 text-xs",
+  md: "min-h-10 px-3.5 py-2 text-sm",
+  lg: "min-h-11 px-4 py-2.5 text-sm",
+  xl: "min-h-12 px-5 py-3 text-base",
+};
 
 export type ButtonSize = keyof typeof BTN_SIZES;
 
@@ -105,19 +113,31 @@ const ICON_SIZES: Record<ButtonSize, string> = {
   xl: "p-2 text-xl",
 };
 
-function buttonClass(variant: ButtonVariant, size: ButtonSize): string {
+function buttonClass(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  presentation: "ledger" | "prose",
+): string {
   if (variant === "icon")
     return cn(BARE_BASE, ICON_SIZES[size], BTN_VARIANTS.icon);
   // `quiet` and `link` set their own type, so `size` has nothing to say.
   if (variant === "quiet" || variant === "link")
     return cn(BARE_BASE, BTN_VARIANTS[variant]);
-  return cn(BTN_BASE, BTN_SIZES[size], BTN_VARIANTS[variant]);
+  return cn(
+    BTN_BASE,
+    presentation === "prose"
+      ? cn("rounded-md font-prose font-semibold", PROSE_SIZES[size])
+      : cn("rounded-none font-mono uppercase", BTN_SIZES[size]),
+    BTN_VARIANTS[variant],
+  );
 }
 
 type Common = {
   variant?: ButtonVariant;
   /** Ignored by the bare variants (`quiet`, `link`, `icon`) — see BARE_BASE. */
   size?: ButtonSize;
+  /** Type and corner treatment for boxed actions. */
+  presentation?: "ledger" | "prose";
   className?: string;
   children?: ReactNode;
   /**
@@ -143,12 +163,13 @@ export type ButtonLinkProps = Common &
 export function Button({
   variant = "outline",
   size = "md",
+  presentation = "ledger",
   className,
   children,
   disabled,
   ...rest
 }: ButtonProps | ButtonLinkProps) {
-  const cls = cn(buttonClass(variant, size), className);
+  const cls = cn(buttonClass(variant, size, presentation), className);
 
   if (rest.href !== undefined && !disabled) {
     const { href, ...anchor } = rest;

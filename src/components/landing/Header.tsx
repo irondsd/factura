@@ -9,9 +9,8 @@ import { cn } from "@/lib/cn";
 // deliberately NOT the signed-in app header. `locale` comes from the `[lang]`
 // route so nav links stay in-locale and the dictionary loads statically.
 //
-// This is only the bar: which links appear (and the Spanish-only Guías rule)
-// lives in <SiteNav/>, which the header-less landing page renders too. The
-// landing page has no header on purpose — see its `inline` nav variant.
+// The homepage uses the wider header in SiteNav. Both headers draw their
+// links from the same locale-aware list.
 export function SiteHeader({
   active,
   locale,
