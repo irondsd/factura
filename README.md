@@ -119,6 +119,7 @@ bun run email        # preview email templates on :3001
 ```
 
 Public-data and CMS-media maintenance commands are listed in `package.json`.
+The [Search Console CLI](scripts/search-console.md) exports finalized Google Web Search performance data for editorial work.
 
 ## License
 
