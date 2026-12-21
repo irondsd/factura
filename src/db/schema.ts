@@ -189,6 +189,12 @@ export const properties = pgTable("properties", {
   // match hint at ingest. Replaced the old `address_variants` array — bills link
   // to a property via the vendor account, so a single address is enough.
   address: text("address").notNull().default(""),
+  // Optional facts about the home, null until the owner fills them in. The area
+  // is what turns an expensas bill into a comparable $/m²; both are editable, so
+  // anything derived from them is computed on read, never stored.
+  areaM2: numeric("area_m2", { precision: 8, scale: 2, mode: "number" }),
+  /** Argentine "ambientes": living room plus bedrooms, not bedrooms alone. */
+  rooms: integer("rooms"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
