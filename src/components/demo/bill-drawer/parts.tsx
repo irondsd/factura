@@ -102,8 +102,8 @@ export function DrawerHeader({
       <div>
         <p
           className={cn(
-            "font-mono text-[10px] uppercase tracking-[0.22em]",
-            review ? "text-accent" : "text-muted",
+            "font-prose text-xs font-medium",
+            review ? "text-accent-text" : "text-muted",
           )}
         >
           {reviewLabel}
@@ -111,7 +111,9 @@ export function DrawerHeader({
         <h2 className="font-display font-medium text-[22px] mt-2 tracking-tight">
           {title}
         </h2>
-        <p className="font-mono text-micro text-muted mt-1">{fileName}</p>
+        <p className="font-mono text-micro text-muted mt-1 wrap-anywhere">
+          {fileName}
+        </p>
       </div>
       <Button variant="icon" onClick={onClose} aria-label={tCommon.close}>
         ✕

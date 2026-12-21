@@ -393,7 +393,7 @@ function MonthPicker({
         aria-expanded={open}
         onClick={onToggle}
         className={cn(
-          "w-full box-border inline-flex items-center justify-between border bg-card px-[10px] py-[7px] font-mono text-[12.5px] text-ink cursor-pointer transition-colors",
+          "fd-control inline-flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-xs text-ink cursor-pointer transition-colors",
           open ? "border-accent" : "border-line",
         )}
       >

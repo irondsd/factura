@@ -12,7 +12,7 @@ import { useLocale, useT } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/cn";
 import { formatMonth } from "@/lib/format";
 
-// The month control on the Overview forecast block. The label in the eyebrow is
+// The month control beside the Overview heading. The month button is
 // the trigger; opening it reveals the whole ledger as one row per year, twelve
 // cells across, so any month is one click away and the reader can see at a
 // glance how far back the record goes. On a phone the same picker arrives as a
@@ -126,8 +126,7 @@ export function MonthSwitcher({
     if (list && row) list.scrollTop = Math.max(0, row.offsetTop - 4);
   }, [open]);
 
-  const labelCls =
-    "font-mono text-micro uppercase tracking-label transition-colors";
+  const labelCls = "font-prose text-xs transition-colors";
 
   return (
     <span
@@ -140,14 +139,14 @@ export function MonthSwitcher({
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((o) => !o)}
-        className={cn(
-          "fd-control inline-flex cursor-pointer items-center gap-3 text-ink hover:border-accent",
-        )}
+        className="fd-control inline-flex min-h-9 cursor-pointer items-center gap-3 px-3 py-1.5 hover:border-accent"
       >
-        <span>{formatMonth(month, locale)}</span>
+        <span className="first-letter:uppercase">
+          {formatMonth(month, locale)}
+        </span>
         <span
           aria-hidden="true"
-          className="-translate-y-0.5 size-1.5 rotate-45 border-r border-b border-ink/70"
+          className="-translate-y-0.5 size-1.5 shrink-0 rotate-45 border-r border-b border-ink/70"
         />
       </button>
 
@@ -183,12 +182,12 @@ export function MonthSwitcher({
             className={cn(
               // Phone: a bottom sheet, flush with the edge of the screen.
               "fixed inset-x-0 bottom-0 z-[61] border-t border-line bg-card px-[18px] pt-2.5 pb-[30px] shadow-[0_-8px_30px_-12px_rgb(33_29_22/0.35)]",
-              // sm+: a torn receipt hanging off the month label.
-              "rounded-t-panel sm:rounded-panel sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-[calc(100%+10px)] sm:w-[min(560px,calc(100vw-2.5rem))] sm:border sm:px-4 sm:pt-3.5 sm:pb-[26px] sm:shadow-pop",
+              // sm+: a popover aligned to the month button.
+              "rounded-t-panel sm:rounded-panel sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-[calc(100%+10px)] sm:w-[min(560px,calc(100vw-2.5rem))] sm:border sm:px-4 sm:pt-3.5 sm:pb-[26px] sm:shadow-pop",
             )}
           >
             {/* Sheet grabber. */}
-            <div className="mx-auto mb-3.5 h-[3px] w-[46px] bg-line sm:hidden" />
+            <div className="mx-auto mb-3.5 h-[3px] w-[46px] rounded-full bg-line sm:hidden" />
 
             <div className="mb-2 flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-label text-muted">

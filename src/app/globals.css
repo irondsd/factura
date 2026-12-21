@@ -214,6 +214,27 @@
   .fd-tinted-panel {
     @apply rounded-panel border border-line bg-paper-tint;
   }
+  .fd-app-shell {
+    @apply mx-auto w-full min-w-0 max-w-[var(--shell-wide)] px-4 sm:px-7;
+  }
+  .fd-app-page {
+    @apply pt-6 pb-18 sm:pt-8;
+  }
+  .fd-bill-table :is(.fd-th, .fd-td) {
+    padding: 0.55rem 0.45rem;
+    overflow-wrap: anywhere;
+  }
+  .fd-bill-table :is(th, td):first-child {
+    padding-inline-start: 0.85rem;
+  }
+  .fd-bill-table :is(th, td):last-child {
+    padding-inline-end: 0.85rem;
+  }
+  @media (width < 40rem) {
+    .fd-bill-table .fd-td {
+      font-size: 0.75rem;
+    }
+  }
   .fd-content-title {
     @apply font-display font-medium text-ink text-balance;
     font-size: clamp(1.95rem, 3.7vw, 2.85rem);

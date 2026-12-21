@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MobileMenu } from "@/components/landing/MobileMenu";
-import { WIDE_SHELL, NAV_LINK, Wordmark } from "@/components/landing/parts";
+import { NAV_LINK } from "@/components/landing/parts";
 import { Button } from "@/components/ui";
 import type { Dictionary, Locale } from "@/i18n/config";
 import { localizedHref } from "@/i18n/routing";
@@ -128,117 +128,39 @@ export function siteFooterColumns(
 
 const ACTIVE_LINK = "fd-nav-link-active";
 
-// Glyph markers for the mobile burger menu, keyed by canonical href.
-//
-// The product ships no icon set — its iconography is typographic, the same
-// mono glyphs the ledger and the section labels already use — so the menu
-// marks its rows with characters rather than importing a line-icon library
-// that would read as a different, more conventional app.
-//
-// Mobile only. The desktop row is seven tracked uppercase labels with 26px
-// between them; hanging a glyph off each one turns a quiet line of type into a
-// toolbar, which is exactly what that row is not.
-//
-// Every glyph here must exist in the *latin subset* of IBM Plex Mono, which is
-// all `src/config/fonts.ts` loads. A character outside it (▸, ∑ — the obvious
-// picks for Demo and Estadísticas) silently falls through to a system font and
-// lands in the row at the wrong weight, width and size, which is worse than a
-// plainer glyph that belongs. Test any replacement before using it.
-const NAV_GLYPH: Record<string, string> = {
-  "/probar": "\u2193", // ↓ drop a bill in
-  "/docs": "\u00a7", // § section mark
-  "/faq": "?",
-  "/demo": "\u00bb", // » run it
-  "/estadisticas": "%", // rates and variations
-  "/investigaciones": "*", // footnote star
-  "/guias": "\u00b6", // ¶ prose
-};
-
-// The marketing nav links, in two dresses:
-//
-// - `bar` (inside <SiteHeader/> on sub-pages): a full nav row only once its
-//   labels and wordmark have breathing room. Below 900px Sign in stays visible
-//   while the rest collapse behind the burger.
-// - `inline` (the landing page, which has no header on purpose): one quiet
-//   centered row of micro links, every link visible at every width — no bar, no
-//   burger, nothing to compete with the hero.
 export async function SiteNav({
   locale,
   active,
-  variant = "bar",
 }: {
   locale: Locale;
   active?: string;
-  variant?: "bar" | "home";
 }) {
   const { t } = await getI18n(locale);
   const { links, signIn } = siteNavLinks(t, locale);
-  if (variant === "home") {
-    return (
-      <header className="border-b border-line">
-        <nav
-          className={cn(
-            WIDE_SHELL,
-            "grid grid-cols-[1fr_auto] items-center gap-x-4 pt-3.5 font-prose min-[960px]:min-h-[76px] min-[960px]:grid-cols-[auto_1fr_auto] min-[960px]:gap-x-7 min-[960px]:py-0",
-          )}
-        >
-          <Link
-            href={localizedHref("/", locale)}
-            className="col-start-1 row-start-1 w-fit no-underline"
-          >
-            <Wordmark size={32} />
-          </Link>
-          <ul className="col-span-full row-start-2 m-0 flex list-none flex-wrap gap-x-1 gap-y-0.5 p-0 py-2.5 text-sm min-[960px]:col-span-1 min-[960px]:col-start-2 min-[960px]:row-start-1 min-[960px]:justify-center min-[1150px]:gap-x-3">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={localizedHref(link.href, locale)}
-                  className={NAV_LINK}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Button
-            href={localizedHref(signIn.href, locale)}
-            size="md"
-            className="col-start-2 row-start-1 min-[960px]:col-start-3"
-          >
-            {signIn.label}
-          </Button>
-        </nav>
-      </header>
-    );
-  }
-
-  const all = [...links, signIn];
-
   return (
     <>
-      {/* Desktop: full nav row. */}
-      <nav className="hidden items-center gap-1 min-[900px]:flex">
-        {all.map((link) => (
+      <nav className="hidden items-center gap-1 min-[960px]:flex min-[1150px]:gap-3">
+        {links.map((link) => (
           <Link
             key={link.href}
             href={localizedHref(link.href, locale)}
+            aria-current={link.href === active ? "page" : undefined}
             className={cn(NAV_LINK, link.href === active && ACTIVE_LINK)}
           >
             {link.label}
           </Link>
         ))}
       </nav>
-
-      {/* Mobile: Sign in stays, everything else behind the burger. */}
-      <div className="flex items-center gap-4 min-[900px]:hidden">
-        <Link href={localizedHref(signIn.href, locale)} className={NAV_LINK}>
+      <div className="flex items-center gap-2">
+        <Button href={localizedHref(signIn.href, locale)} size="md">
           {signIn.label}
-        </Link>
+        </Button>
         <MobileMenu
+          openLabel={t.app.menuOpen}
+          closeLabel={t.app.menuClose}
           links={links.map((link) => ({
             label: link.label,
             href: localizedHref(link.href, locale),
-            glyph: NAV_GLYPH[link.href],
             active: link.href === active,
           }))}
         />

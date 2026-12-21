@@ -8,7 +8,7 @@ import {
   type TeaserBlock,
   type TeaserCard,
 } from "@/components/landing/SectionTeasers";
-import { SiteNav } from "@/components/landing/SiteNav";
+import { SiteHeader } from "@/components/landing/Header";
 import { TrustBlock } from "@/components/landing/TrustBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui";
@@ -67,7 +67,7 @@ export default async function LandingPage({ params }: Props) {
           description: t.meta.home.description,
         })}
       />
-      <SiteNav locale={locale} variant="home" />
+      <SiteHeader locale={locale} home />
 
       <main className="font-prose">
         <section

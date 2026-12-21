@@ -1,9 +1,8 @@
 "use client";
 
-import { WIDE_SHELL } from "@/components/landing/parts";
+import { PageHeading } from "@/components/demo/PageHeading";
 
 import { type ComponentType, useMemo, useState } from "react";
-import { Display, Eyebrow } from "@/components/charts/primitives";
 import { Badge, Button, FilterPill, Select } from "@/components/ui";
 import { interpolate } from "@/i18n/config";
 import { useLocale, useT } from "@/i18n/I18nProvider";
@@ -99,16 +98,13 @@ export function BillsView({
   const safePage = d?.page ?? 0;
 
   return (
-    <div className={WIDE_SHELL + " pt-8 pb-20"}>
-      <Eyebrow>
-        {tNav.bills} ·{" "}
-        {propertyId ? propName(propertyId) : tCommon.allProperties}
-      </Eyebrow>
-      <Display as="h1" size={34} className="block mt-1.5">
-        {tb.title}
-      </Display>
+    <div className="fd-app-shell fd-app-page">
+      <PageHeading
+        title={tNav.bills}
+        description={propertyId ? propName(propertyId) : tCommon.allProperties}
+      />
 
-      <div className="flex flex-wrap gap-1.5 mt-[18px] border-b border-line pb-3">
+      <div className="flex flex-wrap gap-1.5">
         <FilterPill
           label={tCommon.allVendors}
           active={vendorId === "all"}
@@ -125,126 +121,175 @@ export function BillsView({
         ))}
       </div>
 
-      <div className="fd-panel mt-4 overflow-x-auto p-3 [-webkit-overflow-scrolling:touch] sm:p-5">
-        <table className="w-full min-w-[440px] border-collapse">
-          <thead>
-            <tr>
-              <th className="fd-th">{tb.thPeriod}</th>
-              <th className="fd-th">{tb.thVendor}</th>
-              {!propertyId && <th className="fd-th">{tb.thProperty}</th>}
-              <th className="fd-th text-right">{tb.thAmount}</th>
-              <th className="fd-th text-right">{tb.thUsd}</th>
-              <th className="fd-th"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((b) => {
-              const review = b.status === "needs_review";
-              return (
-                <tr
-                  key={b.id}
-                  onClick={() => setOpenBillId(b.id)}
-                  className="cursor-pointer [&:hover>td]:bg-[color-mix(in_srgb,var(--accent)_4%,transparent)]"
-                >
-                  <td
-                    className={cn("fd-td", review ? "text-accent" : "text-ink")}
-                  >
-                    {b.period
-                      ? `${formatMonthShort(b.period, locale)} ${b.period.slice(0, 4)}`
-                      : (b.fileName ?? "—")}
-                  </td>
-                  <td className="fd-td">
-                    <span className="inline-flex items-center gap-[7px]">
-                      {b.vendorId && vendorById.get(b.vendorId) && (
-                        <span
-                          className={cn(
-                            "inline-block w-2 h-2",
-                            vendorColorClass(vendorById.get(b.vendorId)?.color),
-                          )}
-                        />
-                      )}
-                      {vendorName(b.vendorId)}
-                    </span>
-                  </td>
-                  {!propertyId && (
-                    <td className="fd-td text-muted">
-                      {propName(b.propertyId)}
-                    </td>
-                  )}
-                  <td className="fd-td text-right font-medium">
-                    {review ? (
-                      <Badge>{tCommon.needsReview}</Badge>
-                    ) : (
-                      formatARS(b.totalAmount)
-                    )}
-                  </td>
-                  <td className="fd-td text-right text-muted">
-                    {review ? "—" : formatUSD(b.usdAmount)}
-                  </td>
-                  <td className="fd-td text-right text-muted">›</td>
-                </tr>
-              );
-            })}
-            {rows.length === 0 && (
+      <section
+        className="fd-panel mt-4 overflow-hidden"
+        aria-labelledby="ledger-heading"
+      >
+        <h2
+          id="ledger-heading"
+          className="px-4 py-3 font-display text-xl font-medium"
+        >
+          {tb.title}
+        </h2>
+        <div className="relative overflow-x-auto">
+          <table className="fd-bill-table w-full table-fixed border-collapse">
+            <thead className="bg-paper-tint">
               <tr>
-                <td colSpan={6} className="fd-td text-center text-muted py-7">
-                  {tb.empty}
-                </td>
+                <th className="fd-th">{tb.thPeriod}</th>
+                <th className="fd-th">{tb.thVendor}</th>
+                {!propertyId && (
+                  <th className="fd-th hidden sm:table-cell">
+                    {tb.thProperty}
+                  </th>
+                )}
+                <th className="fd-th text-right max-sm:pr-3">{tb.thAmount}</th>
+                <th className="fd-th hidden text-right sm:table-cell">
+                  {tb.thUsd}
+                </th>
+                <th className="fd-th hidden w-8 sm:table-cell">
+                  <span className="sr-only">{tb.title}</span>
+                </th>
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map((b) => {
+                const review = b.status === "needs_review";
+                return (
+                  <tr
+                    key={b.id}
+                    onClick={() => setOpenBillId(b.id)}
+                    className={cn(
+                      "cursor-pointer hover:bg-paper-tint/60",
+                      review && "bg-accent-soft",
+                    )}
+                  >
+                    <td
+                      className={cn(
+                        "fd-td",
+                        review ? "text-accent-text" : "text-ink",
+                      )}
+                    >
+                      <button
+                        type="button"
+                        className="text-left wrap-anywhere hover:underline focus-visible:underline"
+                      >
+                        {b.period
+                          ? `${formatMonthShort(b.period, locale)} ${b.period.slice(0, 4)}`
+                          : (b.fileName ?? "—")}
+                      </button>
+                    </td>
+                    <td className="fd-td">
+                      <span className="inline-flex items-center gap-[7px]">
+                        {b.vendorId && vendorById.get(b.vendorId) && (
+                          <span
+                            className={cn(
+                              "inline-block size-2 shrink-0",
+                              vendorColorClass(
+                                vendorById.get(b.vendorId)?.color,
+                              ),
+                            )}
+                          />
+                        )}
+                        {vendorName(b.vendorId)}
+                      </span>
+                      {!propertyId && b.propertyId && (
+                        <span className="mt-0.5 block font-prose text-[11px] text-muted sm:hidden">
+                          {propName(b.propertyId)}
+                        </span>
+                      )}
+                    </td>
+                    {!propertyId && (
+                      <td className="fd-td hidden text-muted sm:table-cell">
+                        {propName(b.propertyId)}
+                      </td>
+                    )}
+                    <td className="fd-td text-right font-mono max-sm:pr-3 max-sm:pr-3">
+                      {review ? (
+                        <Badge>{tCommon.needsReview}</Badge>
+                      ) : (
+                        <>
+                          {formatARS(b.totalAmount)}
+                          {b.usdAmount != null && (
+                            <span className="mt-0.5 block text-[10px] text-muted sm:hidden">
+                              {formatUSD(b.usdAmount)}
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </td>
+                    <td className="fd-td hidden text-right font-mono text-muted sm:table-cell">
+                      {review ? "—" : formatUSD(b.usdAmount)}
+                    </td>
+                    <td
+                      aria-hidden="true"
+                      className="fd-td hidden text-right text-muted sm:table-cell"
+                    >
+                      ›
+                    </td>
+                  </tr>
+                );
+              })}
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="fd-td text-center text-muted py-7">
+                    {tb.empty}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
 
-      {/* pagination */}
-      <div className="flex items-center justify-between mt-[18px] gap-3 flex-wrap">
-        <div className="flex items-center gap-3 flex-wrap">
-          <span className="font-mono text-micro uppercase tracking-[0.08em] text-muted">
-            {interpolate(tb.summary, {
-              total: d?.total ?? 0,
-              page: safePage + 1,
-              pages: pageCount,
-            })}
-          </span>
-          <Select
-            aria-label={tb.perPageAria}
-            value={perPage}
-            onChange={(e) => setPerPage(Number(e.target.value))}
-            className="py-1 px-2! text-micro leading-none"
-          >
-            {[10, 25, 50].map((n) => (
-              <option key={n} value={n}>
-                {interpolate(tb.perPage, { n })}
-              </option>
+        {/* pagination */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="font-mono text-micro uppercase tracking-[0.08em] text-muted">
+              {interpolate(tb.summary, {
+                total: d?.total ?? 0,
+                page: safePage + 1,
+                pages: pageCount,
+              })}
+            </span>
+            <Select
+              aria-label={tb.perPageAria}
+              value={perPage}
+              onChange={(e) => setPerPage(Number(e.target.value))}
+              className="py-1 text-xs"
+            >
+              {[10, 25, 50].map((n) => (
+                <option key={n} value={n}>
+                  {interpolate(tb.perPage, { n })}
+                </option>
+              ))}
+            </Select>
+          </div>
+          {/* Prev/Next + a 5-page window. The labels collapse to bare arrows on mobile. */}
+          <div className="flex gap-1 flex-wrap justify-end">
+            <PageBtn
+              disabled={safePage === 0}
+              onClick={() => setPage(safePage - 1)}
+              aria-label={tb.prevAria}
+            >
+              ‹<span className="hidden md:inline">{tb.prev}</span>
+            </PageBtn>
+            {pageWindow(safePage, pageCount).map((item, idx) => (
+              <PageNum
+                key={typeof item === "number" ? item : `gap-${idx}`}
+                item={item}
+                active={item === safePage}
+                onClick={setPage}
+              />
             ))}
-          </Select>
+            <PageBtn
+              disabled={safePage >= pageCount - 1}
+              onClick={() => setPage(safePage + 1)}
+              aria-label={tb.nextAria}
+            >
+              <span className="hidden md:inline">{tb.next}</span>›
+            </PageBtn>
+          </div>
         </div>
-        {/* Prev/Next + a 5-page window. The labels collapse to bare arrows on mobile. */}
-        <div className="flex gap-1 flex-wrap justify-end">
-          <PageBtn
-            disabled={safePage === 0}
-            onClick={() => setPage(safePage - 1)}
-            aria-label={tb.prevAria}
-          >
-            ‹<span className="hidden md:inline">{tb.prev}</span>
-          </PageBtn>
-          {pageWindow(safePage, pageCount).map((item, idx) => (
-            <PageNum
-              key={typeof item === "number" ? item : `gap-${idx}`}
-              item={item}
-              active={item === safePage}
-              onClick={setPage}
-            />
-          ))}
-          <PageBtn
-            disabled={safePage >= pageCount - 1}
-            onClick={() => setPage(safePage + 1)}
-            aria-label={tb.nextAria}
-          >
-            <span className="hidden md:inline">{tb.next}</span>›
-          </PageBtn>
-        </div>
-      </div>
+      </section>
 
       <Drawer
         billId={openBillId}

@@ -1,9 +1,8 @@
 "use client";
 
-import { WIDE_SHELL } from "@/components/landing/parts";
-
 import { useMemo, useState } from "react";
-import { Display, Eyebrow, RangeControl } from "@/components/charts";
+import { PageHeading } from "@/components/demo/PageHeading";
+import { RangeControl } from "@/components/charts";
 import { FilterPill } from "@/components/ui";
 import { useT } from "@/i18n/I18nProvider";
 import { defaultWindow, type InsightsWindow, monthRange } from "@/lib/insights";
@@ -43,19 +42,15 @@ export function InsightsView({
   }, [series?.bounds.earliest, series?.bounds.latest, win.from, win.to]);
 
   return (
-    <div className={WIDE_SHELL + " pt-8 pb-20"}>
-      <div className="flex flex-wrap items-end justify-between gap-[14px]">
-        <div>
-          <Eyebrow>{tNav.insights}</Eyebrow>
-          <Display as="h1" size={34} className="block mt-1.5">
-            {tInsights.title}
-          </Display>
-        </div>
-        <RangeControl span={span} value={win} onChange={setWin} />
-      </div>
+    <div className="fd-app-shell fd-app-page">
+      <PageHeading
+        title={tNav.insights}
+        description={tInsights.title}
+        action={<RangeControl span={span} value={win} onChange={setWin} />}
+      />
 
       {/* vendor filter */}
-      <div className="flex flex-wrap gap-1.5 mt-[18px] border-b border-line pb-3">
+      <div className="flex flex-wrap gap-1.5">
         <FilterPill
           label={tCommon.allVendors}
           active={vendorId === "all"}
