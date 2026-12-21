@@ -97,12 +97,8 @@ export default async function GuideCategoryPage({ params }: Props) {
 
         <header className="max-w-[640px] pt-7 pb-2">
           <Eyebrow tone="accent">Tema</Eyebrow>
-          <h1 className="font-display font-semibold text-[34px] sm:text-[44px] tracking-[-0.025em] leading-[1.06] mt-[18px] mb-0">
-            {category.title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {category.description}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{category.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{category.description}</p>
         </header>
 
         <div className="mt-12 border-t border-line">

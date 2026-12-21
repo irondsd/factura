@@ -1,4 +1,5 @@
 .builder {
+  font-family: var(--font-interface);
   margin: 2.5rem 0 4rem;
   min-width: 0;
 }
@@ -81,6 +82,7 @@
   text-underline-offset: 4px;
 }
 .panel {
+  border-radius: var(--panel-radius);
   min-width: 0;
   background: var(--card);
   border: 1px solid var(--line);
@@ -98,7 +100,7 @@
 }
 .stepHeader h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 29px;
   line-height: 1.2;
   outline: none;
@@ -129,9 +131,9 @@
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-interface);
   font-size: 13px;
-  border-radius: 0;
+  border-radius: var(--radius-control);
 }
 textarea.input {
   resize: vertical;
@@ -171,7 +173,7 @@ textarea.input {
 }
 .people legend {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 21px;
   margin-bottom: 1rem;
 }
@@ -320,6 +322,7 @@ textarea.input {
     margin: 0.6rem 0 0.5rem;
   }
   .panel {
+    border-radius: var(--panel-radius);
     padding: 1.25rem;
   }
   .pdfPreview {
@@ -337,6 +340,7 @@ textarea.input {
     font-size: 11px;
   }
   .panel {
+    border-radius: var(--panel-radius);
     padding: 1rem;
   }
   .actions {

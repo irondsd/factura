@@ -12,8 +12,10 @@ export type BadgeTone = "accent" | "neutral";
  * drifting apart. */
 export const badgeClass = (tone: BadgeTone = "accent") =>
   cn(
-    "inline-block font-mono text-[10px] uppercase tracking-label border py-0.5 px-1.5 leading-[1.2]",
-    tone === "neutral" ? "text-muted border-line" : "text-accent border-accent",
+    "inline-block rounded-sm border px-1.5 py-0.5 font-prose text-[11px] leading-tight",
+    tone === "neutral"
+      ? "border-line bg-paper-tint text-muted"
+      : "border-transparent bg-accent-soft text-accent-text",
   );
 
 /** Rest props reach the span so a badge whose content is a bare glyph or count

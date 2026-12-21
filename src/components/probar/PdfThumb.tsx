@@ -103,7 +103,7 @@ export function PdfThumb({
 
   return (
     <div
-      className="receipt-edge bg-card border border-line flex items-start justify-center overflow-hidden"
+      className="rounded-panel bg-card border border-line flex items-start justify-center overflow-hidden"
       style={{ height }}
     >
       {/* Rendered at a fixed resolution; the container's height drives the

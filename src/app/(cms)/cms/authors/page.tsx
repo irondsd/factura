@@ -48,7 +48,7 @@ export default async function CmsAuthorsPage({ searchParams }: Props) {
       {notice && <CmsNotice>{notice}</CmsNotice>}
 
       {authors.length === 0 ? (
-        <p className="mt-8 mb-0 border-y border-line py-6 font-mono text-[13px] text-muted">
+        <p className="mt-8 mb-0 border-y border-line py-6 font-prose text-[13px] text-muted">
           Todavía no hay autores.
         </p>
       ) : (
@@ -64,7 +64,7 @@ export default async function CmsAuthorsPage({ searchParams }: Props) {
                     {author.name}
                   </p>
                   {author.jobTitle && (
-                    <p className="mt-1 mb-0 font-mono text-[12px] text-ink/70">
+                    <p className="mt-1 mb-0 font-prose text-[12px] text-ink/70">
                       {author.jobTitle}
                     </p>
                   )}

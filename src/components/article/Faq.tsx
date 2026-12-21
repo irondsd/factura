@@ -95,7 +95,7 @@ function FaqItem({
         )}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="m-0 pr-8 pb-5 font-mono text-[14.5px] leading-[1.7] text-ink/90 sm:pr-10">
+          <p className="m-0 pr-8 pb-5 font-prose text-[14.5px] leading-[1.7] text-ink/90 sm:pr-10">
             {answer}
           </p>
         </div>

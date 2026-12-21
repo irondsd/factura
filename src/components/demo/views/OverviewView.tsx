@@ -1,5 +1,6 @@
 "use client";
 
+import { WIDE_SHELL } from "@/components/landing/parts";
 import { MonthSwitcher } from "@/components/demo/MonthSwitcher";
 import {
   ChartCard,
@@ -90,161 +91,169 @@ export function OverviewView({
   const monthTone = !d.isCurrentMonth && !d.closed ? "accent" : "muted";
 
   return (
-    <div className="mx-auto max-w-[64rem] px-5 pt-8 pb-20 motion-safe:animate-[fd-fade-in_360ms_ease-out]">
-      {/* hero */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className={fade}>
-          <Eyebrow as="div" className="flex flex-wrap items-center gap-x-2.5">
-            <span>
-              {d.property ? d.property.nickname : tCommon.allProperties} ·
-            </span>
-            <MonthSwitcher
-              month={d.month}
-              options={d.monthOptions}
-              onSelect={onMonthChange}
-            />
-            {/* "so far" describes a partial total, not a whole-month estimate —
+    <div
+      className={cn(
+        WIDE_SHELL,
+        "pt-8 pb-20 motion-safe:animate-[fd-fade-in_360ms_ease-out]",
+      )}
+    >
+      <div className="fd-paper-stage grid gap-5 p-4 sm:p-7 lg:grid-cols-[1fr_1.16fr] lg:items-center lg:gap-8">
+        <div className="flex min-w-0 flex-col items-start gap-4">
+          <div className={fade}>
+            <Eyebrow as="div" className="flex flex-wrap items-center gap-x-2.5">
+              <span>
+                {d.property ? d.property.nickname : tCommon.allProperties} ·
+              </span>
+              <MonthSwitcher
+                month={d.month}
+                options={d.monthOptions}
+                onSelect={onMonthChange}
+              />
+              {/* "so far" describes a partial total, not a whole-month estimate —
                 and never a closed month, which is neither. */}
-            {d.isCurrentMonth && !showExpected && <span>{to.soFar}</span>}
-          </Eyebrow>
-          <div className="mt-2">
-            <Display size={44}>
-              {showExpected
-                ? `≈ ${formatMoney(roundSignificant(d.expectedTotal), "ARS")}`
-                : formatMoney(d.thisMonthTotal, "ARS")}
-            </Display>
-          </div>
-          <p className="font-mono text-[13px] text-muted mt-2">
-            {showExpected ? (
-              <>
-                {to.expected}
-                {d.thisMonthTotal > 0 && (
-                  <span>
-                    {" · "}
-                    {formatMoney(d.thisMonthTotal, "ARS")} {to.confirmed}
-                  </span>
-                )}
-                <span>
-                  {" · "}
-                  {awaited === 1
-                    ? to.awaitingOne
-                    : interpolate(to.awaitingOther, { n: awaited })}
-                </span>
-              </>
-            ) : (
-              <>
-                {/* A closed month has no expectation left to report against, so
-                    it counts what it holds rather than "4 of 4". */}
-                {!d.isCurrentMonth && d.closed
-                  ? `${to.closed} · ${
-                      d.billsIn === 1
-                        ? to.inLedgerOne
-                        : interpolate(to.inLedgerOther, { n: d.billsIn })
-                    }`
-                  : interpolate(to.billsIn, {
-                      in: d.billsIn,
-                      expected: d.billsExpected,
-                    })}
-                {d.thisMonthUsd > 0 && (
-                  <span> · ≈ {formatUSD(d.thisMonthUsd)}</span>
-                )}
-                {awaited > 0 && (
+              {d.isCurrentMonth && !showExpected && <span>{to.soFar}</span>}
+            </Eyebrow>
+            <div className="mt-2">
+              <Display size={44}>
+                {showExpected
+                  ? `≈ ${formatMoney(roundSignificant(d.expectedTotal), "ARS")}`
+                  : formatMoney(d.thisMonthTotal, "ARS")}
+              </Display>
+            </div>
+            <p className="font-mono text-[13px] text-muted mt-2">
+              {showExpected ? (
+                <>
+                  {to.expected}
+                  {d.thisMonthTotal > 0 && (
+                    <span>
+                      {" · "}
+                      {formatMoney(d.thisMonthTotal, "ARS")} {to.confirmed}
+                    </span>
+                  )}
                   <span>
                     {" · "}
                     {awaited === 1
                       ? to.awaitingOne
                       : interpolate(to.awaitingOther, { n: awaited })}
                   </span>
-                )}
-              </>
-            )}
-          </p>
-        </div>
-        <Button href={insightsUrl} className="h-9.5">
-          {to.seeInsights}
-        </Button>
-      </div>
-
-      {/* awaiting model — in a closed month, simply what the ledger holds */}
-      {(d.awaiting.length > 0 || !d.isCurrentMonth) && (
-        <div className={cn("mt-7", fade)}>
-          <Eyebrow className="mb-3" tone={monthTone}>
-            {monthLabel}
-          </Eyebrow>
-          {d.awaiting.length === 0 && (
-            <p className="font-mono text-[13px] text-muted">
-              {to.noBillsThisMonth}
+                </>
+              ) : (
+                <>
+                  {/* A closed month has no expectation left to report against, so
+                    it counts what it holds rather than "4 of 4". */}
+                  {!d.isCurrentMonth && d.closed
+                    ? `${to.closed} · ${
+                        d.billsIn === 1
+                          ? to.inLedgerOne
+                          : interpolate(to.inLedgerOther, { n: d.billsIn })
+                      }`
+                    : interpolate(to.billsIn, {
+                        in: d.billsIn,
+                        expected: d.billsExpected,
+                      })}
+                  {d.thisMonthUsd > 0 && (
+                    <span> · ≈ {formatUSD(d.thisMonthUsd)}</span>
+                  )}
+                  {awaited > 0 && (
+                    <span>
+                      {" · "}
+                      {awaited === 1
+                        ? to.awaitingOne
+                        : interpolate(to.awaitingOther, { n: awaited })}
+                    </span>
+                  )}
+                </>
+              )}
             </p>
-          )}
-          <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(184px,1fr))]">
-            {d.awaiting.map((a) => (
-              <div
-                key={a.accountId}
-                className="border border-line bg-card py-3 px-[14px]"
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className="inline-block w-[9px] h-[9px]"
-                    style={{ background: a.vendor.color }}
-                  />
-                  <span className="font-mono text-[13px] font-medium">
-                    {a.vendor.displayName}
-                  </span>
-                </div>
-                {a.received ? (
-                  <>
-                    <p className="font-display font-semibold text-lg mt-2.5 tracking-tight">
-                      {formatMoney(a.amount, "ARS")}
-                    </p>
-                    <p className="font-mono text-micro text-muted mt-[3px]">
-                      {d.isCurrentMonth ? to.received : to.settled}
-                    </p>
-                    {/* Only ever present when we committed to a number before
-                     * this bill arrived — so it reads as a score, not a
-                     * post-hoc comparison. */}
-                    {a.vsExpected != null && (
-                      <p className="mt-1 flex items-center gap-1">
-                        <Delta pct={a.vsExpected * 100} />
-                        <span className="font-mono text-micro text-muted">
-                          {to.vsExpected}
-                        </span>
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    {/* The estimate sits where a received card puts its amount,
-                     * so an awaiting card reads as an itemization of the hero
-                     * rather than a hole. Muted and prefixed "≈" to keep the
-                     * distinction between an estimate and a bill. */}
-                    {a.expected != null && a.expected > 0 && (
-                      <p className="font-display font-semibold text-lg mt-2.5 tracking-tight text-muted">
-                        ≈ {formatMoney(roundSignificant(a.expected), "ARS")}
-                      </p>
-                    )}
-                    <p
-                      className={`font-mono text-xs text-muted leading-[1.5] ${
-                        a.expected != null && a.expected > 0 ? "mt-1" : "mt-2.5"
-                      }`}
-                    >
-                      {to.last}{" "}
-                      {a.lastPeriod
-                        ? `${formatMonthShort(a.lastPeriod, locale)} ${a.lastPeriod.slice(0, 4)}`
-                        : "—"}
-                      {a.lastAmount != null && (
-                        <span> · {formatMoney(a.lastAmount, "ARS")}</span>
-                      )}
-                    </p>
-                    <p className="font-mono text-micro mt-1 text-accent">
-                      {to.awaitingTag}
-                    </p>
-                  </>
-                )}
-              </div>
-            ))}
           </div>
+          <Button href={insightsUrl} className="h-9.5">
+            {to.seeInsights}
+          </Button>
         </div>
-      )}
+
+        {/* awaiting model — in a closed month, simply what the ledger holds */}
+        {(d.awaiting.length > 0 || !d.isCurrentMonth) && (
+          <div className={cn("fd-panel min-w-0 p-4 shadow-receipt", fade)}>
+            <Eyebrow className="mb-3" tone={monthTone}>
+              {monthLabel}
+            </Eyebrow>
+            {d.awaiting.length === 0 && (
+              <p className="font-mono text-[13px] text-muted">
+                {to.noBillsThisMonth}
+              </p>
+            )}
+            <div className="grid gap-2 sm:grid-cols-2">
+              {d.awaiting.map((a) => (
+                <div
+                  key={a.accountId}
+                  className="rounded-md border border-line bg-paper/55 px-3 py-2.5"
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="inline-block w-[9px] h-[9px]"
+                      style={{ background: a.vendor.color }}
+                    />
+                    <span className="font-mono text-[13px] font-medium">
+                      {a.vendor.displayName}
+                    </span>
+                  </div>
+                  {a.received ? (
+                    <>
+                      <p className="font-display font-semibold text-lg mt-2.5 tracking-tight">
+                        {formatMoney(a.amount, "ARS")}
+                      </p>
+                      <p className="font-mono text-micro text-muted mt-[3px]">
+                        {d.isCurrentMonth ? to.received : to.settled}
+                      </p>
+                      {/* Only ever present when we committed to a number before
+                       * this bill arrived — so it reads as a score, not a
+                       * post-hoc comparison. */}
+                      {a.vsExpected != null && (
+                        <p className="mt-1 flex items-center gap-1">
+                          <Delta pct={a.vsExpected * 100} />
+                          <span className="font-mono text-micro text-muted">
+                            {to.vsExpected}
+                          </span>
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {/* The estimate sits where a received card puts its amount,
+                       * so an awaiting card reads as an itemization of the hero
+                       * rather than a hole. Muted and prefixed "≈" to keep the
+                       * distinction between an estimate and a bill. */}
+                      {a.expected != null && a.expected > 0 && (
+                        <p className="font-display font-semibold text-lg mt-2.5 tracking-tight text-muted">
+                          ≈ {formatMoney(roundSignificant(a.expected), "ARS")}
+                        </p>
+                      )}
+                      <p
+                        className={`font-mono text-xs text-muted leading-[1.5] ${
+                          a.expected != null && a.expected > 0
+                            ? "mt-1"
+                            : "mt-2.5"
+                        }`}
+                      >
+                        {to.last}{" "}
+                        {a.lastPeriod
+                          ? `${formatMonthShort(a.lastPeriod, locale)} ${a.lastPeriod.slice(0, 4)}`
+                          : "—"}
+                        {a.lastAmount != null && (
+                          <span> · {formatMoney(a.lastAmount, "ARS")}</span>
+                        )}
+                      </p>
+                      <p className="font-mono text-micro mt-1 text-accent-text">
+                        {to.awaitingTag}
+                      </p>
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* where the money goes + trend */}
       <div className="mt-7 grid grid-cols-1 md:grid-cols-[minmax(280px,1fr)_minmax(360px,1.4fr)] gap-4 items-start">

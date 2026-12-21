@@ -109,9 +109,7 @@ export default async function CmsSectionPage({ params, searchParams }: Props) {
   return (
     <CmsShell actor={actor}>
       <div className="flex flex-wrap items-baseline justify-between gap-4 mb-2">
-        <h1 className="font-display font-semibold text-[30px] tracking-[-0.025em] leading-[1.1] m-0">
-          {section.label}
-        </h1>
+        <h1 className="m-0 fd-content-title">{section.label}</h1>
         {/* Filled, not outlined: the only control on this screen, and it sits a
             column away from the status labels. An outlined accent box was the
             same shape and the same hue as the «Publicada» chip. */}
@@ -122,14 +120,14 @@ export default async function CmsSectionPage({ params, searchParams }: Props) {
           />
           <Link
             href={cmsNewPath(section.id)}
-            className="inline-flex min-h-8 items-center gap-2 border border-ink bg-ink px-4 py-2 font-mono text-micro uppercase tracking-label-wide text-paper no-underline transition-colors hover:border-accent hover:bg-accent"
+            className="inline-flex min-h-8 items-center gap-2 border border-ink bg-ink px-4 py-2 font-prose text-xs text-paper no-underline transition-colors hover:border-accent hover:bg-accent rounded-md"
           >
             <CmsIcon name="add" size="sm" />
             Nueva página
           </Link>
         </div>
       </div>
-      <p className="font-mono text-[13px] text-muted mb-8">
+      <p className="font-prose text-[13px] text-muted mb-8">
         Se publican en{" "}
         <code className="font-mono">{publicSectionPath(section.id)}</code>.
       </p>

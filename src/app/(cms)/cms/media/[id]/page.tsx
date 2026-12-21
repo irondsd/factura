@@ -36,14 +36,12 @@ export default async function CmsMediaDetailPage({
     <CmsShell actor={actor}>
       <Link
         href="/cms/media"
-        className="inline-flex items-center gap-2 font-mono text-micro uppercase tracking-label-wide text-muted no-underline hover:text-accent"
+        className="inline-flex items-center gap-2 font-prose text-xs text-muted no-underline hover:text-accent"
       >
         <CmsIcon name="arrowLeft" size="sm" />
         Medios
       </Link>
-      <h1 className="mt-2 mb-6 font-display text-[26px] font-semibold">
-        {detail.asset.displayName}
-      </h1>
+      <h1 className="mt-2 mb-6 fd-content-title">{detail.asset.displayName}</h1>
       <MediaDetail
         asset={detail.asset}
         usage={detail.usage}

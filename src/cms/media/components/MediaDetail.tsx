@@ -190,7 +190,7 @@ export function MediaDetail({
   return (
     <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_320px]">
       <div>
-        <div className="border border-line bg-card p-3">
+        <div className="rounded-md border border-line bg-card p-3">
           {asset.src ? (
             // A plain <img>, not next/image: this is the CMS's own inspector,
             // and an editor checking a master wants the master, not a resized
@@ -202,7 +202,7 @@ export function MediaDetail({
               className="mx-auto max-h-[440px] w-auto"
             />
           ) : (
-            <p className="py-16 text-center font-mono text-[13px] text-muted">
+            <p className="py-16 text-center font-prose text-[13px] text-muted">
               Sin archivo almacenado.
             </p>
           )}
@@ -230,7 +230,7 @@ export function MediaDetail({
           <p className="text-micro uppercase tracking-label-wide text-muted">
             Para pegar en un artículo
           </p>
-          <code className="mt-1 block break-all border border-line bg-card px-3 py-2 font-mono text-[12px]">
+          <code className="rounded-md mt-1 block break-all border border-line bg-card px-3 py-2 font-mono text-[12px]">
             {markdown}
           </code>
           <button
@@ -244,7 +244,7 @@ export function MediaDetail({
           </button>
           {/* The permalink resolves by id, so the filename in it is decorative
               and a renamed image never breaks an article. */}
-          <p className="mt-2 font-mono text-[11px] text-muted">
+          <p className="mt-2 font-prose text-[11px] text-muted">
             El enlace se resuelve por identificador: cambiar el nombre de arriba
             no rompe ninguna página.
           </p>
@@ -255,7 +255,7 @@ export function MediaDetail({
             Dónde se usa
           </p>
           {usage.length === 0 ? (
-            <p className="mt-2 font-mono text-[13px] text-muted">
+            <p className="mt-2 font-prose text-[13px] text-muted">
               {asset.firstUsedAt
                 ? `Ya no se usa en ninguna página. Se usó por última vez el ${(asset.lastReferencedAt ?? "").slice(0, 10)}.`
                 : "Todavía no se usa en ninguna página."}
@@ -290,7 +290,7 @@ export function MediaDetail({
                amount of editing articles releases it. Said here because it is
                the only place an editor would think to look for why the image
                cannot be removed. */
-            <p className="mt-3 font-mono text-[12px] leading-[1.6] text-ink">
+            <p className="mt-3 font-prose text-[12px] leading-[1.6] text-ink">
               Es el retrato de{" "}
               <strong>
                 {portraitOf.map((author) => author.name).join(", ")}
@@ -306,7 +306,7 @@ export function MediaDetail({
                page that "still uses" an image they already removed: a retained
                publication is a version nobody is reading, and it releases the
                image on its own once three newer publications push it out. */
-            <p className="mt-3 font-mono text-[12px] leading-[1.6] text-muted">
+            <p className="mt-3 font-prose text-[12px] leading-[1.6] text-muted">
               Las versiones publicadas anteriores también cuentan: la imagen
               queda retenida mientras esas versiones existan, y se libera sola
               cuando publicaciones más nuevas las desplazan.
@@ -315,7 +315,7 @@ export function MediaDetail({
         </section>
 
         {duplicates.length > 0 && (
-          <p className="mt-4 font-mono text-[12px] text-muted">
+          <p className="mt-4 font-prose text-[12px] text-muted">
             Hay {duplicates.length} imagen(es) con el mismo contenido. No es un
             problema: cada una es un archivo independiente, y borrar una nunca
             afecta a las otras.
@@ -325,7 +325,7 @@ export function MediaDetail({
 
       <aside className="font-mono text-[13px]">
         {message && (
-          <p className="mb-4 border border-line bg-card px-3 py-2 text-[12px]">
+          <p className="rounded-md mb-4 border border-line bg-card px-3 py-2 text-[12px]">
             {message}
           </p>
         )}
@@ -393,7 +393,7 @@ export function MediaDetail({
         <button
           onClick={save}
           disabled={pending}
-          className="mt-2 inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
+          className="rounded-md mt-2 inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
         >
           <CmsIcon name="save" size="sm" />
           Guardar
@@ -406,7 +406,7 @@ export function MediaDetail({
                 type="button"
                 onClick={() => setReplacing(true)}
                 disabled={pending}
-                className="inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent hover:bg-accent hover:text-paper disabled:opacity-50"
+                className="rounded-md inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent hover:bg-accent hover:text-paper disabled:opacity-50"
               >
                 <CmsIcon name="refresh" size="sm" />
                 Reemplazar imagen
@@ -418,7 +418,7 @@ export function MediaDetail({
               <button
                 onClick={trash}
                 disabled={pending || usage.length > 0 || portraitOf.length > 0}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-40"
+                className="rounded-md mt-4 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent disabled:opacity-40"
               >
                 <CmsIcon name="delete" size="sm" />
                 Mover a la papelera
@@ -436,7 +436,7 @@ export function MediaDetail({
               <button
                 onClick={restore}
                 disabled={pending}
-                className="inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
+                className="rounded-md inline-flex w-full items-center justify-center gap-2 border border-accent px-3 py-2 text-micro uppercase tracking-label-wide text-accent disabled:opacity-50"
               >
                 <CmsIcon name="restore" size="sm" />
                 Restaurar
@@ -444,7 +444,7 @@ export function MediaDetail({
               <button
                 onClick={() => setConfirmingPurge(true)}
                 disabled={pending}
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-[var(--vendor-ochre)] hover:text-[var(--vendor-ochre)] disabled:opacity-50"
+                className="rounded-md mt-2 inline-flex w-full items-center justify-center gap-2 border border-line px-3 py-2 text-micro uppercase tracking-label-wide text-muted hover:border-[var(--vendor-ochre)] hover:text-[var(--vendor-ochre)] disabled:opacity-50"
               >
                 <CmsIcon name="delete" size="sm" />
                 Eliminar definitivamente
@@ -494,13 +494,13 @@ export function MediaDetail({
             setReplacementProgress(0);
           }}
         >
-          <p className="mt-3 font-mono text-[12px] leading-[1.7] text-muted">
+          <p className="mt-3 font-prose text-[12px] leading-[1.7] text-muted">
             La imagen nueva aparecerá automáticamente en las páginas que usan
             este medio. El nombre, el texto alternativo, el crédito y la
             colección se conservan. El archivo anterior se borra y no puede
             recuperarse.
           </p>
-          <label className="mt-5 block font-mono text-micro uppercase tracking-label-wide text-muted">
+          <label className="mt-5 block font-prose text-xs text-muted">
             Archivo nuevo
             <input
               type="file"
@@ -510,10 +510,10 @@ export function MediaDetail({
                 setReplacementFile(event.target.files?.[0] ?? null);
                 setReplacementError(null);
               }}
-              className="mt-2 block w-full border border-line bg-card px-3 py-2 text-[12px] normal-case tracking-normal file:mr-3 file:border-0 file:bg-transparent file:font-mono file:text-micro file:uppercase file:tracking-label-wide file:text-accent"
+              className="rounded-md mt-2 block w-full border border-line bg-card px-3 py-2 text-[12px] normal-case tracking-normal file:mr-3 file:border-0 file:bg-transparent file:font-mono file:text-micro file:uppercase file:tracking-label-wide file:text-accent"
             />
           </label>
-          <p className="mt-2 font-mono text-[11px] leading-[1.6] text-muted">
+          <p className="mt-2 font-prose text-[11px] leading-[1.6] text-muted">
             JPEG, PNG, WebP, AVIF o GIF · máximo {formatBytes(maxBytes)}.
           </p>
 
@@ -525,7 +525,7 @@ export function MediaDetail({
                   style={{ width: `${Math.round(replacementProgress * 100)}%` }}
                 />
               </div>
-              <p className="mt-2 font-mono text-[11px] text-muted">
+              <p className="mt-2 font-prose text-[11px] text-muted">
                 {replacementProgress < 1
                   ? `Subiendo… ${Math.round(replacementProgress * 100)}%`
                   : "Procesando y reemplazando…"}
@@ -536,7 +536,7 @@ export function MediaDetail({
           {replacementError && (
             <p
               role="alert"
-              className="mt-4 border border-[var(--vendor-ochre)] px-3 py-2 font-mono text-[12px] text-[var(--vendor-ochre)]"
+              className="mt-4 border border-[var(--vendor-ochre)] px-3 py-2 font-prose text-[12px] text-[var(--vendor-ochre)]"
             >
               {replacementError}
             </p>

@@ -39,12 +39,14 @@ export const C = {
   paper: "#f4efe3",
   card: "#fdfbf4",
   ink: "#211d16",
-  muted: "#857b67",
+  muted: "#62594c",
+  accentText: "#a73412",
   line: "#ddd2bb",
   accent: "#d9480f",
 } as const;
 
 const serif = "'Fraunces', Georgia, 'Times New Roman', serif";
+const prose = "system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif";
 const mono = "'IBM Plex Mono', 'Courier New', Courier, monospace";
 
 /* ── Reusable styles ─────────────────────────────────────────────────────── */
@@ -56,6 +58,7 @@ export const styles = {
     backgroundColor: C.card,
     border: `1px solid ${C.line}`,
     margin: "0 auto",
+    borderRadius: "14px",
   },
   headPad: { padding: "24px 40px", borderBottom: `1px solid ${C.line}` },
   bodyPad: { padding: "40px 40px 8px" },
@@ -95,7 +98,7 @@ export const styles = {
     margin: "0 0 20px",
   },
   text: {
-    fontFamily: mono,
+    fontFamily: prose,
     fontSize: "14px",
     lineHeight: "1.6",
     color: C.ink,
@@ -104,16 +107,15 @@ export const styles = {
   button: {
     backgroundColor: C.ink,
     color: C.paper,
-    fontFamily: mono,
+    fontFamily: prose,
     fontSize: "13px",
     fontWeight: 500,
-    letterSpacing: "0.04em",
     padding: "13px 24px",
     textDecoration: "none",
-    borderRadius: 0,
+    borderRadius: "8px",
     whiteSpace: "nowrap",
   },
-  voice: { fontFamily: mono, fontSize: "12px", color: C.muted, margin: 0 },
+  voice: { fontFamily: prose, fontSize: "12px", color: C.muted, margin: 0 },
   footWordmark: {
     fontFamily: serif,
     fontWeight: 600,
@@ -123,7 +125,7 @@ export const styles = {
     margin: "0 0 8px",
   },
   footLine: {
-    fontFamily: mono,
+    fontFamily: prose,
     fontSize: "11px",
     lineHeight: "1.6",
     color: C.muted,
@@ -135,7 +137,7 @@ export const styles = {
     textDecorationStyle: "dotted",
   },
   accentLink: {
-    color: C.accent,
+    color: C.accentText,
     textDecoration: "underline",
     textDecorationStyle: "dotted",
   },

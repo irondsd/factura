@@ -85,7 +85,7 @@ export function ReferencesWarning({
     >
       {pages.length > 0 && (
         <>
-          <p className="m-0 font-mono text-[12px] leading-[1.6] text-ink">
+          <p className="m-0 font-prose text-[12px] leading-[1.6] text-ink">
             {pages.length === 1
               ? "Otra página apunta a esta."
               : `${pages.length} páginas apuntan a esta.`}{" "}
@@ -122,7 +122,7 @@ export function ReferencesWarning({
             <button
               type="button"
               onClick={() => setExpanded((open) => !open)}
-              className="mt-2 p-0 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:text-accent"
+              className="mt-2 p-0 font-prose text-xs text-muted transition-colors hover:text-accent"
             >
               {expanded
                 ? "Mostrar menos"
@@ -132,7 +132,7 @@ export function ReferencesWarning({
         </>
       )}
       {insightsLost && (
-        <p className="mt-2 mb-0 font-mono text-[12px] leading-[1.6] text-ink">
+        <p className="mt-2 mb-0 font-prose text-[12px] leading-[1.6] text-ink">
           {insights === 1
             ? "Un destacado apunta a esta página y deja de mostrarse."
             : `${insights} destacados apuntan a esta página y dejan de mostrarse.`}

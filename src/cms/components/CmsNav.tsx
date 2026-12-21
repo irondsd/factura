@@ -20,12 +20,7 @@ export function CmsNav({ links }: { links: readonly NavLink[] }) {
             key={link.href}
             href={link.href}
             aria-current={current ? "page" : undefined}
-            className={cn(
-              "fd-label no-underline transition-colors",
-              current
-                ? "text-accent underline decoration-dotted underline-offset-[6px]"
-                : "hover:text-ink",
-            )}
+            className={cn("fd-nav-link", current && "fd-nav-link-active")}
           >
             {link.label}
           </Link>

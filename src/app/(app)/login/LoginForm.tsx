@@ -119,20 +119,20 @@ export function LoginForm({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-5 py-10 text-center">
-      <div className="receipt-edge bg-card border border-line pt-10 px-11 pb-14 w-full max-w-[420px]">
+      <div className="fd-panel w-full max-w-[420px] px-6 py-9 shadow-receipt sm:px-10 sm:py-11">
         <span className="font-display font-semibold text-[34px] tracking-tight">
           Factura<span className="text-accent">.</span>
         </span>
 
         {shareDenied && (
-          <p className="font-mono text-[11px] text-accent leading-[1.6] mt-4">
+          <p className="font-prose text-[11px] text-accent-text leading-[1.6] mt-4">
             {tl.shareSignIn}
           </p>
         )}
 
         {step === "choose" && (
           <>
-            <p className="font-mono text-sm text-muted leading-[1.6] mt-4">
+            <p className="font-prose text-sm text-muted leading-[1.6] mt-4">
               {tl.tagline}
             </p>
             <Button
@@ -140,7 +140,8 @@ export function LoginForm({
               onClick={() => {
                 posthog.capture("sign_in_google_clicked");
                 signIn("google", {
-                  callbackUrl: new URL(callbackUrl, window.location.origin).href,
+                  callbackUrl: new URL(callbackUrl, window.location.origin)
+                    .href,
                 });
               }}
               className="mt-7 w-full gap-3"
@@ -184,7 +185,7 @@ export function LoginForm({
                 .
               </span>
             </label>
-            <p className="border-t border-line font-mono text-[10.5px] text-muted leading-[1.6] mt-5 pt-4">
+            <p className="border-t border-line font-prose text-[10.5px] text-muted leading-[1.6] mt-5 pt-4">
               {tl.privacyNote}
             </p>
           </>
@@ -192,7 +193,7 @@ export function LoginForm({
 
         {step === "email" && (
           <>
-            <p className="font-mono text-sm text-muted leading-[1.6] mt-4">
+            <p className="font-prose text-sm text-muted leading-[1.6] mt-4">
               {tl.emailPrompt}
             </p>
             <form onSubmit={requestCode} className="mt-7 flex flex-col gap-3">
@@ -231,7 +232,7 @@ export function LoginForm({
 
         {step === "code" && (
           <>
-            <p className="font-mono text-sm text-muted leading-[1.6] mt-4">
+            <p className="font-prose text-sm text-muted leading-[1.6] mt-4">
               {tl.codeSentPrefix}
               <span className="text-ink">{email}</span>
               {tl.codeSentSuffix}
@@ -275,7 +276,7 @@ export function LoginForm({
         )}
 
         {error && (
-          <p className="font-mono text-[11px] text-accent leading-[1.6] mt-4">
+          <p className="font-prose text-[11px] text-accent-text leading-[1.6] mt-4">
             {error}
           </p>
         )}

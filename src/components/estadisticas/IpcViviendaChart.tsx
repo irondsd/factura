@@ -119,7 +119,7 @@ export function IpcViviendaChart({
         />
       )}
 
-      <p className="font-mono text-xs text-muted mt-3 leading-[1.6]">
+      <p className="font-prose text-xs text-muted mt-3 leading-[1.6]">
         {CAPTION[variacion][region]}
       </p>
     </DataFigure>

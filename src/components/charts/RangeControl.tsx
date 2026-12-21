@@ -273,7 +273,7 @@ export function RangeControl({
       {panelOpen && (
         <div
           ref={panelRef}
-          className="absolute right-0 top-[calc(100%+8px)] z-20 w-[min(328px,calc(100vw-16px))] bg-card border border-line shadow-pop px-4 pt-4 pb-7"
+          className="rounded-md absolute right-0 top-[calc(100%+8px)] z-20 w-[min(328px,calc(100vw-16px))] bg-card border border-line shadow-pop px-4 pt-4 pb-7"
         >
           <div className="font-mono text-[9.5px] uppercase tracking-[0.11em] text-muted mb-[11px]">
             {ti.rangeCustomTitle}
@@ -400,7 +400,7 @@ function MonthPicker({
         {label} <span className="text-muted">▾</span>
       </button>
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+3px)] z-30 border border-line bg-card shadow-pop max-h-[184px] overflow-auto">
+        <div className="rounded-md absolute left-0 right-0 top-[calc(100%+3px)] z-30 border border-line bg-card shadow-pop max-h-[184px] overflow-auto">
           {span.map((m, i) => {
             const active = i === selected;
             return (

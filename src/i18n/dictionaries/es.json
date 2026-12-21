@@ -115,8 +115,8 @@
   "landing": {
     "hero": {
       "eyebrow": "Un registro de facturas para el hogar",
-      "title": "¿Sabés cuánto te cuesta realmente mantener tu propiedad?",
-      "body": "Subí tus facturas en PDF y controlá tus gastos de luz, gas y agua en un historial que podés entender.",
+      "title": "Tus gastos, en orden.",
+      "body": "Subí tus facturas de luz, gas y agua. Factura extrae los datos de cada PDF y te muestra cuánto gastás mes a mes.",
       "cta": "Comenzar",
       "ctaSecondary": "Ver cómo funciona",
       "trust": "Guardado de forma segura · reprocesable cuando quieras"
@@ -137,7 +137,7 @@
       }
     ],
     "peekInside": "Un vistazo por dentro",
-    "peekCaption": "Palermo · junio de 2026 hasta ahora · 3 de 4 facturas cargadas, una pendiente.",
+    "peekCaption": "{property} · {month} · {bills} · {usd}",
     "demo": {
       "eyebrow": "Probalo con datos de muestra",
       "title": "Mirá cómo unas facturas se vuelven un registro.",
@@ -204,8 +204,9 @@
     "footerReview": "Reseñanos en"
   },
   "peek": {
-    "period": "Palermo · junio de 2026 hasta ahora",
-    "billsIn": "3 de 4 facturas cargadas",
+    "monthTotal": "Total del mes",
+    "sample": "Datos de ejemplo en ARS",
+    "completedMonths": "Sobre los meses completos del registro",
     "awaiting": "1 pendiente",
     "whereMoneyGoes": "A dónde va el dinero",
     "totalSpend": "Gasto total en el tiempo",

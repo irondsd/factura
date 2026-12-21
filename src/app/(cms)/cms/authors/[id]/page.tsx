@@ -50,7 +50,7 @@ export default async function CmsAuthorPage({
             {author.usageCount} {author.usageCount === 1 ? "página" : "páginas"}
           </h2>
           {author.usage.length === 0 ? (
-            <p className="m-0 font-mono text-[12px] leading-[1.6] text-muted">
+            <p className="m-0 font-prose text-[12px] leading-[1.6] text-muted">
               Todavía no firma ni verifica ninguna página.
             </p>
           ) : (

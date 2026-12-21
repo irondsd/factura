@@ -15,10 +15,8 @@ export default async function CmsTokensPage() {
   if (!canManageTokens(actor)) notFound();
   return (
     <CmsShell actor={actor}>
-      <h1 className="font-display text-[30px] font-semibold mt-0">
-        Tokens para CMS MCP
-      </h1>
-      <p className="font-mono text-[14px] leading-[1.7] text-muted">
+      <h1 className="mt-0 fd-content-title">Tokens para CMS MCP</h1>
+      <p className="font-prose text-[14px] leading-[1.7] text-muted">
         Estos tokens pueden editar contenido público. Se muestran una sola vez y
         vencen a los 90 días.
       </p>

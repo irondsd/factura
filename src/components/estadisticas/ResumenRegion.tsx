@@ -49,7 +49,7 @@ export function ResumenRegion({ region }: { region: RegionId }) {
       <p className="font-mono text-micro uppercase tracking-label-wide text-muted m-0">
         {label} · en números
       </p>
-      <p className="font-mono text-[13px] leading-[1.6] text-muted mt-2 mb-0">
+      <p className="font-prose text-[13px] leading-[1.6] text-muted mt-2 mb-0">
         {covers}
       </p>
 
@@ -69,7 +69,7 @@ export function ResumenRegion({ region }: { region: RegionId }) {
         />
       </dl>
 
-      <p className="font-mono text-[11.5px] leading-[1.6] text-muted mt-3 mb-0 opacity-85">
+      <p className="font-prose text-[11.5px] leading-[1.6] text-muted mt-3 mb-0 opacity-85">
         IPC de vivienda, agua, electricidad, gas y otros combustibles. El puesto
         ordena las seis regiones por cuánto se multiplicaron los precios desde{" "}
         {FIRST_UPDATED}. Fuente: INDEC, datos hasta {LAST_UPDATED}.

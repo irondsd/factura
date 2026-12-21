@@ -99,7 +99,7 @@ export function AblCalculadora() {
         <p className="font-mono text-micro uppercase tracking-label-wide text-muted">
           Calculadora de ABL en CABA {LEY.year}
         </p>
-        <p className="mt-1 font-mono text-xs leading-[1.6] text-muted opacity-85">
+        <p className="mt-1 font-prose text-xs leading-[1.6] text-muted opacity-85">
           Tributo anual por fórmula según la valuación fiscal y la ubicación,
           antes del tope de aumento y los beneficios de AGIP.
         </p>

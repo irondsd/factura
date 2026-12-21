@@ -78,7 +78,7 @@ type FieldOptions = {
 const primary =
   "inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-mono text-[13px] text-white transition-colors hover:bg-ink disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const secondary =
-  "inline-flex items-center justify-center border border-line bg-card px-5 py-3 font-mono text-[13px] text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  "rounded-md inline-flex items-center justify-center border border-line bg-card px-5 py-3 font-mono text-[13px] text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 /** Label plus an optional "?" that opens what the parties may agree on this
  * point. A disclosure, not a hover tooltip: it has to work by tap and keyboard,

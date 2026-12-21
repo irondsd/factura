@@ -49,12 +49,8 @@ export default async function FaqPage({ params }: Props) {
         {/* ── Head ─────────────────────────────────────────────── */}
         <header className="max-w-[640px] pt-14 pb-2">
           <Eyebrow tone="accent">{f.eyebrow}</Eyebrow>
-          <h1 className="font-display font-semibold text-[36px] sm:text-[46px] tracking-[-0.025em] leading-[1.05] mt-[18px] mb-0">
-            {f.title}
-          </h1>
-          <p className="font-mono text-[15px] leading-[1.7] text-muted mt-[18px] mb-0">
-            {f.intro}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{f.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{f.intro}</p>
         </header>
 
         {/* ── Sections ─────────────────────────────────────────── */}
@@ -73,10 +69,10 @@ export default async function FaqPage({ params }: Props) {
 
         {/* ── Closing CTA ──────────────────────────────────────── */}
         <section className="fd-card mt-14 mb-16 px-7 pt-9 pb-12 text-center">
-          <h2 className="font-display font-semibold text-[28px] tracking-tight m-0 mb-2">
+          <h2 className="font-display font-medium text-[28px] tracking-tight m-0 mb-2">
             {f.ctaTitle}
           </h2>
-          <p className="font-mono text-sm text-muted m-0 mb-[22px]">
+          <p className="font-prose text-sm text-muted m-0 mb-[22px]">
             {f.ctaBody}
           </p>
           <Button href="/login" variant="solid" size="xl">

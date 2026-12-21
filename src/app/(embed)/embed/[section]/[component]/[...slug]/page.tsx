@@ -1,5 +1,6 @@
 import { createElement, type ComponentType } from "react";
 import { notFound } from "next/navigation";
+import { FigureFrame } from "@/components/figures/FigureFrame";
 import { FigureAttribution } from "@/components/figures/FigureAttribution";
 import {
   embeddableComponentForSlug,
@@ -69,10 +70,11 @@ export default async function EmbeddedFigurePage({
 
   return (
     <main className="mx-auto w-full max-w-[820px] p-3 sm:p-5">
-      <div className="[&>.fd-card]:my-0 [&>.fd-card]:border-b-0">
+      <FigureFrame
+        attribution={<FigureAttribution sourceHref={sourceHref} newTab />}
+      >
         {createElement(Figure, componentProps)}
-      </div>
-      <FigureAttribution sourceHref={sourceHref} newTab />
+      </FigureFrame>
     </main>
   );
 }

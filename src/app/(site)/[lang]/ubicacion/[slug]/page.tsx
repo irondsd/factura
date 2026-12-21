@@ -69,18 +69,14 @@ export default async function LocationHubPage({ params }: Props) {
         />
         <header className="max-w-[680px] pt-7 pb-2">
           <Eyebrow tone="accent">Ubicación</Eyebrow>
-          <h1 className="mt-[18px] mb-0 font-display text-[36px] leading-[1.05] font-semibold tracking-[-0.025em] sm:text-[46px]">
-            {location.title}
-          </h1>
-          <p className="mt-[18px] mb-0 font-mono text-[15px] leading-[1.7] text-muted">
-            {location.description}
-          </p>
+          <h1 className="mt-[18px] mb-0 fd-content-title">{location.title}</h1>
+          <p className="mt-[18px] mb-0 fd-lede">{location.description}</p>
         </header>
         <div className="mt-12 mb-16 flex flex-col gap-12">
           {ordered.map(({ section, pages }) => (
             <section key={section.id}>
               <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-                <h2 className="m-0 font-display text-[24px] font-semibold tracking-[-0.02em] sm:text-[27px]">
+                <h2 className="m-0 font-display text-[24px] font-medium tracking-[-0.02em] sm:text-[27px]">
                   {section.label}
                 </h2>
                 <Eyebrow>

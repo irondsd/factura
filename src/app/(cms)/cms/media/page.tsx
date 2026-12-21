@@ -32,14 +32,14 @@ export default async function CmsMediaPage({ searchParams }: Props) {
   if (problem) {
     return (
       <CmsShell actor={actor}>
-        <h1 className="mt-0 font-display text-[30px] font-semibold">Medios</h1>
-        <p className="font-mono text-[14px] leading-[1.7] text-muted">
+        <h1 className="mt-0 fd-content-title">Medios</h1>
+        <p className="font-prose text-[14px] leading-[1.7] text-muted">
           Imágenes de las páginas públicas. Máximo{" "}
           {formatBytes(STORAGE_LIMITS.maxBytes)} por archivo; JPEG, PNG, WebP,
           AVIF y GIF. Quitar una imagen de una página nunca la borra: aparece en
           «ya no se usan», y desde ahí decides.
         </p>
-        <p className="mt-6 border border-[var(--vendor-ochre)] px-4 py-3 font-mono text-[13px] leading-[1.7]">
+        <p className="mt-6 border border-[var(--vendor-ochre)] px-4 py-3 font-prose text-[13px] leading-[1.7]">
           {problem}
         </p>
       </CmsShell>
@@ -55,8 +55,8 @@ export default async function CmsMediaPage({ searchParams }: Props) {
 
   return (
     <CmsShell actor={actor}>
-      <h1 className="mt-0 font-display text-[30px] font-semibold">Medios</h1>
-      <p className="font-mono text-[14px] leading-[1.7] text-muted">
+      <h1 className="mt-0 fd-content-title">Medios</h1>
+      <p className="font-prose text-[14px] leading-[1.7] text-muted">
         Imágenes de las páginas públicas. Máximo{" "}
         {formatBytes(STORAGE_LIMITS.maxBytes)} por archivo; JPEG, PNG, WebP,
         AVIF y GIF. Quitar una imagen de una página nunca la borra: aparece en

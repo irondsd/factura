@@ -13,10 +13,7 @@ import {
 import { Button, ErrorBox, Field, hint, Input } from "@/components/ui";
 import { FIELD_BASE } from "@/components/ui/styles";
 import { cn } from "@/lib/cn";
-import {
-  SUGGESTION_MESSAGE_MAX,
-  SUGGESTION_MESSAGE_MIN,
-} from "@/lib/limits";
+import { SUGGESTION_MESSAGE_MAX, SUGGESTION_MESSAGE_MIN } from "@/lib/limits";
 import { useScrolledPast } from "@/lib/useScrolledPast";
 
 // The suggestion box on every article: "¿Tenés una sugerencia? Contanos".
@@ -157,7 +154,7 @@ function SuggestionPanel({
       aria-modal="false"
       aria-labelledby={`${uid}-title`}
       hidden={!open}
-      className={cn("border border-line bg-card p-4 shadow-pop", className)}
+      className={cn("fd-panel p-4 shadow-pop", className)}
     >
       <div className="flex items-start justify-between gap-3">
         <p
@@ -189,7 +186,7 @@ function SuggestionPanel({
 
       {state === "sent" ? (
         <>
-          <p className="mb-0 mt-2 font-mono text-[12.5px] leading-[1.6] text-muted">
+          <p className="mb-0 mt-2 font-prose text-[12.5px] leading-[1.6] text-muted">
             Nos llegó y la vamos a leer. Si dejaste tu email, te respondemos
             ahí.
           </p>
@@ -203,7 +200,7 @@ function SuggestionPanel({
         </>
       ) : (
         <form onSubmit={submit} className="mt-2 flex flex-col gap-3">
-          <p className="m-0 font-mono text-[12.5px] leading-[1.6] text-muted">
+          <p className="m-0 font-prose text-[12.5px] leading-[1.6] text-muted">
             Un dato que falta, algo que no se entiende, un tema que te gustaría
             que cubramos. Contanos.
           </p>
@@ -296,7 +293,7 @@ export function SuggestionAside() {
         aria-expanded={open}
         aria-controls={panelId}
         className={cn(
-          "flex w-full cursor-pointer items-start gap-2.5 border border-line bg-card px-3.5 py-3 text-left transition-colors hover:border-accent",
+          "flex w-full cursor-pointer items-start gap-2.5 rounded-md border border-line bg-card px-3 py-2.5 text-left transition-colors hover:border-accent",
           open && "border-accent",
         )}
       >
@@ -355,7 +352,7 @@ export function SuggestionFab() {
           // Sits directly above <BackToTop /> (bottom-5, 44px tall, 12px gap)
           // and matches it, so the two read as one stack of page tools.
           "fixed bottom-[76px] right-5 z-30 flex h-11 w-11 items-center justify-center",
-          "border border-line bg-card text-accent shadow-pop",
+          "rounded-md border border-line bg-card text-accent shadow-pop",
           "transition-[opacity,transform,border-color] duration-200 ease-out",
           "hover:border-accent",
           visible

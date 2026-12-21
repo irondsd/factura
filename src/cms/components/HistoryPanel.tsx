@@ -76,13 +76,13 @@ export function HistoryPanel({
       <section aria-labelledby="cms-versions-heading">
         <h2
           id="cms-versions-heading"
-          className="font-mono text-micro uppercase tracking-label-wide text-accent border-b border-line pb-2 mb-4 mt-0"
+          className="font-mono text-micro uppercase tracking-label-wide text-accent-text border-b border-line pb-2 mb-4 mt-0"
         >
           Versiones guardadas
         </h2>
 
         {versions.previewIsStale && (
-          <p className="border-l-2 border-[var(--vendor-ochre)] pl-4 py-2 font-mono text-[12px] leading-[1.6] text-ink mb-4">
+          <p className="border-l-2 border-[var(--vendor-ochre)] pl-4 py-2 font-prose text-[12px] leading-[1.6] text-ink mb-4">
             La vista previa pública es más antigua que el borrador. Quien tenga
             el enlace sigue viendo la copia congelada hasta que la actualices.
           </p>
@@ -107,7 +107,7 @@ export function HistoryPanel({
         {error && (
           <p
             role="status"
-            className="mt-3 mb-0 font-mono text-[12px] text-[var(--vendor-ochre)]"
+            className="mt-3 mb-0 font-prose text-[12px] text-[var(--vendor-ochre)]"
           >
             {error}
           </p>
@@ -115,7 +115,7 @@ export function HistoryPanel({
 
         {/* Said plainly rather than left to be discovered by an editor
             wondering where publication 2 went. */}
-        <p className="mt-5 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+        <p className="mt-5 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
           Se guardan la publicación actual y hasta tres anteriores. Al publicar,
           la más antigua se borra y el borrador de trabajo desaparece.
         </p>
@@ -124,7 +124,7 @@ export function HistoryPanel({
       <section aria-labelledby="cms-activity-heading" className="mt-9">
         <h2
           id="cms-activity-heading"
-          className="font-mono text-micro uppercase tracking-label-wide text-accent border-b border-line pb-2 mb-4"
+          className="font-mono text-micro uppercase tracking-label-wide text-accent-text border-b border-line pb-2 mb-4"
         >
           Actividad
         </h2>
@@ -207,7 +207,7 @@ function VersionRow({
         )}
       </div>
 
-      <p className="mt-1 mb-0 font-mono text-[12px] leading-[1.6] text-muted break-words">
+      <p className="mt-1 mb-0 font-prose text-[12px] leading-[1.6] text-muted break-words">
         <time dateTime={version.at}>{formatContentDateTime(version.at)}</time>
         {" · "}
         {version.who}
@@ -216,7 +216,7 @@ function VersionRow({
       </p>
 
       {hint && (
-        <p className="mt-1 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+        <p className="mt-1 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
           {hint}
         </p>
       )}
@@ -226,7 +226,7 @@ function VersionRow({
           href={`${cmsPreviewPath(section, pageId)}?revision=${version.revisionId}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-micro uppercase tracking-label-wide text-muted no-underline hover:text-accent focus-visible:text-accent"
+          className="inline-flex items-center gap-1.5 font-prose text-xs text-muted no-underline hover:text-accent focus-visible:text-accent"
         >
           Vista previa
           <CmsIcon name="externalLink" size="xs" />
@@ -237,7 +237,7 @@ function VersionRow({
             onClick={onCompare}
             disabled={busy}
             aria-haspopup="dialog"
-            className="cursor-pointer border-0 bg-transparent p-0 font-mono text-micro uppercase tracking-label-wide text-muted hover:text-accent focus-visible:text-accent disabled:opacity-45"
+            className="cursor-pointer border-0 bg-transparent p-0 font-prose text-xs text-muted hover:text-accent focus-visible:text-accent disabled:opacity-45"
           >
             {baselineIsLive
               ? "Comparar con la versión publicada"
@@ -249,7 +249,7 @@ function VersionRow({
             type="button"
             onClick={onRestore}
             disabled={busy}
-            className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-micro uppercase tracking-label-wide text-muted hover:text-accent focus-visible:text-accent disabled:opacity-45"
+            className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-prose text-xs text-muted hover:text-accent focus-visible:text-accent disabled:opacity-45"
           >
             <CmsIcon name="restore" size="xs" />
             Restaurar como borrador
@@ -263,7 +263,7 @@ function VersionRow({
 function ActivityList({ entries }: { entries: readonly HistoryEntry[] }) {
   if (entries.length === 0) {
     return (
-      <p className="font-mono text-[13px] leading-[1.7] text-muted border border-dashed border-line px-5 py-8 text-center">
+      <p className="font-prose text-[13px] leading-[1.7] text-muted border border-dashed border-line px-5 py-8 text-center">
         Todavía no hay nada registrado para esta página.
       </p>
     );
@@ -287,7 +287,7 @@ function ActivityList({ entries }: { entries: readonly HistoryEntry[] }) {
                 <span className="text-muted"> ({entry.saveCount} veces)</span>
               )}
             </p>
-            <p className="mt-1 mb-0 font-mono text-[12px] text-muted">
+            <p className="mt-1 mb-0 font-prose text-[12px] text-muted">
               <time dateTime={entry.at}>{formatContentDateTime(entry.at)}</time>
               {entry.source === "mcp" && (
                 <>
@@ -302,14 +302,14 @@ function ActivityList({ entries }: { entries: readonly HistoryEntry[] }) {
       </ol>
 
       {entries.some((entry) => entry.inferred) && (
-        <p className="mt-6 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+        <p className="mt-6 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
           Las líneas marcadas como reconstruidas salen de las fechas de la
           propia página, no del registro: son cambios anteriores a que el
           historial existiera, así que puede haber más de los que se ven.
         </p>
       )}
 
-      <p className="mt-3 mb-0 font-mono text-[12px] leading-[1.6] text-muted">
+      <p className="mt-3 mb-0 font-prose text-[12px] leading-[1.6] text-muted">
         La actividad guarda las diez últimas entradas y agrupa los guardados
         seguidos. Para volver a un texto anterior, usa las versiones de arriba.
       </p>

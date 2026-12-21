@@ -10,7 +10,7 @@ export function FigureAttribution({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 border border-t-0 border-line bg-card px-5 py-2.5 font-mono text-micro text-muted">
+    <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-2 font-mono text-micro text-muted">
       <p className="m-0">
         Fuente:{" "}
         <Link

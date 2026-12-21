@@ -80,7 +80,7 @@ export function ContactForm() {
         <p className="font-display font-semibold text-[22px] tracking-tight m-0 mb-2">
           {c.successTitle}
         </p>
-        <p className="font-mono text-sm leading-[1.7] text-muted m-0">
+        <p className="font-prose text-sm leading-[1.7] text-muted m-0">
           {c.successBody}
         </p>
       </div>

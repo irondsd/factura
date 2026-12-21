@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { FIELD_BASE } from "@/components/ui/styles";
 import { cn } from "@/lib/cn";
 import { CmsIcon, type CmsIconName } from "../icons";
 
@@ -20,7 +21,7 @@ import { CmsIcon, type CmsIconName } from "../icons";
 // show the consequence of the thing they are asking about, they can't stay open
 // while the server thinks, and «Publicar» and «Eliminar definitivamente» arrive
 // in the same grey OS box as a cookie warning. These carry the CMS's own
-// vocabulary — mono uppercase eyebrow, hairline border, square corners, the
+// vocabulary — ledger eyebrow, hairline border, paper panel, the
 // same marks and tones the status chip uses — so the weight of the question is
 // visible before it is read.
 //
@@ -45,7 +46,8 @@ const FOCUSABLE = [
  * front of readers, ochre for the half-public middle, and the dashed quiet one
  * for stepping back down. */
 const TONES = {
-  accent: "border-accent bg-accent text-paper hover:border-ink hover:bg-ink",
+  accent:
+    "border-accent-text bg-accent-text text-paper hover:border-ink hover:bg-ink",
   ok: "border-ok bg-ok text-paper hover:border-ink hover:bg-ink",
   ochre:
     "border-[var(--vendor-ochre)] text-[var(--vendor-ochre)] hover:bg-[var(--vendor-ochre)] hover:text-paper",
@@ -74,7 +76,7 @@ export function DialogButton({
       type="button"
       {...rest}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-2 border px-3 py-2 font-mono text-micro uppercase tracking-label-wide transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+        "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border px-3.5 py-2 font-prose text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45",
         TONES[tone],
         className,
       )}
@@ -102,7 +104,7 @@ export function DialogCancel({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="ml-auto cursor-pointer px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:text-accent disabled:cursor-not-allowed disabled:opacity-45"
+      className="ml-auto cursor-pointer px-3 py-2 font-prose text-xs text-muted transition-colors hover:text-accent disabled:cursor-not-allowed disabled:opacity-45"
     >
       {children}
     </button>
@@ -233,16 +235,16 @@ export function CmsModal({
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{ width: `min(${width}, 92vw)` }}
-        className="relative max-h-[86vh] overflow-auto border border-line bg-card p-6 shadow-pop outline-none"
+        className="fd-panel relative max-h-[86vh] overflow-auto p-6 shadow-pop outline-none"
       >
         {eyebrow && (
-          <p className="m-0 font-mono text-micro uppercase tracking-label-wide text-accent">
+          <p className="m-0 font-mono text-micro uppercase tracking-label-wide text-accent-text">
             {eyebrow}
           </p>
         )}
         <h2
           id={titleId}
-          className="mt-2 mb-0 font-display text-[19px] font-semibold tracking-[-0.02em] leading-[1.25]"
+          className="mt-2 mb-0 font-display text-[19px] font-medium tracking-[-0.02em] leading-[1.25]"
         >
           {title}
         </h2>
@@ -329,7 +331,7 @@ export function CmsConfirmDialog({
   return (
     <CmsDialog eyebrow={eyebrow} title={title} busy={busy} onClose={onCancel}>
       {description && (
-        <p className="mt-3 mb-0 font-mono text-[13px] leading-[1.6] text-muted">
+        <p className="mt-3 mb-0 font-prose text-[13px] leading-[1.6] text-muted">
           {description}
         </p>
       )}
@@ -415,7 +417,7 @@ export function CmsPromptDialog({
   return (
     <CmsDialog eyebrow={eyebrow} title={title} busy={busy} onClose={onCancel}>
       {description && (
-        <p className="mt-3 mb-0 font-mono text-[13px] leading-[1.6] text-muted">
+        <p className="mt-3 mb-0 font-prose text-[13px] leading-[1.6] text-muted">
           {description}
         </p>
       )}
@@ -427,7 +429,7 @@ export function CmsPromptDialog({
       >
         <label
           htmlFor={fieldId}
-          className="mt-5 mb-1 block font-mono text-micro uppercase tracking-label-wide text-muted"
+          className="mt-5 mb-1 block font-prose text-xs text-muted"
         >
           {label}
         </label>
@@ -450,13 +452,13 @@ export function CmsPromptDialog({
           autoComplete="off"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="w-full border border-line bg-paper px-3 py-2 font-mono text-[13px] text-ink outline-none transition-colors focus:border-accent disabled:opacity-50"
+          className={cn(FIELD_BASE, "w-full disabled:opacity-50")}
         />
         {error && (
           <p
             id={errorId}
             role="alert"
-            className="mt-2 mb-0 font-mono text-[12px] leading-[1.6] text-[var(--vendor-ochre)]"
+            className="mt-2 mb-0 font-prose text-[12px] leading-[1.6] text-[var(--vendor-ochre)]"
           >
             {error}
           </p>

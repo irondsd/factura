@@ -50,11 +50,11 @@ const HAIRLINE = "border-[color-mix(in_srgb,var(--line)_70%,transparent)]";
 // with it.
 const RULE_BEFORE = cn(
   HAIRLINE,
-  "border-t pt-5 @4xl:border-t-0 @4xl:pt-0 @4xl:border-l @4xl:pl-6",
+  "border-t pt-4 @4xl:border-t-0 @4xl:pt-0 @4xl:border-l @4xl:pl-6",
 );
 // The entry above pays for its own half of the gap — otherwise the rule sits
 // tight under its last line and adrift from the entry it belongs to.
-const RULE_AFTER = "pb-5 @4xl:pb-0 @4xl:pr-6";
+const RULE_AFTER = "pb-4 @4xl:pb-0 @4xl:pr-6";
 
 // One entry. Grid throughout rather than flex-then-grid: only the template
 // changes between the three sizes, so the switch is one property and there is
@@ -82,13 +82,13 @@ export async function TrustBlock({
 
   return (
     <section className={cn("@container", className)}>
-      <div className="fd-card px-6 pt-7 pb-9 @4xl:px-9 @4xl:pt-9 @4xl:pb-11">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-b border-line pb-4 mb-7">
+      <div className="fd-card px-5 py-5 @4xl:px-7 @4xl:py-7">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 border-b border-line pb-3 mb-5">
           {/* Smaller below the strip tier because those are the widths where
               this block sits inside somebody else's article — a guide's own
               section headings are 28–32px, and a promo that matches them reads
               as a section the reader is meant to have arrived at. */}
-          <h2 className="font-display font-semibold text-[23px] @4xl:text-[30px] leading-[1.15] tracking-tight text-ink m-0">
+          <h2 className="font-display font-medium text-[21px] @4xl:text-[26px] leading-[1.15] tracking-tight text-ink m-0">
             {title}
             <span className="text-accent">.</span>
           </h2>
@@ -119,7 +119,7 @@ export async function TrustBlock({
               <span className="font-mono text-micro tracking-label text-accent">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display font-semibold text-[17px] @lg:text-[19px] leading-[1.2] tracking-tight text-ink text-pretty m-0">
+              <h3 className="font-display font-medium text-[17px] @lg:text-[19px] leading-[1.2] tracking-tight text-ink text-pretty m-0">
                 {/* The mark opens the heading rather than hanging off the far
                     end of the number's line, so it is read as belonging to the
                     words it introduces. It keeps the mono face, the regular
@@ -137,7 +137,7 @@ export async function TrustBlock({
                 )*/}
                 {item.title}
               </h3>
-              <p className="font-mono text-[12.5px] @lg:text-[13px] @4xl:text-[12.5px] leading-[1.65] text-muted text-pretty m-0">
+              <p className="font-prose text-sm @4xl:text-[13px] leading-[1.65] text-muted text-pretty m-0">
                 {item.body}
               </p>
             </div>

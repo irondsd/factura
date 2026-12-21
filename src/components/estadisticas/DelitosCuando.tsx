@@ -98,14 +98,14 @@ export function DelitosCuando() {
         flat={FLAT}
       />
 
-      <figcaption className="font-mono text-xs text-muted mt-4 leading-[1.6]">
+      <figcaption className="font-prose text-xs text-muted mt-4 leading-[1.6]">
         Distribución horaria de los delitos registrados en la Ciudad de Buenos
         Aires. Cada barra es la parte del día que se lleva esa hora dentro de su
         propio tipo de delito, así que los tres tipos se pueden comparar por
         forma aunque uno sea tres veces más grande que otro.
       </figcaption>
 
-      <p className="font-mono text-xs text-muted mt-3 leading-[1.6]">
+      <p className="font-prose text-xs text-muted mt-3 leading-[1.6]">
         Por día de la semana la diferencia es mucho menor que por hora: el día
         más cargado es el {busiest.day} con el {formatShare(busiest.share)} de
         la semana y el más tranquilo el {quietest.day} con el{" "}

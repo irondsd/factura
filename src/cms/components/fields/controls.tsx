@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FIELD_BASE } from "@/components/ui/styles";
 import { cn } from "@/lib/cn";
 import { CmsIcon } from "../../icons";
 
@@ -13,8 +14,7 @@ import { CmsIcon } from "../../icons";
 // too — a dropdown and the text box above it should be the same field with
 // different contents.
 
-export const inputClass =
-  "w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+export const inputClass = cn(FIELD_BASE, "w-full placeholder:text-muted");
 
 /** A live character count against the length the guidance is written around.
  * Advisory, not enforcement — the validator owns the rules, and an editor who
@@ -125,7 +125,7 @@ export function TagsInput({
         <button
           type="button"
           onClick={add}
-          className="inline-flex items-center gap-2 border border-line px-3 font-mono text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 border border-line px-3 font-prose text-xs text-muted hover:border-accent hover:text-accent rounded-md"
         >
           <CmsIcon name="add" size="sm" />
           Añadir
@@ -168,7 +168,7 @@ export function AddEntry({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-micro uppercase tracking-label-wide text-muted hover:border-accent hover:text-accent"
+      className="inline-flex items-center gap-2 border border-line px-3 py-1.5 font-prose text-xs text-muted hover:border-accent hover:text-accent rounded-md"
     >
       <CmsIcon name="add" size="sm" />
       {children}

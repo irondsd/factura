@@ -268,7 +268,7 @@ export function Mapa({
               line, which meant the one figure a reader might be comparing
               against vanished exactly when they went looking for something to
               compare — the region's own value belongs in the tooltip. */}
-          <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+          <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
             {view.stat}
           </p>
         </div>
@@ -456,7 +456,7 @@ export function Mapa({
             // a 58 px column — and that squeezed width then fed back into the
             // clamp below, pinning it there. Sized by its content instead,
             // capped, and only then positioned.
-            className="pointer-events-none absolute z-10 w-max max-w-[15rem] -translate-x-1/2 -translate-y-full border border-line bg-card px-2 py-1 font-mono text-[11px] leading-snug shadow-pop"
+            className="rounded-md pointer-events-none absolute z-10 w-max max-w-[15rem] -translate-x-1/2 -translate-y-full border border-line bg-card px-2 py-1 font-mono text-[11px] leading-snug shadow-pop"
             style={{
               left: clamp(
                 pointer.x,
@@ -484,7 +484,7 @@ export function Mapa({
         {dataDate}
       </p>
 
-      <p className="font-mono text-[11.5px] text-muted mt-2 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-2 leading-[1.6] opacity-85">
         {view.note}
       </p>
 

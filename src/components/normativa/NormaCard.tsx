@@ -37,7 +37,7 @@ function Dato({
   return (
     <div className="grid gap-0.5 sm:grid-cols-[minmax(0,116px)_minmax(0,1fr)] sm:gap-4">
       <dt className="fd-label pt-px">{label}</dt>
-      <dd className="m-0 font-mono text-[13px] leading-[1.6] text-ink">
+      <dd className="m-0 font-prose text-[13px] leading-[1.6] text-ink">
         {children}
       </dd>
     </div>
@@ -75,18 +75,18 @@ export function NormaCard({
         </Badge>
       </div>
 
-      <h3 className="mt-2 mb-0 font-display text-[20px] font-semibold leading-[1.25] tracking-tight text-ink">
+      <h3 className="mt-2 mb-0 font-display text-[20px] font-medium leading-[1.25] tracking-tight text-ink">
         {norma.titulo}
       </h3>
 
       {/* The status note outranks the summary — see the note at the top. */}
       {norma.estadoNota && (
-        <p className="mt-3 mb-0 border-l-2 border-[var(--accent-line)] pl-3 font-mono text-[12.5px] leading-[1.6] text-ink">
+        <p className="mt-3 mb-0 border-l-2 border-[var(--accent-line)] pl-3 font-prose text-[12.5px] leading-[1.6] text-ink">
           {norma.estadoNota}
         </p>
       )}
 
-      <p className="mt-3 mb-0 font-mono text-[13.5px] leading-[1.7] text-muted">
+      <p className="mt-3 mb-0 font-prose text-[13.5px] leading-[1.7] text-muted">
         {norma.resumen}
       </p>
 

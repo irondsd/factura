@@ -76,7 +76,7 @@ export function ComparacionRegiones() {
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           Las seis regiones, una al lado de la otra
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           Variación interanual · {periodLabel(rows[0].key as string)} a{" "}
           {LAST_UPDATED}
         </p>
@@ -88,7 +88,7 @@ export function ComparacionRegiones() {
         range={{ min, max }}
       />
 
-      <p className="font-mono text-xs text-muted mt-4 leading-[1.6]">
+      <p className="font-prose text-xs text-muted mt-4 leading-[1.6]">
         Evolución anual del IPC de vivienda, agua, electricidad, gas y otros
         combustibles en las seis regiones del INDEC, en un mismo gráfico.
         Permite comparar el aumento de gas, luz y vivienda entre el Gran Buenos
@@ -96,7 +96,7 @@ export function ComparacionRegiones() {
         y ver en qué momento se separaron unas de otras.
       </p>
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
         La serie interanual empieza un año después que los datos, porque cada
         punto compara contra el mismo mes del año anterior. No incluye el total
         nacional: es el promedio de estas seis regiones, así que su línea caería
@@ -120,7 +120,7 @@ export function MultiploRegiones() {
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           Cuántas veces se multiplicó el costo de la vivienda en cada región
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           Acumulado de {FIRST_UPDATED} a {LAST_UPDATED}
         </p>
       </figcaption>
@@ -149,13 +149,13 @@ export function MultiploRegiones() {
         ))}
       </ol>
 
-      <p className="font-mono text-xs text-muted mt-4 leading-[1.6]">
+      <p className="font-prose text-xs text-muted mt-4 leading-[1.6]">
         Cuánto se multiplicó el IPC de vivienda, agua, electricidad, gas y otros
         combustibles en cada región desde {FIRST_UPDATED}. Un ×40 quiere decir
         que lo que costaba $10.000 al empezar la serie hoy cuesta $400.000.
       </p>
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
         Calculado encadenando las variaciones mensuales publicadas, que vienen
         redondeadas a un decimal, así que el resultado puede diferir en algunas
         décimas del acumulado que publica el organismo. Fuente: INDEC, datos

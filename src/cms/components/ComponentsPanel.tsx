@@ -55,7 +55,7 @@ export function ComponentsPanel({
       field.placedBy ? [`<${field.placedBy} />`] : [],
     );
     return (
-      <p className="font-mono text-[13px] leading-[1.7] text-muted border border-line border-dashed px-5 py-8 text-center">
+      <p className="font-prose text-[13px] leading-[1.7] text-muted border border-line border-dashed px-5 py-8 text-center">
         Esta página no usa componentes que necesiten datos.
         {tags.length > 0 && (
           <>
@@ -137,7 +137,7 @@ function ComponentCard({
         aria-expanded={open}
         aria-controls={`${id}-body`}
         onClick={() => setOpen((current) => !current)}
-        className="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-4 py-3 text-left font-mono text-micro uppercase tracking-label-wide text-ink transition-colors hover:text-accent"
+        className="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-4 py-3 text-left font-prose text-xs text-ink transition-colors hover:text-accent"
       >
         <CmsIcon
           name={open ? "chevronDown" : "chevronRight"}
@@ -182,7 +182,7 @@ function ComponentCard({
         <ComponentInput field={field} value={value} onChange={onChange} />
 
         {field.help && (
-          <p className="font-mono text-[12px] leading-[1.6] text-muted mt-3 mb-0">
+          <p className="font-prose text-[12px] leading-[1.6] text-muted mt-3 mb-0">
             {field.help}
           </p>
         )}
@@ -191,7 +191,7 @@ function ComponentCard({
           <button
             type="button"
             onClick={() => onChange(undefined)}
-            className="mt-4 inline-flex items-center gap-2 border border-dashed border-line px-3 py-2 font-mono text-micro uppercase tracking-label-wide text-muted transition-colors hover:border-accent hover:text-accent"
+            className="mt-4 inline-flex items-center gap-2 border border-dashed border-line px-3 py-2 font-prose text-xs text-muted transition-colors hover:border-accent hover:text-accent rounded-md"
           >
             <CmsIcon name="delete" size="sm" />
             Vaciar este componente

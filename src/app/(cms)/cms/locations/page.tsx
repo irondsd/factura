@@ -50,7 +50,7 @@ export default async function CmsLocationsPage({ searchParams }: Props) {
       {notice && <CmsNotice>{notice}</CmsNotice>}
 
       {locations.length === 0 ? (
-        <p className="mt-8 mb-0 border-y border-line py-6 font-mono text-[13px] text-muted">
+        <p className="mt-8 mb-0 border-y border-line py-6 font-prose text-[13px] text-muted">
           Todavía no hay ubicaciones.
         </p>
       ) : (

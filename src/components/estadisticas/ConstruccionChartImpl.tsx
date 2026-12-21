@@ -41,7 +41,7 @@ const tickStyle = {
 } as const;
 
 const card =
-  "bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
+  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 /** "2026-06" → "2026". An eleven-year monthly axis is a run of years; the month
  * belongs in the tooltip. */
@@ -144,7 +144,7 @@ export function CostoChart({
           <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
             {title}
           </h3>
-          <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+          <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
             {currency === "usd" ? statUsd : statArs}
           </p>
         </div>
@@ -302,7 +302,7 @@ export function CapitulosChart({
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           {title}
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           {stat}
         </p>
       </div>

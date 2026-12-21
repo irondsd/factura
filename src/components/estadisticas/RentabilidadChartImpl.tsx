@@ -75,7 +75,7 @@ function tightAxis(min: number, max: number, pad: number, target = 4) {
 }
 
 const card =
-  "bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
+  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 // ── 1. The history of the city's yield ─────────────────────────────────────
 
@@ -153,7 +153,7 @@ export function HistoriaChart({
         <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
           {title}
         </h3>
-        <p className="font-mono text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
           {/* The three numbers as text, so the figure carries data even before
               recharts has measured a box to draw into. */}
           <span className="text-ink">Rentabilidad bruta anual</span> · Mínimo{" "}

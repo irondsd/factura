@@ -80,7 +80,7 @@ export function AllVendorsCharts({ data }: { data: SeriesData | undefined }) {
               { label: ti.realCostBlue, color: USD_LINE },
             ]}
           />
-          <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6]">
+          <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6]">
             {ti.inflationNote}
           </p>
         </ChartCard>

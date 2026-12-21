@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { Eyebrow, SHELL, Wordmark } from "@/components/landing/parts";
+import { Eyebrow, WIDE_SHELL, Wordmark } from "@/components/landing/parts";
 import { siteFooterColumns } from "@/components/landing/SiteNav";
 import { socialProfiles, trustpilotReviewUrl } from "@/config/social";
 import type { Locale } from "@/i18n/config";
@@ -7,9 +7,8 @@ import { LandingLanguageSwitch } from "@/i18n/LandingLanguageSwitch";
 import { localizedHref } from "@/i18n/routing";
 import { getI18n } from "@/i18n/server";
 
-// Footer for every public page — the landing included. It spans the full
-// viewport with its contents in the shared SHELL column, so it lines up with
-// the header even on the landing, whose body is a much narrower column.
+// Footer for every public page. The contents use the same shell as the
+// corresponding header.
 //
 // A directory of the site: the brand block (wordmark, blurb, the social
 // profiles in `src/config/social.ts`), then the three titled columns from
@@ -47,8 +46,13 @@ export async function SiteFooter({
   const columns = siteFooterColumns(t, locale);
 
   return (
-    <footer className="@container mt-2 font-mono text-ink">
-      <div className={cn(SHELL, "pt-10 pb-7 @min-[600px]:pt-14 @min-[600px]:pb-10")}>
+    <footer className="@container border-t border-line bg-paper-tint font-prose text-ink">
+      <div
+        className={cn(
+          WIDE_SHELL,
+          "pt-10 pb-7 @min-[600px]:pt-14 @min-[600px]:pb-10",
+        )}
+      >
         <div
           className={cn(
             "grid grid-cols-2 gap-x-5 gap-y-8",
@@ -94,7 +98,7 @@ export async function SiteFooter({
                     rel="noopener noreferrer"
                     aria-label={profile.label}
                     className={cn(
-                      "grid size-11 place-items-center border border-line bg-card text-xs font-semibold text-ink no-underline transition-colors hover:border-accent hover:text-accent",
+                      "grid size-11 place-items-center rounded-md border border-line bg-card text-xs font-medium text-ink no-underline transition-colors hover:border-accent hover:text-accent",
                       "@min-[600px]:size-8 @min-[600px]:text-micro",
                       FOCUS,
                     )}
@@ -119,10 +123,7 @@ export async function SiteFooter({
                 )}
               >
                 {/* A label, not a link — see siteFooterColumns. */}
-                <h2
-                  id={id}
-                  className="m-0 text-micro font-medium uppercase tracking-label-wide text-ink"
-                >
+                <h2 id={id} className="m-0 text-sm font-medium text-ink">
                   {column.label}
                 </h2>
                 <ul
@@ -135,7 +136,10 @@ export async function SiteFooter({
                 >
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <a href={localizedHref(link.href, locale)} className={LINK}>
+                      <a
+                        href={localizedHref(link.href, locale)}
+                        className={LINK}
+                      >
                         {link.label}
                       </a>
                     </li>
@@ -158,7 +162,7 @@ export async function SiteFooter({
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex min-h-11 items-center gap-1.5 border border-ink bg-card px-[11px] py-[7px] text-xs text-ink no-underline transition-colors hover:border-accent",
+              "inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line bg-card px-[11px] py-[7px] text-xs text-ink no-underline transition-colors hover:border-accent",
               "@min-[600px]:min-h-0",
               FOCUS,
             )}

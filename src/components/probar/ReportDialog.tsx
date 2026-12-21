@@ -88,7 +88,9 @@ export function ReportDialog({
         </label>
 
         {failed && (
-          <p className="font-mono text-xs text-accent">{p.reportFailed}</p>
+          <p className="font-prose text-xs text-accent-text">
+            {p.reportFailed}
+          </p>
         )}
 
         <div className="flex flex-wrap items-center gap-3.5">

@@ -9,7 +9,7 @@ export async function DemoBanner({ locale }: { locale: Locale }) {
   return (
     <div className="border-b border-line bg-[var(--accent-soft)]">
       <div className="mx-auto flex max-w-[64rem] flex-wrap items-center justify-between gap-2 py-2 px-5">
-        <p className="font-mono text-[11px] text-muted">
+        <p className="font-prose text-[11px] text-muted">
           <span className="text-accent uppercase tracking-label">
             {t.demo.liveDemo}
           </span>{" "}

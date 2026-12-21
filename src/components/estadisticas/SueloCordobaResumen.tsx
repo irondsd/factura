@@ -74,7 +74,7 @@ export function SueloCordobaResumen() {
         </div>
       </dl>
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
         La mediana provincial cercana a{" "}
         {formatUsd(PROVINCIAL_MEDIAN_2024_USD_M2)}
         /m² corresponde a la edición 2024 de IDECOR. La tabla que sigue conserva
@@ -135,7 +135,7 @@ export function SueloCordobaResumen() {
         />
       </div>
 
-      <figcaption className="font-mono text-xs text-muted mt-4 leading-[1.6]">
+      <figcaption className="font-prose text-xs text-muted mt-4 leading-[1.6]">
         La síntesis {VINTAGE} permite leer la provincia por zonas. Córdoba
         Capital marca {formatUsd(usdM2(CITY.arsM2))} por m², equivalente a{" "}
         {formatArs(CITY.arsM2)} al tipo de cambio del estudio; las grandes
@@ -144,7 +144,7 @@ export function SueloCordobaResumen() {
         entre sí ni se presentan como un único precio de «Córdoba».
       </figcaption>
 
-      <p className="font-mono text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
+      <p className="font-prose text-[11.5px] text-muted mt-3 leading-[1.6] opacity-85">
         La tabla reproduce la síntesis por clúster del informe oficial. En
         total, los clústeres suman {formatParcels(COVERAGE.provinceParcels)}{" "}
         parcelas urbanas; el mapa oficial permite explorar el VUT a nivel de

@@ -10,6 +10,7 @@
   padding: 4px;
   border: 1px solid var(--line);
   border-bottom: 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
   background: color-mix(in srgb, var(--paper) 96%, transparent);
   box-shadow: 0 8px 16px color-mix(in srgb, var(--ink) 5%, transparent);
   backdrop-filter: blur(8px);
@@ -34,7 +35,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-interface, system-ui);
   font-size: 11px;
   line-height: 1;
   cursor: pointer;
@@ -105,6 +106,7 @@
   padding: 5px;
   border: 1px solid var(--line);
   background: var(--card);
+  border-radius: var(--radius-control);
   box-shadow: var(--shadow-pop);
 }
 
@@ -118,7 +120,7 @@
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-interface, system-ui);
   font-size: 12px;
   text-align: left;
   cursor: pointer;
@@ -176,6 +178,20 @@
   .clearMenuItem {
     margin-top: 4px;
     border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 360px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .blockSelect {
+    width: 90px;
+  }
+
+  .summary {
+    min-width: 58px;
   }
 }
 

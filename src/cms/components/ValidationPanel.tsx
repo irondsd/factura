@@ -55,7 +55,7 @@ export function ValidationPanel({
 
   return (
     <div>
-      <p className="font-mono text-[13px] leading-[1.6] text-muted mb-4">
+      <p className="font-prose text-[13px] leading-[1.6] text-muted mb-4">
         {errors.length} {errors.length === 1 ? "error" : "errores"} ·{" "}
         {warnings.length} {warnings.length === 1 ? "aviso" : "avisos"} para{" "}
         {REQUIREMENT[level]}.{" "}
@@ -91,7 +91,7 @@ export function ValidationPanel({
                   : "var(--vendor-ochre)",
             }}
           >
-            <p className="font-mono text-[13px] leading-[1.6] text-ink m-0">
+            <p className="font-prose text-[13px] leading-[1.6] text-ink m-0">
               <span
                 className={cn(
                   "font-mono text-[10px] uppercase tracking-label-wide mr-2",
@@ -104,7 +104,7 @@ export function ValidationPanel({
               </span>
               {diagnostic.message}
             </p>
-            <p className="font-mono text-[11px] text-muted mt-1 mb-0">
+            <p className="font-prose text-[11px] text-muted mt-1 mb-0">
               {diagnostic.line !== undefined
                 ? `Línea ${diagnostic.line}${diagnostic.column !== undefined ? `, columna ${diagnostic.column}` : ""}`
                 : (diagnostic.field ?? "Metadatos")}
@@ -119,7 +119,7 @@ export function ValidationPanel({
 
 function Empty({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[13px] leading-[1.7] text-muted border border-line border-dashed px-5 py-8 text-center">
+    <p className="font-prose text-[13px] leading-[1.7] text-muted border border-line border-dashed px-5 py-8 text-center">
       {children}
     </p>
   );

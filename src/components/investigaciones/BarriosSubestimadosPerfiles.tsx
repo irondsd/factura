@@ -11,10 +11,10 @@ export function BarriosSubestimadosPerfiles() {
         <article key={barrio.id} className="fd-card p-5 flex flex-col">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-micro uppercase tracking-label-wide text-accent m-0">
+              <p className="font-mono text-micro uppercase tracking-label-wide text-accent-text m-0">
                 Elección {index + 1}
               </p>
-              <h3 className="font-display font-semibold text-[25px] tracking-[-0.02em] leading-tight mt-2 mb-0">
+              <h3 className="font-display font-medium text-[25px] tracking-[-0.02em] leading-tight mt-2 mb-0">
                 {barrio.label}
               </h3>
             </div>

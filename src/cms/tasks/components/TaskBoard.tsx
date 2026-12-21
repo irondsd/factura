@@ -126,7 +126,13 @@ export function TaskBoard({
     clearDrag();
     const task = items.find((item) => item.id === id);
     if (!task) return;
-    const next = reordered(items, id, status, beforeId, new Date().toISOString());
+    const next = reordered(
+      items,
+      id,
+      status,
+      beforeId,
+      new Date().toISOString(),
+    );
     if (next === items) return;
     const previous = items;
     setItems(next);
@@ -286,11 +292,15 @@ export function TaskBoard({
                       event.stopPropagation();
                       const id = draggedId(event);
                       if (id && id !== task.id)
-                        move(id, status, status === "done" ? undefined : task.id);
+                        move(
+                          id,
+                          status,
+                          status === "done" ? undefined : task.id,
+                        );
                       else clearDrag();
                     }}
                     className={cn(
-                      "relative flex cursor-grab flex-col gap-2 border border-line bg-card px-3.5 py-3 transition-[border-color,opacity] hover:border-ink active:cursor-grabbing has-[a:focus-visible]:border-accent",
+                      "relative flex cursor-grab flex-col gap-2 px-3.5 py-3 transition-[border-color,opacity] hover:border-ink active:cursor-grabbing has-[a:focus-visible]:border-accent fd-panel",
                       dragId === task.id && "opacity-40",
                       overCard === task.id &&
                         dragId !== task.id &&
@@ -493,14 +503,14 @@ function NewTaskDialog({
         aria-labelledby="new-task-title"
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="receipt-edge box-border flex w-full max-w-[640px] flex-col gap-[22px] border border-line bg-card px-5 pt-6 pb-11 shadow-receipt outline-none sm:px-7 sm:pt-7"
+        className="rounded-panel box-border flex w-full max-w-[640px] flex-col gap-[22px] border border-line bg-card px-5 pt-6 pb-11 shadow-receipt outline-none sm:px-7 sm:pt-7"
       >
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-1.5">
             <span className="fd-label">TASK-{nextNumber} · Backlog</span>
             <h2
               id="new-task-title"
-              className="m-0 font-display text-2xl font-semibold tracking-[-0.01em]"
+              className="m-0 font-display text-2xl font-medium tracking-[-0.01em]"
             >
               Nueva tarea
             </h2>
@@ -543,12 +553,17 @@ function NewTaskDialog({
           />
           <TagPicker value={tags} onChange={setTags} disabled={busy} />
           {error && (
-            <p className="m-0 text-xs text-accent" role="alert">
+            <p className="m-0 text-xs text-accent-text" role="alert">
               ✕ {error}
             </p>
           )}
           <div className="flex flex-wrap items-center gap-2 pt-1.5">
-            <Button type="submit" variant="solid" size="lg" disabled={!canCreate}>
+            <Button
+              type="submit"
+              variant="solid"
+              size="lg"
+              disabled={!canCreate}
+            >
               {busy
                 ? "Creando…"
                 : uploading

@@ -96,7 +96,7 @@ export function CategoryManager({
       <button
         type="button"
         onClick={openManager}
-        className="inline-flex cursor-pointer items-center gap-2 border border-line bg-paper px-4 py-2 font-mono text-micro tracking-label-wide text-ink uppercase transition-colors hover:border-accent hover:text-accent"
+        className="inline-flex cursor-pointer items-center gap-2 border border-line bg-paper px-4 py-2 font-prose text-xs text-ink transition-colors hover:border-accent hover:text-accent rounded-md"
       >
         Categorías
       </button>
@@ -234,7 +234,7 @@ function CategoryList({
   return (
     <div className="mt-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="m-0 max-w-[58ch] font-mono text-[13px] leading-[1.6] text-muted">
+        <p className="m-0 max-w-[58ch] font-prose text-[13px] leading-[1.6] text-muted">
           Cada categoría pertenece sólo a esta sección. Editar su nombre cambia
           el texto; cambiar su dirección conserva el enlace anterior con una
           redirección permanente.
@@ -247,14 +247,14 @@ function CategoryList({
       {notice && (
         <p
           role="status"
-          className="mt-4 mb-0 border-l-2 border-ok py-2 pl-4 font-mono text-[13px] text-ink"
+          className="mt-4 mb-0 border-l-2 border-ok py-2 pl-4 font-prose text-[13px] text-ink"
         >
           {notice}
         </p>
       )}
 
       {categories.length === 0 ? (
-        <p className="mt-7 mb-0 border-y border-line py-6 font-mono text-[13px] text-muted">
+        <p className="mt-7 mb-0 border-y border-line py-6 font-prose text-[13px] text-muted">
           Esta sección todavía no tiene categorías.
         </p>
       ) : (
@@ -462,7 +462,7 @@ function RenameForm({
         onSubmit(slug);
       }}
     >
-      <p className="m-0 font-mono text-[13px] leading-[1.6] text-muted">
+      <p className="m-0 font-prose text-[13px] leading-[1.6] text-muted">
         La dirección anterior seguirá funcionando con una redirección
         permanente. Esta operación está reservada a personas.
       </p>
@@ -482,7 +482,7 @@ function RenameForm({
         <button
           type="submit"
           disabled={busy || slug === category.slug}
-          className="inline-flex cursor-pointer items-center gap-2 border border-accent bg-accent px-3 py-2 font-mono text-micro tracking-label-wide text-paper uppercase transition-colors hover:border-ink hover:bg-ink disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex cursor-pointer items-center gap-2 border border-accent-text bg-accent-text px-3 py-2 font-prose text-xs text-paper transition-colors hover:border-ink hover:bg-ink disabled:cursor-not-allowed disabled:opacity-45 rounded-md"
         >
           {busy ? "Cambiando…" : "Cambiar y redirigir"}
         </button>
@@ -507,7 +507,7 @@ function RetireForm({
 }) {
   return (
     <div className="mt-5">
-      <p className="m-0 font-mono text-[13px] leading-[1.6] text-muted">
+      <p className="m-0 font-prose text-[13px] leading-[1.6] text-muted">
         Se eliminará <strong className="text-ink">{category.label}</strong> de
         las opciones y del sitio. Sólo se permite cuando ninguna página la usa;
         esta operación está reservada a personas.
@@ -518,7 +518,7 @@ function RetireForm({
           type="button"
           onClick={onConfirm}
           disabled={busy || category.usageCount > 0}
-          className="cursor-pointer border border-[var(--danger,var(--vendor-ochre))] px-3 py-2 font-mono text-micro tracking-label-wide text-[var(--danger,var(--vendor-ochre))] uppercase transition-colors hover:bg-[var(--danger,var(--vendor-ochre))] hover:text-paper disabled:cursor-not-allowed disabled:opacity-45"
+          className="cursor-pointer border border-[var(--danger,var(--vendor-ochre))] px-3 py-2 font-prose text-xs text-[var(--danger,var(--vendor-ochre))] transition-colors hover:bg-[var(--danger,var(--vendor-ochre))] hover:text-paper disabled:cursor-not-allowed disabled:opacity-45 rounded-md"
         >
           {busy ? "Eliminando…" : "Eliminar categoría"}
         </button>
@@ -554,7 +554,7 @@ function ActionError({ error }: { error: string | null }) {
   return error ? (
     <p
       role="alert"
-      className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-mono text-[13px] leading-[1.6] text-ink"
+      className="mt-5 mb-0 border-l-2 border-[var(--vendor-ochre)] py-2 pl-4 font-prose text-[13px] leading-[1.6] text-ink"
     >
       {error}
     </p>
@@ -571,7 +571,7 @@ function RowButton({
       type="button"
       {...props}
       className={cn(
-        "cursor-pointer border-0 bg-transparent p-0 font-mono text-micro tracking-label-wide uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+        "cursor-pointer border-0 bg-transparent p-0 font-prose text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40",
         danger ? "text-[var(--vendor-ochre)]" : "text-muted hover:text-accent",
         className,
       )}
@@ -580,4 +580,4 @@ function RowButton({
 }
 
 const INPUT =
-  "w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+  "rounded-md w-full border border-line bg-paper px-3 py-2 font-mono text-[13.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none";
