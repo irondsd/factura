@@ -9,6 +9,8 @@ bun run combinePage /guias/source /guias/target
 
 Paths or full https://factura.uno URLs work. Both pages must be in the same section. Production is the default: DATABASE_URL comes only from `.env.prod`; the CMS token comes from `CMS_PROD_TOKEN` in `.env.cms-prod`. Mint a token with read/write scope as a member allowed to publish at https://factura.uno/cms/tokens. Keep these gitignored files private. The agent does not execute production retirement commands.
 
+Pass `--keep-source` to retain the source page and its revisions as a draft after the redirects pass verification. Use the same flag for the dry run and any retries.
+
 For local rehearsal use `--local`: `.env.local`, `CMS_LOCAL_TOKEN` from `.env.cms-local`, and http://localhost:4000. This refuses a non-loopback database. Production mode refuses a loopback database.
 
 Dry run reads the DB and checks the destination HTTP response, dependencies and source media preservation. It does not mutate CMS content, write redirects or create backup files. It cannot verify a redirect that has not been installed yet. Text, FAQ and source preservation must be reviewed editorially.

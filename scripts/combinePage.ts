@@ -85,15 +85,18 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.includes("--help")) {
     console.log(
-      "bun run combinePage /guias/source /guias/target [--dry-run] [--local]\nPublish the merged target first. Apply backs up, redirects, unpublishes, verifies, then permanently deletes the source. See scripts/combinePage.md.",
+      "bun run combinePage /guias/source /guias/target [--dry-run] [--local] [--keep-source]\nPublish the merged target first. Apply backs up, redirects, unpublishes and verifies. Use --keep-source to retain the source as a draft. See scripts/combinePage.md.",
     );
     return;
   }
   const dry = args.includes("--dry-run"),
-    local = args.includes("--local");
+    local = args.includes("--local"),
+    keepSource = args.includes("--keep-source");
   if (
     args.some(
-      (a) => a.startsWith("--") && !["--dry-run", "--local"].includes(a),
+      (a) =>
+        a.startsWith("--") &&
+        !["--dry-run", "--local", "--keep-source"].includes(a),
     )
   )
     throw new Error("Unknown option.");
@@ -244,7 +247,7 @@ async function main() {
       );
     if (dry) {
       console.log(
-        `Would back up to ${backupFile}, redirect source and aliases, unpublish via CMS (cache invalidation), verify every 308 and destination 200, then delete source and its revisions. No changes made.`,
+        `Would back up to ${backupFile}, redirect source and aliases, unpublish via CMS (cache invalidation), verify every 308 and destination 200, then ${keepSource ? "retain the source as a draft" : "delete source and its revisions"}. No changes made.`,
       );
       return;
     }
@@ -391,6 +394,7 @@ async function main() {
         await tx`select * from cms_page_redirect where section = ${source.section} and from_slug = ${source.slug} and page_id = ${target.id} for update`;
       if (!redirected.length)
         throw new Error("Redirect changed; source retained.");
+      if (keepSource) return;
       // Parent references are also guarded by a RESTRICT foreign key.
       const deps =
         await tx`select 1 from cms_page_revision r join cms_page p on p.id = r.page_id where (r.parent_id = ${source.id}) or (p.id <> ${source.id} and p.section = ${source.section} and r.canonical_slug = ${source.slug} and r.id in (p.wip_revision_id, p.published_revision_id, p.preview_revision_id)) limit 1`;
@@ -401,6 +405,12 @@ async function main() {
       await tx`update cms_page set published_revision_id = null, preview_revision_id = null, wip_revision_id = null, checkpoint_revision_id = null where id = ${source.id}`;
       await tx`delete from cms_page where id = ${source.id}`;
     });
+    if (keepSource) {
+      console.log(
+        `Combined: ${sourcePath.path} → ${targetPath.path}. Source retained as a draft; backup retained at ${backupFile}.`,
+      );
+      return;
+    }
     try {
       for (const from of paths)
         await verifyRedirect(base, from, targetPath.path);
