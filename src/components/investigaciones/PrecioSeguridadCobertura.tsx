@@ -51,17 +51,19 @@ export function PrecioSeguridadCobertura() {
       caption={
         quiet.length > 0 && (
           <>
-            Vale la pena leer las primeras filas al derecho:{" "}
+            {quiet.length === 1
+              ? "Mirá con atención este barrio:"
+              : "Mirá con atención estos barrios:"}{" "}
             <strong className="font-medium text-ink">
               {quiet.map((m) => m.label).join(", ")}
             </strong>{" "}
             {quiet.length === 1 ? "está" : "están"} entre los {NOTABLE} barrios
             más tranquilos de la Ciudad y no{" "}
             {quiet.length === 1 ? "aparece" : "aparecen"} en ninguna tabla de
-            esta página. No es que puntúen mal: es que no hay suficientes
-            departamentos publicados como para ponerles precio. Si lo que se
-            busca es tranquilidad, son exactamente los barrios que conviene
-            preguntar a mano.
+            esta página. La falta de precio se debe a que no hay suficientes
+            departamentos publicados para calcular un promedio. Si buscás
+            tranquilidad, preguntá el precio directamente en{" "}
+            {quiet.length === 1 ? "ese barrio" : "esos barrios"}.
           </>
         )
       }

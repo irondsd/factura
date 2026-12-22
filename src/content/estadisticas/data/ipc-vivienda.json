@@ -824,6 +824,26 @@
       "noroeste": 3.3,
       "cuyo": 2.6,
       "patagonia": 2.1
+    },
+    {
+      "period": "202610",
+      "nacional": 4.2,
+      "gba": 3.1,
+      "pampeana": 6.4,
+      "noreste": -0.9,
+      "noroeste": 2.4,
+      "cuyo": 6.6,
+      "patagonia": 7.1
+    },
+    {
+      "period": "202611",
+      "nacional": 3.5,
+      "gba": 3,
+      "pampeana": 4.6,
+      "noreste": -0.2,
+      "noroeste": 1.7,
+      "cuyo": 7,
+      "patagonia": 4.6
     }
   ]
 }

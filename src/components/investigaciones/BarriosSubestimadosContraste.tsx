@@ -13,10 +13,16 @@ const OUT = [
       "Es muy tranquilo, tiene subte y tren y suma un nuevo parque ferroviario. El mercado ya reconoce casi todo eso: está entre los alquileres más caros del conjunto comparable.",
   },
   {
-    barrio: "Parque Chas y Agronomía",
+    barrio: "Parque Chas y Coghlan",
+    reason: "Tranquilos, pero caros",
+    detail:
+      "Están entre los barrios más tranquilos y ofrecen tejido residencial y verde. Su alquiler publicado está en el tercio más caro de los comparables, así que el precio ya refleja esa calma. Quedan fuera por precio.",
+  },
+  {
+    barrio: "Agronomía",
     reason: "No alcanza el dato",
     detail:
-      "Están entre los barrios más tranquilos y ofrecen tejido residencial y verde, pero IDECBA no publica un alquiler comparable por falta de avisos suficientes. Excluirlos es una limitación, no un juicio negativo.",
+      "Está entre los barrios más tranquilos y ofrece tejido residencial y verde, pero IDECBA no publica un alquiler comparable por falta de avisos suficientes. Excluirlo es una limitación, no un juicio negativo.",
   },
   {
     barrio: "Puerto Madero",
@@ -33,8 +39,8 @@ export function BarriosSubestimadosContraste() {
         title: <>Los que quedaron en la puerta —y por qué</>,
         subtitle: (
           <>
-            La prueba contra la selección: un candidato cercano, uno ya
-            valorado, dos sin cobertura y un falso atajo.
+            La prueba contra la selección: un candidato cercano, dos que el
+            mercado ya valora, uno sin cobertura y un falso atajo.
           </>
         ),
       }}
