@@ -35,6 +35,13 @@
  * re-uploaded and silently moves to a new folder. So the codes are written
  * down below and the current URL for each is looked up from the section index
  * on every run.
+ *
+ * ── When the sale report runs ahead of the spreadsheets ───────────────────
+ * IDECBA's quarterly sale report can come out weeks before its six tables are
+ * updated. `scripts/data/venta-caba-informe.json` holds the newest report's
+ * tables, transcribed, and `lib/venta-informe.ts` appends them only while the
+ * spreadsheets are exactly one quarter behind. When the tables catch up the
+ * file is ignored and this script says so.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -42,10 +49,12 @@ import { fileURLToPath } from "node:url";
 import { BARRIOS, COMUNA_IDS, findBarrio } from "../src/content/shared/caba";
 import { months, titleMonths } from "./lib/months";
 import { quarters, titleRange } from "./lib/quarters";
+import { appendSaleReport, type SaleReport } from "./lib/venta-informe";
 import { type Cell, readSheet } from "./lib/xlsx";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(here, "../src/content/estadisticas/data");
+const SALE_REPORT = path.join(here, "data/venta-caba-informe.json");
 
 /** Where the section indexes its tables. The two `mercado-inmobiliario` pages
  * cover every price series; the `alquileres` page repeats the rent half and is
@@ -347,7 +356,7 @@ async function build(
       `${ds.id}: the six tables end in different quarters (${[...ends].join(", ")}). IDECBA has published a partial update; re-run once the rest lands.`,
     );
   }
-  const periods = quarters(ds.from, [...ends][0]);
+  let periods = quarters(ds.from, [...ends][0]);
   const provisional = [
     ...new Set([...tables.values()].flatMap((t) => t.provisional)),
   ]
@@ -361,9 +370,9 @@ async function build(
     return series.slice(at);
   };
 
-  const ciudad: Record<string, (number | null)[]> = {};
-  const barrios: Record<string, Record<string, (number | null)[]>> = {};
-  const comunas: Record<string, Record<string, (number | null)[]>> = {};
+  let ciudad: Record<string, (number | null)[]> = {};
+  let barrios: Record<string, Record<string, (number | null)[]>> = {};
+  let comunas: Record<string, Record<string, (number | null)[]>> = {};
   const referenceArea: Record<string, number> = {};
 
   for (const { size, geo, code } of ds.series) {
@@ -424,6 +433,30 @@ async function build(
     }
   }
 
+  // A quarter IDECBA has reported in PDF but not yet in the spreadsheets.
+  let supplement: { period: string; report: string; url: string } | undefined;
+  if (ds.id === "venta-caba" && existsSync(SALE_REPORT)) {
+    const report = JSON.parse(readFileSync(SALE_REPORT, "utf8")) as SaleReport;
+    const extended = appendSaleReport(
+      { periods, ciudad, barrios, comunas },
+      report,
+    );
+    if (extended) {
+      ({ periods, ciudad, barrios, comunas } = extended);
+      provisional.push(report.period);
+      supplement = {
+        period: report.period,
+        report: report.report,
+        url: report.url,
+      };
+      console.log(`  ${report.period} from the PDF report: ${report.url}`);
+    } else {
+      console.log(
+        `  the spreadsheets now cover ${report.period}; ${path.relative(process.cwd(), SALE_REPORT)} is no longer used`,
+      );
+    }
+  }
+
   const out = {
     id: ds.id,
     title: ds.title,
@@ -433,6 +466,7 @@ async function build(
     sourceNote: ds.sourceNote,
     unit: ds.unit,
     condition: "usados",
+    ...(supplement ? { supplement } : {}),
     ...(ds.readsReferenceArea ? { referenceArea } : {}),
     files: Object.fromEntries(
       ds.series.map((s) => [`${s.geo}-${s.size}`, s.code]),

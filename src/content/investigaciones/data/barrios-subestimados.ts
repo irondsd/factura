@@ -75,7 +75,7 @@ const EDITORIAL: EditorialProfile[] = [
       "Once ordenado desde 2024; Línea F en licitación, con plazo incierto",
     bestFor: "Quien quiere resolver casi toda la ciudad sin auto",
     upside:
-      "El alquiler de los cuatro más bajo después de Villa General Mitre y una conectividad difícil de igualar: tres líneas de subte, tren y corredores de colectivos caminables.",
+      "El alquiler más bajo de los cuatro, con Boedo casi igual, y una conectividad difícil de igualar: tres líneas de subte, tren y corredores de colectivos caminables.",
     tradeoff:
       "Tiene poco verde, mucho ruido y una tasa de delitos registrados por encima de la Ciudad. La población diurna de Once infla parte de esa tasa, pero no elimina el problema.",
     outlook:
@@ -93,7 +93,7 @@ const EDITORIAL: EditorialProfile[] = [
     futureLabel: "TramBus T1 en obra sobre avenida La Plata",
     bestFor: "Quien busca centralidad razonable sin el pulso de Once",
     upside:
-      "Queda exactamente bien parado en las dos métricas duras: más barato que dos tercios de los barrios comparables y más tranquilo que otros dos tercios.",
+      "Queda bien parado en las dos métricas duras: su alquiler está entre los más baratos de los comparables y es más tranquilo que la mayoría.",
     tradeoff:
       "La Línea E es útil, pero menos frecuente y menos directa hacia el norte que otras líneas; el barrio tampoco resuelve la falta de un parque grande.",
     outlook:
@@ -102,7 +102,7 @@ const EDITORIAL: EditorialProfile[] = [
   {
     id: "villa-gral-mitre",
     label: "Villa General Mitre",
-    promise: "El descuento más difícil de explicar por los datos",
+    promise: "Tranquilo y verde, con alquiler por debajo de la mediana",
     transport: 62,
     publicSpace: 68,
     future: 46,
@@ -111,7 +111,7 @@ const EDITORIAL: EditorialProfile[] = [
     futureLabel: "Mejoras incrementales; sin salto de red confirmado",
     bestFor: "Quien trabaja híbrido y quiere barrio antes que centralidad",
     upside:
-      "Es el más barato de los cuatro por m² y registra menos delitos que la Ciudad. En el estudio previo fue el mejor cruce de precio y seguridad de todos los barrios con dato.",
+      "Su alquiler por m² está por debajo del de la Ciudad y de la mediana de los barrios comparables, y registra menos delitos que la Ciudad.",
     tradeoff:
       "No tiene subte ni tren dentro del barrio. El Metrobus mejora el colectivo, pero un viaje con combinación sigue siendo un viaje con combinación.",
     outlook:
@@ -129,7 +129,7 @@ const EDITORIAL: EditorialProfile[] = [
     futureLabel: "Sin gran obra confirmada: el valor está en lo que ya existe",
     bestFor: "Quien prioriza calma, verde y vida de cercanía",
     upside:
-      "Es el más tranquilo de los 31 barrios comparables y su alquiler por m² sigue apenas por encima de Boedo, muy lejos de los valores del corredor norte.",
+      "Es el más tranquilo de los barrios comparables y su alquiler por m² queda algo por encima del de Boedo, muy lejos de los valores del corredor norte.",
     tradeoff:
       "Para destinos fuera del eje del San Martín depende bastante del colectivo. La distancia al centro se siente más de noche y los fines de semana.",
     outlook:

@@ -164,8 +164,7 @@ export function PrecioSeguridadMapa() {
           comunas de la Ciudad de Buenos Aires. Un barrio con 100 sería a la vez
           el más barato y el más tranquilo de los que se pueden comparar; uno
           con 0, el más caro y el que más hechos registra. Permite ver dónde se
-          juntan las dos cosas —el oeste residencial, Caballito, el eje de
-          Flores— y dónde cada una va por su lado.
+          juntan las dos cosas y dónde cada una va por su lado.
         </>
       }
       note={
