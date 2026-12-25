@@ -6,16 +6,13 @@ import {
   CTA_PROVINCES,
   CTA_TOP_RESIDENTIAL,
 } from "@/content/energia/cta-map";
-import { PAGINAS } from "@/content/energia/paginas";
+import { atlasCtaTarget } from "@/content/energia/cta-target";
 import type { Locale } from "@/i18n/config";
 import { localizedHref } from "@/i18n/routing";
 import { getI18n } from "@/i18n/server";
 import { AtlasCtaLink } from "./AtlasCtaLink";
-import { paginasPublicadas } from "./AtlasNav";
 import { mesCorto, pct } from "./formato";
 import styles from "./atlas-cta.module.css";
-
-const CONSUMPTION_SLUG = PAGINAS.find(({ id }) => id === "consumo")!.slug;
 
 type Props = {
   className?: string;
@@ -28,14 +25,12 @@ export async function AtlasCta(props: Props) {
   const { placement, className } = props;
   const large = "locale" in props;
   const locale = large ? props.locale : "es";
-  const [{ t }, published] = await Promise.all([
+  const [{ t }, target] = await Promise.all([
     getI18n(locale),
-    large ? undefined : paginasPublicadas(),
+    large ? undefined : atlasCtaTarget("consumo", locale),
   ]);
   const copy = large ? t.atlas.cta.large : t.atlas.cta.medium;
-  const href = published?.has(CONSUMPTION_SLUG)
-    ? `/energia/${CONSUMPTION_SLUG}`
-    : localizedHref("/energia", locale);
+  const href = target?.href ?? localizedHref("/energia", locale);
 
   return (
     <AtlasCtaLink
@@ -48,9 +43,7 @@ export async function AtlasCta(props: Props) {
         <h2>{copy.title}</h2>
         <p>{copy.body}</p>
         <span className={styles.action}>
-          {large || published?.has(CONSUMPTION_SLUG)
-            ? copy.action
-            : t.atlas.cta.large.action}{" "}
+          {large || target?.published ? copy.action : t.atlas.cta.large.action}{" "}
           <span aria-hidden="true">→</span>
         </span>
       </div>
