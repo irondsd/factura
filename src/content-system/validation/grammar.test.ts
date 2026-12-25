@@ -117,7 +117,7 @@ describe("allowed components", () => {
     it(`accepts <${name}> as guides write it`, () => {
       const result = check(
         `${source}\n`,
-        name === "AtlasMapa"
+        name === "AtlasMapa" || name.startsWith("Huella")
           ? "energia"
           : (
                 [

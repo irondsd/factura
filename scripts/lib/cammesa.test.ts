@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { assertNewer, buildCapacity, buildSeries, periodOf } from "./cammesa";
+import {
+  assertKeepsHistory,
+  assertNewer,
+  buildCapacity,
+  buildEmissions,
+  buildSeries,
+  periodOf,
+} from "./cammesa";
 import type { Cell } from "./xlsx";
 
 /** "2026-02" → the serial Excel stores for its first day. */
@@ -139,6 +146,59 @@ describe("buildCapacity", () => {
   });
 });
 
+describe("buildEmissions", () => {
+  const axis = ["2026-10", "2026-11"];
+  const block = (title: string, rows: [string, number][]): Cell[][] => [
+    [title, null, ...axis.map(serial)],
+    ...rows.map(([label, v]): Cell[] => ["u", label, v, v]),
+    [null, null, null, null],
+  ];
+  /** The same labels in every block, as in the real sheet: 100 MWh delivered,
+   * 40 of them from fuels that emitted 20 tonnes. */
+  const sheet = (factor = 0.2) => [
+    ...block("BALANCE OFERTA", [
+      ["Térmica", 40],
+      ["OFERTA TOTAL", 100],
+    ]),
+    ...block("GENERACION TERMICA", [
+      ["GAS NATURAL", 30],
+      ["FUEL OIL", 5],
+      ["GAS OIL", 4],
+      ["CARBON", 1],
+    ]),
+    ...block("EMISIONES TOTAL", [
+      ["GAS NATURAL", 12e-6],
+      ["FUEL OIL", 4e-6],
+      ["GAS OIL", 3e-6],
+      ["CARBON", 1e-6],
+    ]),
+    ...block("EMISIONES UNITARIO OFERTA", [
+      ["OFERTA", factor],
+      ["oferta residual", 0.3],
+    ]),
+  ];
+
+  it("reads each line from its own block", () => {
+    const e = buildEmissions(sheet(), axis);
+    expect(e.factor).toEqual([200, 200]);
+    expect(e.oferta).toEqual([100, 100]);
+    expect(e.combustibles.gas).toEqual({ mwh: [30, 30], tco2: [12, 12] });
+    expect(e.combustibles.carbon.tco2).toEqual([1, 1]);
+  });
+
+  it("refuses a factor its own fuels do not give", () => {
+    expect(() => buildEmissions(sheet(0.3), axis)).toThrow(
+      /emissions 2026-10: the fuels give 0.2000/,
+    );
+  });
+
+  it("refuses a file without one of the months", () => {
+    expect(() => buildEmissions(sheet(), [...axis, "2026-12"])).toThrow(
+      /for 2026-12/,
+    );
+  });
+});
+
 describe("assertNewer", () => {
   it("stops an import that brings no new month", () => {
     expect(() => assertNewer("2026-11", "2026-11")).toThrow(/not published/);
@@ -146,6 +206,12 @@ describe("assertNewer", () => {
     expect(() => assertNewer("2026-11", "2026-12")).not.toThrow();
     expect(() => assertNewer(null, "2026-11")).not.toThrow();
   });
+});
+
+it("refuses files that no longer reach back to the first stored month", () => {
+  expect(() => assertKeepsHistory("2023-01", "2024-01")).toThrow(/be lost/);
+  expect(() => assertKeepsHistory("2023-01", "2023-01")).not.toThrow();
+  expect(() => assertKeepsHistory(null, "2024-01")).not.toThrow();
 });
 
 it("reads Excel's date serials", () => {

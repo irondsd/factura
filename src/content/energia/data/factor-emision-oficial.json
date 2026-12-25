@@ -1,0 +1,22 @@
+{
+  "id": "factor-emision-oficial",
+  "source": "Secretaría de Energía — Cálculo del factor de emisión de CO₂ de la red argentina de energía eléctrica",
+  "sourceUrl": "https://datos.energia.gob.ar/dataset/calculo-del-factor-de-emision-de-co2-de-la-red-argentina-de-energia-electrica",
+  "file": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/publicaciones/mercado_electrico/factor_emision/factor_de_emision_2013_a_2023.xlsx",
+  "sheet": "Resumen Factores",
+  "read": "2026-12-25",
+  "unit": "t CO₂/MWh",
+  "anios": [
+    { "anio": 2013, "operacion": 0.5192, "construccion": 0.4311, "combinado": 0.4752 },
+    { "anio": 2014, "operacion": 0.5172, "construccion": 0.4287, "combinado": 0.4729 },
+    { "anio": 2015, "operacion": 0.5227, "construccion": 0.3958, "combinado": 0.4592 },
+    { "anio": 2016, "operacion": 0.5107, "construccion": 0.4286, "combinado": 0.4696 },
+    { "anio": 2017, "operacion": 0.477, "construccion": 0.395, "combinado": 0.436 },
+    { "anio": 2018, "operacion": 0.4635, "construccion": 0.4122, "combinado": 0.4379 },
+    { "anio": 2019, "operacion": 0.4282, "construccion": 0.344, "combinado": 0.3861 },
+    { "anio": 2020, "operacion": 0.4432, "construccion": 0.3465, "combinado": 0.3948 },
+    { "anio": 2021, "operacion": 0.4589, "construccion": 0.3277, "combinado": 0.3933 },
+    { "anio": 2022, "operacion": 0.4499, "construccion": 0.2919, "combinado": 0.3709 },
+    { "anio": 2023, "operacion": 0.4293, "construccion": 0.086, "combinado": 0.2576 }
+  ]
+}

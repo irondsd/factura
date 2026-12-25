@@ -487,6 +487,13 @@ other data page (§4, A data page; §7). What is particular to them:
 - **`<AtlasMapa />`** draws the atlas map. `fuente` opens it on one kind of
   plant: `termica`, `hidro`, `eolica`, `nuclear`, `solar` or `bio`. It prints
   its own source line and update date.
+- **The CO₂ page** (`huella-de-carbono`) is built from six bare tags, all of
+  them reading the same monthly file: `<HuellaFactor />` (the current factor),
+  `<HuellaCalculadora />`, `<HuellaMensual />` (every month, chart and table),
+  `<HuellaOrigen />` (which fuel adds what), `<HuellaDoceMeses />` and
+  `<HuellaFactorOficial />` (the Secretaría de Energía's yearly factors beside
+  CAMMESA's). The two factors are different measures; never use one as the
+  other, and never promise that the result is valid for a company's inventory.
 - **The figures come from CAMMESA and cover electricity only.** Gas, fuels and
   the rest of the energy balance are outside; a page that says "energía" for
   them is wrong. The city and the province of Buenos Aires are one row, and
@@ -496,11 +503,16 @@ other data page (§4, A data page; §7). What is particular to them:
   page.
 - **Generation over demand is not self-sufficiency.** The grid is one: a
   province that generates twice what it uses still depends on it.
-- **Refreshing the data.** `bun run data:energia` once a month, after CAMMESA
-  publishes (it stops if there is no new month, or if the provinces do not add
-  up to CAMMESA's own total; `--revision` takes corrections to months already
-  imported). `bun run data:centrales` once a quarter for the plant registry.
-  Both write JSON under `src/content/energia/data` and need a deploy.
+- **Refreshing the data.** `bun run data:energia` after CAMMESA publishes, every
+  month or every two or three: each run brings all the months since the last one
+  (it stops if there is no new month, or if the provinces do not add up to
+  CAMMESA's own total; `--revision` takes corrections to months already
+  imported). It feeds the map, the charts and the CO₂ calculator, whose file,
+  `cammesa-emision.json`, has one line per month. The Secretaría de Energía's
+  yearly factor is the one file edited by hand: add a line to `anios` in
+  `factor-emision-oficial.json` when it publishes a new year.
+  `bun run data:centrales` once a quarter for the plant registry. Both imports
+  write JSON under `src/content/energia/data` and need a deploy.
 
 ### The methodology block
 

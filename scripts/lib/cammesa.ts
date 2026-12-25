@@ -288,6 +288,110 @@ export function buildCapacity(grid: readonly Cell[][]): Capacity {
   return { period: [...periods][0], potencia, centrales };
 }
 
+/** The fuels CAMMESA burns, by the name «Factor de Emisión» gives them. */
+export const COMBUSTIBLES = {
+  gas: "GAS NATURAL",
+  gasoil: "GAS OIL",
+  fueloil: "FUEL OIL",
+  carbon: "CARBON",
+} as const;
+export type Combustible = keyof typeof COMBUSTIBLES;
+
+export type Emissions = {
+  /** Grams of CO₂ per kWh the grid delivered, as CAMMESA prints it. */
+  factor: number[];
+  /** Everything the grid delivered, imports included, MWh. */
+  oferta: number[];
+  /** What each fuel generated (MWh) and emitted (tonnes of CO₂). */
+  combustibles: Record<Combustible, { mwh: number[]; tco2: number[] }>;
+};
+
+/** One line of one block of «Factor de Emisión». That sheet repeats its labels
+ * («GAS NATURAL» is in four blocks), so a line is found by its block's title,
+ * and each title row carries the months itself. */
+function blockRow(
+  grid: readonly Cell[][],
+  title: string,
+  label: string,
+  axis: readonly string[],
+): number[] {
+  const at = grid.findIndex((row) => isText(row[0], title));
+  if (at < 0) throw new Error(`emissions: no block «${title}»`);
+  let end = at + 1;
+  while (end < grid.length && grid[end][1] !== null) end++;
+  const row = grid.slice(at + 1, end).find((r) => isText(r[1], label));
+  if (!row) throw new Error(`emissions: no «${label}» in «${title}»`);
+  const values = new Map(
+    grid[at].flatMap((serial, i): [string, Cell][] =>
+      typeof serial === "number" ? [[periodOf(serial), row[i]]] : [],
+    ),
+  );
+  return axis.map((period) => {
+    const value = values.get(period);
+    if (typeof value !== "number") {
+      throw new Error(`emissions: no «${title}» «${label}» for ${period}`);
+    }
+    return value;
+  });
+}
+
+/** «Factor de Emisión» → the monthly factor and what it is made of, on the
+ * months of the other files. The factor is CAMMESA's own; it is recomputed from
+ * the fuels only to be sure we are reading the line we think we are. */
+export function buildEmissions(
+  grid: readonly Cell[][],
+  axis: readonly string[],
+): Emissions {
+  const factor = blockRow(grid, "EMISIONES UNITARIO OFERTA", "OFERTA", axis);
+  const oferta = blockRow(grid, "BALANCE OFERTA", "OFERTA TOTAL", axis);
+  const combustibles = Object.fromEntries(
+    Object.entries(COMBUSTIBLES).map(([id, label]) => [
+      id,
+      {
+        mwh: blockRow(grid, "GENERACION TERMICA", label, axis),
+        tco2: blockRow(grid, "EMISIONES TOTAL", label, axis).map(
+          (millions) => millions * 1e6,
+        ),
+      },
+    ]),
+  ) as Emissions["combustibles"];
+
+  axis.forEach((period, i) => {
+    const sum = Object.values(combustibles).reduce((s, c) => s + c.tco2[i], 0);
+    const own = sum / oferta[i];
+    if (Math.abs(own - factor[i]) > factor[i] * TOLERANCE) {
+      throw new Error(
+        `emissions ${period}: the fuels give ${own.toFixed(4)} t/MWh, CAMMESA says ${factor[i].toFixed(4)}`,
+      );
+    }
+  });
+
+  const round = (values: number[]) => values.map((v) => Math.round(v));
+  for (const c of Object.values(combustibles)) {
+    c.mwh = round(c.mwh);
+    c.tco2 = round(c.tco2);
+  }
+  return {
+    // t/MWh is kg/kWh; two decimals of a gram is more than the source supports.
+    factor: factor.map((v) => Math.round(v * 1e5) / 100),
+    oferta: round(oferta),
+    combustibles,
+  };
+}
+
+/** Every run rewrites the whole series, so files that dropped their oldest year
+ * would erase it from the site without a word. */
+export function assertKeepsHistory(
+  storedFirst: string | null,
+  incomingFirst: string,
+): void {
+  if (storedFirst !== null && incomingFirst > storedFirst) {
+    throw new Error(
+      `CAMMESA's files now start in ${incomingFirst}; the stored series starts in ${storedFirst} and those months would be lost.`,
+    );
+  }
+}
+
 /** The gate on running at all: the file has to end after what is committed. */
 export function assertNewer(stored: string | null, incoming: string): void {
   if (stored !== null && incoming <= stored) {

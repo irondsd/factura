@@ -38,9 +38,9 @@ import {
 //   3. the CI fixtures, which are whole documents and the closest thing the
 //      repository has to real editorial data.
 //
-// `PaginaRelacionada` is the one component bound to a stub: it resolves its
-// card from the target page's own registry entry, which is a database read.
-// Everything else renders for real, exactly as a public route renders it.
+// The components in `DATABASE_BACKED_COMPONENTS` are bound to stubs: they ask
+// the section registry about other pages, which is a database read. Everything
+// else renders for real, exactly as a public route renders it.
 
 const stubs = Object.fromEntries(
   DATABASE_BACKED_COMPONENTS.map((name) => [name, () => null]),

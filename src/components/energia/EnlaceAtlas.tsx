@@ -12,7 +12,7 @@ export function EnlaceAtlas({
 }: ComponentProps<typeof Link> & {
   /** The page's id in `content/energia/paginas`. */
   destino: string;
-  lugar: "nav" | "card" | "list" | "cta";
+  lugar: "nav" | "card" | "list" | "cta" | "table";
 }) {
   return <Link {...props} onClick={() => trackEnlace(destino, lugar)} />;
 }

@@ -134,6 +134,17 @@ const dataFigure = (
   authoring: { label, group },
 });
 
+/** The same for the atlas: a figure drawn from `content/energia/data`, on
+ * `energia` pages only. */
+const atlasFigure = (
+  group: ComponentAuthoringGroup,
+  label: string,
+  description: string,
+): ContentComponentDefinition => ({
+  ...dataFigure(group, label, description),
+  sections: ["energia"],
+});
+
 /** Every registered section component except the four the manifest describes by
  * hand — the two with props and the two shared with guides. Spelled as a type
  * so the record below is exhaustive in both directions: a name added to
@@ -443,6 +454,36 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "charts-summaries",
       "Las seis regiones, una al lado de la otra",
       "The regions compared for one period, for the section that asks where prices moved most.",
+    ),
+    HuellaCalculadora: atlasFigure(
+      "tables-comparisons",
+      "Calculadora de CO₂ de la factura de luz",
+      "Interactive calculator: the reader enters the kWh of an electricity bill and its month (or two), and gets the kilograms of CO₂ with CAMMESA's factor for that month. The bars under the result are the same bill in each of twelve months, and pressing one picks it. Ends with a link to /probar.",
+    ),
+    HuellaFactor: atlasFigure(
+      "charts-summaries",
+      "Factor de emisión actual",
+      "The grid's emission factor as three dated figures: the last published month, the last twelve and the change against a year before. The prose never types them.",
+    ),
+    HuellaMensual: atlasFigure(
+      "charts-summaries",
+      "Factor de emisión por mes",
+      "Chart of the grams of CO₂ per kWh of the Argentine grid for every month since January 2023, with the whole series as a table under it.",
+    ),
+    HuellaOrigen: atlasFigure(
+      "tables-comparisons",
+      "De dónde sale el factor de emisión",
+      "The last twelve months by fuel and source: share of the electricity, grams of CO₂ per kWh of each and how much each adds to the factor. Names link to the atlas page of the source once it is published.",
+    ),
+    HuellaDoceMeses: atlasFigure(
+      "tables-comparisons",
+      "Factor de emisión, últimos 12 meses",
+      "Table of the last twelve months: the emission factor beside the share of thermal, hydro, other renewables and nuclear generation, with the lowest and highest month marked.",
+    ),
+    HuellaFactorOficial: atlasFigure(
+      "tables-comparisons",
+      "CAMMESA y el factor oficial, por año",
+      "CAMMESA's yearly factor beside the Secretaría de Energía's combined, operating and build margins, year by year.",
     ),
     MultiploRegiones: dataFigure(
       "charts-summaries",
