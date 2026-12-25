@@ -31,6 +31,7 @@ const SECTION_COPY: Record<
     backLabel: "Todos los proveedores",
     eyebrow: "Servicio",
   },
+  energia: { label: "Atlas de energía", backLabel: "Volver al atlas" },
 };
 
 export async function CategoryHub({

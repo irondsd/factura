@@ -442,6 +442,72 @@ export function editorialPageLd({
   };
 }
 
+// ── The energy atlas front page (bilingual) ─────────────────────────────────
+
+/** ShareAlike, unlike the site's default: demand per inhabitant is derived from
+ * INDEC's census, and INDEC publishes under that condition. */
+export const ATLAS_LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
+
+/** `/energia`: a page about a dataset, the same pair `sectionPageLd` emits for
+ * a statistics article. A `WebPage` and not an `Article`, because what is there
+ * is a map and its tables rather than a signed piece of writing. */
+export function atlasLd({
+  locale,
+  title,
+  description,
+  updated,
+  temporalCoverage,
+  creators,
+  variables,
+}: {
+  locale: Locale;
+  title: string;
+  description: string;
+  updated: string;
+  temporalCoverage: string;
+  creators: { name: string; url: string }[];
+  variables: string[];
+}) {
+  const url = localeUrl("/energia", locale);
+  // One dataset in two languages: the same `@id` on both pages.
+  const datasetId = `${localeUrl("/energia", "es")}#dataset`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: title,
+        description,
+        inLanguage: locale,
+        dateModified: updated,
+        about: { "@id": datasetId },
+        publisher: { "@id": ORG_ID },
+      },
+      {
+        "@type": "Dataset",
+        "@id": datasetId,
+        name: title,
+        description,
+        url,
+        inLanguage: locale,
+        license: ATLAS_LICENSE,
+        isAccessibleForFree: true,
+        temporalCoverage,
+        spatialCoverage: { "@type": "Country", name: "Argentina" },
+        variableMeasured: variables,
+        dateModified: updated,
+        creator: creators.map((creator) => ({
+          "@type": "Organization",
+          ...creator,
+        })),
+        publisher: { "@id": ORG_ID },
+      },
+    ],
+  };
+}
+
 // ── Registry sections: /estadisticas, /investigaciones (Spanish-only) ────────
 
 /** An `Article` describing the page plus the `Dataset` it publishes.

@@ -63,6 +63,7 @@ const versions = vi.hoisted(() => ({
   estadisticas: "e1",
   investigaciones: "i1",
   proveedores: "p1",
+  energia: "a1",
   locations: "l1",
 }));
 

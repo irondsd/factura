@@ -4,7 +4,7 @@ import type {
   Rewrite,
 } from "next/dist/lib/load-custom-routes";
 import { LOCALE_COOKIE, type Locale } from "./config";
-import { SPANISH_ONLY_PREFIXES } from "./routing";
+import { SPANISH_ONLY_CHILDREN, SPANISH_ONLY_PREFIXES } from "./routing";
 
 // Locale routing for the public landing, as `next.config.ts` rules. Spanish is
 // canonical and unprefixed; English lives under /en. Pages are statically
@@ -66,6 +66,11 @@ const SPANISH_ONLY = SPANISH_ONLY_PREFIXES.map((prefix) =>
   prefix.slice(1),
 ).join("|");
 
+/** Sections whose front page is bilingual and whose pages are not. */
+const SPANISH_ONLY_BELOW = SPANISH_ONLY_CHILDREN.map((prefix) =>
+  prefix.slice(1),
+).join("|");
+
 /** A bare landing path after its leading slash: not outside the landing, not a
  * file (anything with a dot — favicon, sitemap.xml, og cards, media
  * permalinks), and not already under a locale segment. `/esx` and `/energia`
@@ -74,8 +79,9 @@ const BARE_PATH = `(?!(?:${OUTSIDE_LANDING})|.*\\..*|(?:es|en)(?:/|$)).+`;
 
 /** An /en path after `/en/` that is not in a Spanish-only section. `normal` in
  * `/en/normal` is not `normativa`: the section must end at a slash or the end
- * of the path. */
-const ENGLISH_PATH = `(?!(?:${SPANISH_ONLY})(?:/|$)).+`;
+ * of the path. A section with a bilingual front page is out from its second
+ * segment on. */
+const ENGLISH_PATH = `(?!(?:${SPANISH_ONLY})(?:/|$)|(?:${SPANISH_ONLY_BELOW})/.).+`;
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
@@ -136,6 +142,12 @@ export function localeRedirects(): Redirect[] {
     {
       source: `/en/:section(${SPANISH_ONLY})/:path*`,
       destination: "/:section/:path*",
+      permanent: false,
+    },
+    // `/en/energia` itself is a page; `:path+` needs at least one segment more.
+    {
+      source: `/en/:section(${SPANISH_ONLY_BELOW})/:path+`,
+      destination: "/:section/:path+",
       permanent: false,
     },
   ];

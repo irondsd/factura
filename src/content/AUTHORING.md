@@ -1,8 +1,8 @@
 # Authoring for Factura
 
 How to write a page for `/guias`, `/noticias`, `/estadisticas`,
-`/investigaciones` or `/proveedores`. The section id is the last URL segment, always plural, and
-it is what every tool takes.
+`/investigaciones`, `/proveedores` or `/energia`. The section id is the last URL segment, plural
+except for `energia`, and it is what every tool takes.
 
 Content lives in PostgreSQL. You write it through the `factura-cms` MCP server
 or by hand at `/cms`; there are no `.mdx` files. What _does_ live in this
@@ -142,8 +142,8 @@ Dates are not fields: `publishedAt` is set on first publish and
 
 ### `metadata`
 
-One shape for every section; `estadisticas` and `investigaciones` add `dataset`
-and `ogStat`, `guias` and `proveedores` add `vendor`.
+One shape for every section; `estadisticas`, `investigaciones` and `energia` add
+`dataset` and `ogStat`, `guias` and `proveedores` add `vendor`.
 
 ```json
 {
@@ -473,6 +473,34 @@ six documents differing in a proper noun read as a doorway. Each sibling needs
 its own intro about that region, its own figures from a component that reads
 the data, its own `faq` and metadata. Shared methodology lives on the hub,
 linked, and the hub places `<Subpaginas />` where its prose introduces them.
+
+### An atlas page (`energia`)
+
+`/energia` is the energy atlas. Its front page is code, in Spanish and in
+English; the pages under it are articles, in Spanish only, written like any
+other data page (§4, A data page; §7). What is particular to them:
+
+- **The slugs are fixed** in
+  [`energia/paginas.ts`](./energia/paginas.ts). The atlas navigation and the
+  cards on the front page find a page by its slug and show it as a link from the
+  moment it is published, so a page under another address never gets one.
+- **`<AtlasMapa />`** draws the atlas map. `fuente` opens it on one kind of
+  plant: `termica`, `hidro`, `eolica`, `nuclear`, `solar` or `bio`. It prints
+  its own source line and update date.
+- **The figures come from CAMMESA and cover electricity only.** Gas, fuels and
+  the rest of the energy balance are outside; a page that says "energía" for
+  them is wrong. The city and the province of Buenos Aires are one row, and
+  Tierra del Fuego has none.
+- **Say which "renovable" you mean, every time.** Ley 27.191 leaves out dams
+  above 50 MW; with them the share more than doubles. Both are on the front
+  page.
+- **Generation over demand is not self-sufficiency.** The grid is one: a
+  province that generates twice what it uses still depends on it.
+- **Refreshing the data.** `bun run data:energia` once a month, after CAMMESA
+  publishes (it stops if there is no new month, or if the provinces do not add
+  up to CAMMESA's own total; `--revision` takes corrections to months already
+  imported). `bun run data:centrales` once a quarter for the plant registry.
+  Both write JSON under `src/content/energia/data` and need a deploy.
 
 ### The methodology block
 

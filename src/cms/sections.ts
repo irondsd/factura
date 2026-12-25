@@ -74,6 +74,14 @@ export const CMS_SECTIONS: readonly CmsSection[] = [
       "Una página por empresa de servicios: Edesur, Metrogas, AySA, Personal…",
     status: "live",
   },
+  {
+    id: "energia",
+    label: "Atlas de energía",
+    singular: "Atlas de energía",
+    description:
+      "Las páginas del atlas: una por fuente de generación, más consumo, distribuidoras, huella y datos. La portada con el mapa vive en el código.",
+    status: "live",
+  },
 ];
 
 /** Resolve a `cms_page.section` value — equivalently, a URL segment — to its

@@ -11,6 +11,7 @@ export const SECTION_COMPONENT_NAMES = [
   "AbsaTarifaVsInflacion",
   "AlquilerCabaMapa",
   "AlquileresBuscados",
+  "AtlasMapa",
   "BarriosBuscados",
   "BarriosSubestimadosComparador",
   "BarriosSubestimadosContraste",

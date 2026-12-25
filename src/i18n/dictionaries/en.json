@@ -94,7 +94,8 @@
     "overview": "Overview",
     "insights": "Insights",
     "bills": "Bills",
-    "try": "Try it"
+    "try": "Try it",
+    "energy": "Energy atlas"
   },
   "months": {
     "short": {
@@ -1956,5 +1957,215 @@
     "saveButton": "Sign in and save",
     "claimedToast": "✓ {count} bill(s) added to your account",
     "dropOverlayHint": "Drop anywhere on the page"
+  },
+  "atlas": {
+    "fuentes": {
+      "termica": "Thermal",
+      "hidro": "Hydro",
+      "eolica": "Wind",
+      "nuclear": "Nuclear",
+      "solar": "Solar",
+      "bio": "Biomass and biogas"
+    },
+    "map": {
+      "label": "Energy map by province. Arrow keys move it, + and − zoom, 0 shows the whole country again.",
+      "layer": "Province colour",
+      "layers": {
+        "demanda": "Demand",
+        "generacion": "Generation",
+        "balance": "Generation / demand"
+      },
+      "layerUnits": {
+        "demanda": "GWh in the month",
+        "generacion": "GWh in the month",
+        "balance": "Generation as % of demand, in the month"
+      },
+      "plants": "Power plants",
+      "allPlants": "All",
+      "noPlants": "None",
+      "province": "Province",
+      "country": "Whole country",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Show the whole country",
+      "month": "Month",
+      "play": "Play the months",
+      "pause": "Pause",
+      "noData": "No data",
+      "noDataLong": "CAMMESA publishes no figures for Tierra del Fuego: its grid is not connected to the national system.",
+      "sizeNote": "Dot size shows installed capacity. A hollow dot is a plant with no reported capacity.",
+      "hintMouse": "Scroll to zoom, drag to move",
+      "hintTouch": "Pinch or double-tap to zoom",
+      "seeProfile": "See the profile",
+      "plant": {
+        "close": "Close the plant card",
+        "capacity": "Installed capacity",
+        "unknown": "Not reported",
+        "generation": "Generated in 12 months",
+        "notMeasured": "Not measured by CAMMESA",
+        "isolated": "It is not connected to the national grid.",
+        "registry": "It is not in CAMMESA's installed capacity; the figure comes from the Energy Secretariat's registry.",
+        "shared": "A binational plant: only the Argentine share is counted."
+      },
+      "profile": {
+        "demand": "Demand",
+        "generation": "Generation",
+        "ratio": "Generation / demand",
+        "mix": "Generation by source, 12 months to {mes}",
+        "nothing": "CAMMESA records no generation in the province in this period.",
+        "perPerson": "Demand per inhabitant",
+        "perPersonNote": "Per month, 12-month average. Includes shops and industry, not only homes.",
+        "trend": "Demand and generation by month",
+        "biggest": "Largest plants",
+        "back": "Show the whole country",
+        "caba": "CAMMESA publishes the City and the province of Buenos Aires together.",
+        "pick": "Pick a province on the map or in the list."
+      }
+    },
+    "page": {
+      "metaTitle": "Argentina Energy Atlas: power plants and demand map",
+      "eyebrow": "Energy atlas",
+      "title": "Where Argentina's electricity comes from and who uses it",
+      "updated": "Data to {hasta}. Updated on {importado}.",
+      "home": "Home",
+      "navLabel": "Atlas pages",
+      "breadcrumbs": "Breadcrumbs",
+      "mapName": "Map",
+      "names": {
+        "nuclear": "Nuclear",
+        "eolica": "Wind",
+        "hidro": "Hydro",
+        "solar": "Solar",
+        "termica": "Thermal",
+        "consumo": "Demand",
+        "distribuidora": "My distributor",
+        "huella": "CO₂ footprint",
+        "datos": "Data"
+      },
+      "featured": {
+        "consumo": "Compare your consumption",
+        "distribuidora": "My distributor",
+        "huella": "Carbon footprint"
+      },
+      "preparing": "In preparation: {lista}.",
+      "spanishOnly": "These pages are in Spanish.",
+      "source": "Source: Factura, based on {cammesa} and {registro}, data to {hasta}.",
+      "sourceCammesa": "CAMMESA",
+      "sourceRegistry": "Secretaría de Energía",
+      "mapGeo": "Province boundaries: Instituto Geográfico Nacional. The map does not draw Argentine Antarctica or the islands east of the Malvinas, for which there are no figures.",
+      "table": {
+        "province": "Province",
+        "demand": "Demand",
+        "generation": "Generation",
+        "ratio": "Gen. / dem.",
+        "main": "Main source",
+        "person": "kWh per inhabitant per month",
+        "total": "Whole country",
+        "caption": "Sum of {periodo}."
+      },
+      "mixTable": {
+        "source": "Source",
+        "year": "12 months",
+        "energy": "Generation",
+        "capacity": "Capacity",
+        "total": "Total",
+        "caption": "Share of national generation by year and in the last twelve months ({periodo}), with the energy generated in that period and the installed capacity in {hasta}."
+      },
+      "chart": {
+        "title": "Monthly generation by source",
+        "sources": "Sources",
+        "all": "All",
+        "total": "Total",
+        "units": "GWh per month",
+        "table": "Table: monthly generation by source, in GWh",
+        "month": "Month",
+        "label": "Stacked area chart: monthly generation by source, in GWh"
+      },
+      "faqTitle": "Frequently asked questions",
+      "methodTitle": "Methodology",
+      "sourcesTitle": "Sources",
+      "methodLabels": {
+        "sources": "Sources",
+        "period": "Period",
+        "coverage": "Coverage",
+        "metrics": "Metrics",
+        "limitations": "Limitations"
+      },
+      "sourceList": {
+        "cammesa": "CAMMESA, statistics of the wholesale market summary report",
+        "cammesaNote": "demand, generation, balance and installed capacity, by month",
+        "registro": "Secretaría de Energía, power plants",
+        "registroNote": "location and technology of each plant (CC BY 4.0)",
+        "indec": "INDEC, 2022 census",
+        "indecNote": "population by province",
+        "ley": "Law 27.191",
+        "leyNote": "what counts as a renewable source of electricity"
+      },
+      "license": "The tables and series derived on this page are published under {licencia}. The original data keep the terms of each source.",
+      "citeTitle": "How to cite",
+      "cite": "Factura, “Argentina Energy Atlas”, data from CAMMESA and Secretaría de Energía to {hasta}. {url}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "metaDescription": "Atlas of Argentina's electricity: which sources the power comes from, where the plants are, how much each source supplies and how much each province uses.",
+      "lede": "Thermal plants, which burn fuel, generated {termica} of the country's electricity in the last twelve months ({periodo}). Hydro plants supplied {hidro} and wind farms {eolica}. Homes used {residencial} of the demand; the rest went to shops and industry.",
+      "mapTitle": "Map of Argentina's power plants",
+      "mapIntro": "In the last twelve months {balanceMayor} generated the equivalent of {balanceMayorPct} of its own demand; {balanceMenor}, {balanceMenorPct}. Those are the country's two extremes. The map shows demand, generation and the ratio between them in each province, month by month.",
+      "mapNote": "A province above 100% does not supply itself: the power goes into one national grid, the Argentine Interconnection System (SADI), and is used where it is needed. A province that generates less takes the difference from that same grid.",
+      "tableSummary": "Table: demand and generation by province",
+      "mixTitle": "Argentina's electricity mix: generation by source",
+      "mixIntro": "Of every 100 units of electricity generated in the country, {termicaN} came from thermal plants, {hidroN} from dams large and small, and {eolicaN} from wind. Nuclear gave {nuclear}, solar {solar}, and biomass and biogas {bio}. This is the electricity mix. The energy mix (matriz energética) is wider: it adds gas for heating, transport fuels and the energy industry uses.",
+      "renewTitle": "How much of the electricity is renewable",
+      "renewBody": "Renewable sources covered {renovableLey} of demand under the definition in Law 27.191, which leaves out dams over 50 MW. Counting every dam, the figure rises to {renovableConHidro}. Both are correct and they measure different things, so any comparison starts by checking which one is being used. They are shares of demand; the percentages in the table are shares of generation.",
+      "monthlyTitle": "Generation month by month since January 2023",
+      "monthlyIntro": "Wind supplied {eolica2023} of generation in 2023 and {eolica} in the last twelve months. Solar went from {solar2023} to {solar}.",
+      "moreTitle": "More atlas pages",
+      "pages": {
+        "nuclear": "The nuclear plants, Atucha I, Atucha II and Embalse, with their capacity and location.",
+        "eolica": "Wind farms across the country, where they are and how much capacity they have.",
+        "hidro": "Hydroelectric plants, large and small, on the map, with their capacity.",
+        "solar": "Solar parks across the country, on the map and with their capacity.",
+        "termica": "Thermal plants, which burn fuel, on the map and with their capacity.",
+        "consumo": "Electricity demand by province, with demand per inhabitant for comparison.",
+        "distribuidora": "Which company distributes electricity in each area of the country.",
+        "huella": "The CO₂ emissions of the electricity you use.",
+        "datos": "The full tables of demand, generation and plants, to download."
+      },
+      "faq": [
+        {
+          "q": "Where does electricity in Argentina come from?",
+          "a": "Thermal plants generate {termica} of the country's electricity, hydro plants {hidro} and wind farms {eolica}. The rest comes from the three nuclear plants, the solar parks, and biomass and biogas plants. The shares are for the last twelve months, up to {hasta}."
+        },
+        {
+          "q": "What is the difference between the electricity mix and the energy mix?",
+          "a": "The electricity mix counts only electricity, by the source that generates it. The energy mix (matriz energética) is wider and also covers gas and fuels, which are not in the figures on this page."
+        },
+        {
+          "q": "What share of electricity is renewable?",
+          "a": "{renovableLey} of demand, using the definition in Law 27.191, which does not count dams over 50 MW. With every dam included it is {renovableConHidro}."
+        },
+        {
+          "q": "Which province uses the most electricity?",
+          "a": "{demandaMayor}, with {demandaMayorPct} of national demand in the last twelve months. The figure includes industry and shops, so it is not a household's consumption. CAMMESA publishes the City and the province of Buenos Aires as one number."
+        },
+        {
+          "q": "Does Argentina import electricity?",
+          "a": "Yes. In the last twelve months it imported {importacion} and exported {exportacion}. National demand, plus losses and exports, is covered by the country's generation and those imports."
+        },
+        {
+          "q": "Why is there no data for Tierra del Fuego?",
+          "a": "Its grid is not connected to the national one, and CAMMESA only publishes what goes through that grid. The map shows it in grey and the province figures leave it out."
+        }
+      ],
+      "methodology": {
+        "sources": "CAMMESA, monthly files of demand, generation, balance and installed capacity; Secretaría de Energía, registry of power plants; INDEC, 2022 census population.",
+        "period": "The last twelve months run from {periodo}. The monthly series start in January 2023 and reach {hasta}. The files were read on {importado}.",
+        "coverage": "Provinces connected to the national grid, with the City and the province of Buenos Aires published together. Tierra del Fuego has no data because its grid is not connected.",
+        "metrics": "Capacity (MW) is what a plant can deliver at full power; generation (GWh, TWh) is what it delivered. Batteries are not counted, because they return energy they took from the grid. Demand per inhabitant divides everything a province uses, industry and shops included, by its population: it is not a household's consumption.",
+        "limitations": "The map places {centrales} plants; {sinPotencia} have no reported capacity. Another {sinUbicacion} that CAMMESA counts ({sinUbicacionMw}) are not in the registry and are missing from the map, although their generation is in the totals. For Yacyretá and Salto Grande, capacity is only the Argentine share. CAMMESA corrects months it has already published, so a figure can change in the next update."
+      },
+      "ctaTitle": "Your electricity use, month by month",
+      "ctaBody": "Upload your electricity bills as PDFs and Factura keeps the consumption in kWh and the amount spent each month. You see how much electricity your home uses and what it costs you.",
+      "ctaButton": "Upload a bill"
+    }
   }
 }

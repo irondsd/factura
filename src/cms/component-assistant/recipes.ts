@@ -29,7 +29,7 @@ const RECIPE_DEFINITIONS: readonly Omit<
     id: "data-page-ending",
     label: "Cierre de página de datos",
     description: "Añade el cierre de la página y sus fuentes al final.",
-    sections: ["estadisticas", "investigaciones"],
+    sections: ["estadisticas", "investigaciones", "energia"],
     components: ["ClosingCta", "Fuentes"],
   },
 ];

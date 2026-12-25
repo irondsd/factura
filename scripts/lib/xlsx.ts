@@ -165,9 +165,14 @@ export function readSheet(file: Buffer, sheetIndex = 0): Cell[][] {
 
   for (const rowMatch of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
     const row: Cell[] = [];
-    for (const c of rowMatch[1].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
+    // An empty but styled cell is written self-closing (`<c r="A4" s="9"/>`),
+    // and has to be matched as such: read as an opening tag it runs on to the
+    // *next* cell's `</c>` and puts that cell's value one column too early.
+    for (const c of rowMatch[1].matchAll(
+      /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,
+    )) {
       const attrs = c[1];
-      const body = c[2];
+      const body = c[2] ?? "";
       const ref = /\br="([A-Z]+\d+)"/.exec(attrs)?.[1];
       const type = /\bt="([^"]*)"/.exec(attrs)?.[1] ?? "n";
 
@@ -192,6 +197,10 @@ export function readSheet(file: Buffer, sheetIndex = 0): Cell[][] {
       while (row.length < at) row.push(null);
       row[at] = value;
     }
+    // Styled but empty cells past the last value are formatting, not columns:
+    // IDECBA's tables carry a hundred of them, and counted they would make the
+    // grid wider than the table.
+    while (row.length > 0 && row[row.length - 1] === null) row.pop();
     // Self-closing `<row .../>` (a styled but empty row) matches nothing above
     // and correctly contributes an empty row.
     width = Math.max(width, row.length);

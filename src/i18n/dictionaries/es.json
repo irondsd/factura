@@ -94,7 +94,8 @@
     "overview": "Resumen",
     "insights": "Análisis",
     "bills": "Facturas",
-    "try": "Probar"
+    "try": "Probar",
+    "energy": "Atlas de energía"
   },
   "months": {
     "short": {
@@ -1956,5 +1957,215 @@
     "saveButton": "Ingresar y guardar",
     "claimedToast": "✓ {count} factura(s) agregada(s) a tu cuenta",
     "dropOverlayHint": "Soltá donde quieras de la página"
+  },
+  "atlas": {
+    "fuentes": {
+      "termica": "Térmica",
+      "hidro": "Hidroeléctrica",
+      "eolica": "Eólica",
+      "nuclear": "Nuclear",
+      "solar": "Solar",
+      "bio": "Biomasa y biogás"
+    },
+    "map": {
+      "label": "Mapa de la energía por provincia. Con las flechas se mueve, con + y − se acerca, con 0 vuelve a verse todo el país.",
+      "layer": "Color de las provincias",
+      "layers": {
+        "demanda": "Demanda",
+        "generacion": "Generación",
+        "balance": "Generación / demanda"
+      },
+      "layerUnits": {
+        "demanda": "GWh en el mes",
+        "generacion": "GWh en el mes",
+        "balance": "Generación como % de la demanda, en el mes"
+      },
+      "plants": "Centrales",
+      "allPlants": "Todas",
+      "noPlants": "Ninguna",
+      "province": "Provincia",
+      "country": "Todo el país",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "reset": "Ver todo el país",
+      "month": "Mes",
+      "play": "Reproducir los meses",
+      "pause": "Pausar",
+      "noData": "Sin datos",
+      "noDataLong": "CAMMESA no publica datos de Tierra del Fuego: su red no está conectada al sistema nacional.",
+      "sizeNote": "El tamaño del punto indica la potencia instalada. Un punto hueco es una central sin potencia informada.",
+      "hintMouse": "Rueda para acercar, arrastrá para mover",
+      "hintTouch": "Pellizcá o tocá dos veces para acercar",
+      "seeProfile": "Ver el perfil",
+      "plant": {
+        "close": "Cerrar la ficha",
+        "capacity": "Potencia instalada",
+        "unknown": "Sin dato",
+        "generation": "Generó en 12 meses",
+        "notMeasured": "CAMMESA no la mide",
+        "isolated": "No está conectada a la red nacional.",
+        "registry": "No figura en la potencia instalada que informa CAMMESA; el dato es del registro de la Secretaría de Energía.",
+        "shared": "Es una central binacional: se cuenta la parte argentina."
+      },
+      "profile": {
+        "demand": "Demanda",
+        "generation": "Generación",
+        "ratio": "Generación / demanda",
+        "mix": "Generación por fuente, 12 meses hasta {mes}",
+        "nothing": "CAMMESA no registra generación en la provincia en este período.",
+        "perPerson": "Demanda por habitante",
+        "perPersonNote": "Por mes, promedio de 12 meses. Incluye comercios e industrias, no solo hogares.",
+        "trend": "Demanda y generación por mes",
+        "biggest": "Centrales más grandes",
+        "back": "Ver todo el país",
+        "caba": "CAMMESA publica la Ciudad y la provincia de Buenos Aires juntas.",
+        "pick": "Elegí una provincia en el mapa o en la lista."
+      }
+    },
+    "page": {
+      "metaTitle": "Mapa de la energía en Argentina: centrales y consumo",
+      "eyebrow": "Atlas de energía",
+      "title": "De dónde viene la luz en Argentina y quién la consume",
+      "updated": "Datos hasta {hasta}. Actualizado el {importado}.",
+      "home": "Inicio",
+      "navLabel": "Páginas del atlas",
+      "breadcrumbs": "Ruta de navegación",
+      "mapName": "Mapa",
+      "names": {
+        "nuclear": "Nuclear",
+        "eolica": "Eólica",
+        "hidro": "Hidroeléctrica",
+        "solar": "Solar",
+        "termica": "Térmica",
+        "consumo": "Consumo",
+        "distribuidora": "Mi distribuidora",
+        "huella": "Huella de CO₂",
+        "datos": "Datos"
+      },
+      "featured": {
+        "consumo": "Compará tu consumo",
+        "distribuidora": "Mi distribuidora",
+        "huella": "Huella de carbono"
+      },
+      "preparing": "En preparación: {lista}.",
+      "spanishOnly": "",
+      "source": "Fuente: elaboración de Factura sobre la base de {cammesa} y {registro}, datos hasta {hasta}.",
+      "sourceCammesa": "CAMMESA",
+      "sourceRegistry": "Secretaría de Energía",
+      "mapGeo": "Límites provinciales: Instituto Geográfico Nacional. El mapa no dibuja la Antártida Argentina ni las islas al este de las Malvinas, donde no hay datos.",
+      "table": {
+        "province": "Provincia",
+        "demand": "Demanda",
+        "generation": "Generación",
+        "ratio": "Gen. / dem.",
+        "main": "Fuente principal",
+        "person": "kWh por habitante y mes",
+        "total": "Total del país",
+        "caption": "Suma de {periodo}."
+      },
+      "mixTable": {
+        "source": "Fuente",
+        "year": "12 meses",
+        "energy": "Generación",
+        "capacity": "Potencia",
+        "total": "Total",
+        "caption": "Porcentaje de la generación nacional por año y en los últimos doce meses ({periodo}), con la energía generada en ese período y la potencia instalada en {hasta}."
+      },
+      "chart": {
+        "title": "Generación mensual por fuente",
+        "sources": "Fuentes",
+        "all": "Todas",
+        "total": "Total",
+        "units": "GWh por mes",
+        "table": "Tabla: generación mensual por fuente, en GWh",
+        "month": "Mes",
+        "label": "Gráfico de áreas apiladas: generación mensual por fuente, en GWh"
+      },
+      "faqTitle": "Preguntas frecuentes",
+      "methodTitle": "Metodología",
+      "sourcesTitle": "Fuentes",
+      "methodLabels": {
+        "sources": "Fuentes",
+        "period": "Período",
+        "coverage": "Cobertura",
+        "metrics": "Métricas",
+        "limitations": "Limitaciones"
+      },
+      "sourceList": {
+        "cammesa": "CAMMESA, estadísticas del Informe Síntesis del MEM",
+        "cammesaNote": "demanda, generación, balance y potencia instalada, por mes",
+        "registro": "Secretaría de Energía, centrales de generación",
+        "registroNote": "ubicación y tecnología de cada central (CC BY 4.0)",
+        "indec": "INDEC, Censo 2022",
+        "indecNote": "población por provincia",
+        "ley": "Ley 27.191",
+        "leyNote": "qué cuenta como fuente renovable de energía eléctrica"
+      },
+      "license": "Las tablas y series derivadas de esta página se publican bajo {licencia}. Los datos originales conservan los términos de cada fuente.",
+      "citeTitle": "Cómo citar",
+      "cite": "Factura, «Atlas de la energía argentina», datos de CAMMESA y Secretaría de Energía hasta {hasta}. {url}",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "metaDescription": "Atlas de la electricidad en Argentina: de qué fuentes sale la luz, dónde están las centrales, cuánto aporta cada una y cuánto usa cada provincia.",
+      "lede": "Las centrales térmicas, que queman combustible, generaron el {termica} de la electricidad del país en los últimos doce meses ({periodo}). Las hidroeléctricas aportaron el {hidro} y los parques eólicos, el {eolica}. Los hogares usaron el {residencial} de la demanda; el resto fue de comercios e industrias.",
+      "mapTitle": "Mapa de centrales eléctricas de Argentina",
+      "mapIntro": "{balanceMayor} generó en los últimos doce meses el equivalente al {balanceMayorPct} de su propia demanda; {balanceMenor}, el {balanceMenorPct}. Son los dos extremos del país. El mapa muestra la demanda, la generación y la relación entre las dos en cada provincia, mes por mes.",
+      "mapNote": "Una provincia que pasa del 100 % no se abastece sola: la energía va a una sola red nacional, el Sistema Argentino de Interconexión (SADI), y se usa donde hace falta. La que genera menos toma de esa misma red lo que le falta.",
+      "tableSummary": "Tabla: demanda y generación por provincia",
+      "mixTitle": "Matriz eléctrica argentina: generación por fuente",
+      "mixIntro": "De cada 100 unidades de electricidad que se generaron en el país, {termicaN} salieron de centrales térmicas, {hidroN} de represas grandes y chicas y {eolicaN} del viento. La nuclear dio el {nuclear}, la solar el {solar} y la biomasa con el biogás, el {bio}. Esta es la matriz eléctrica. La matriz energética es más amplia: suma el gas para calefacción, los combustibles del transporte y la energía que usa la industria.",
+      "renewTitle": "Qué parte de la electricidad es renovable",
+      "renewBody": "Las fuentes renovables cubrieron el {renovableLey} de la demanda con la definición de la Ley 27.191, que deja afuera las represas de más de 50 MW. Si se cuentan todas las represas, el número sube al {renovableConHidro}. Las dos cifras son correctas y miden cosas distintas, así que una comparación entre notas o países empieza por ver cuál usa cada uno. Se calculan sobre la demanda; los porcentajes de la tabla, sobre la generación.",
+      "monthlyTitle": "Generación mes a mes desde enero de 2023",
+      "monthlyIntro": "La eólica dio el {eolica2023} de la generación en 2023 y el {eolica} en los últimos doce meses. La solar, el {solar2023} y el {solar}.",
+      "moreTitle": "Más páginas del atlas",
+      "pages": {
+        "nuclear": "Las centrales nucleares, Atucha I, Atucha II y Embalse, con su potencia y su ubicación.",
+        "eolica": "Los parques eólicos del país, dónde están y cuánta potencia tienen.",
+        "hidro": "Las hidroeléctricas, grandes y pequeñas, en el mapa y con su potencia.",
+        "solar": "Los parques solares del país, en el mapa y con su potencia.",
+        "termica": "Las centrales térmicas, que queman combustible, en el mapa y con su potencia.",
+        "consumo": "La demanda eléctrica de cada provincia, con la demanda por habitante para comparar.",
+        "distribuidora": "Qué empresa distribuye la electricidad en cada zona del país.",
+        "huella": "Las emisiones de CO₂ de la electricidad que usás.",
+        "datos": "Las tablas completas de demanda, generación y centrales, para descargar."
+      },
+      "faq": [
+        {
+          "q": "¿De dónde viene la luz en Argentina?",
+          "a": "De centrales térmicas sale el {termica} de la electricidad que se genera en el país; de las hidroeléctricas, el {hidro}, y de los parques eólicos, el {eolica}. El resto viene de las tres centrales nucleares, los parques solares y las plantas de biomasa y biogás. Los porcentajes son de los últimos doce meses, hasta {hasta}."
+        },
+        {
+          "q": "¿Cuál es la diferencia entre matriz eléctrica y matriz energética?",
+          "a": "La matriz eléctrica solo cuenta la electricidad, según la fuente que la genera. La matriz energética es más amplia y también mide el gas y los combustibles, que no entran en las cifras de esta página."
+        },
+        {
+          "q": "¿Qué porcentaje de la electricidad es renovable?",
+          "a": "El {renovableLey} de la demanda, si se usa la definición de la Ley 27.191, que no cuenta las represas de más de 50 MW. Con todas las represas incluidas es el {renovableConHidro}."
+        },
+        {
+          "q": "¿Qué provincia consume más electricidad?",
+          "a": "{demandaMayor}, con el {demandaMayorPct} de la demanda nacional de los últimos doce meses. La cifra incluye la industria y los comercios, así que no equivale al consumo de una casa. CAMMESA publica la Ciudad y la provincia de Buenos Aires como un solo dato."
+        },
+        {
+          "q": "¿Argentina importa electricidad?",
+          "a": "Sí. En los últimos doce meses importó {importacion} y exportó {exportacion}. La demanda nacional, más las pérdidas y las exportaciones, se cubre con la generación del país y con esas importaciones."
+        },
+        {
+          "q": "¿Por qué no hay datos de Tierra del Fuego?",
+          "a": "Su red eléctrica no está conectada a la nacional, y CAMMESA publica solo lo que pasa por esa red. El mapa la muestra en gris y las cifras por provincia no la incluyen."
+        }
+      ],
+      "methodology": {
+        "sources": "CAMMESA, archivos mensuales de demanda, generación, balance y potencia instalada; Secretaría de Energía, registro de centrales de generación; INDEC, población del Censo 2022.",
+        "period": "Los últimos doce meses van de {periodo}. Las series mensuales empiezan en enero de 2023 y llegan a {hasta}. Los archivos se leyeron el {importado}.",
+        "coverage": "Las provincias conectadas a la red nacional, con la Ciudad y la provincia de Buenos Aires publicadas juntas. Tierra del Fuego no tiene datos porque su red no está conectada.",
+        "metrics": "La potencia (MW) es lo que una central puede entregar a pleno; la generación (GWh, TWh), lo que entregó. Las baterías no se cuentan, porque devuelven energía que tomaron de la red. La demanda por habitante divide todo lo que usa una provincia, con industria y comercios, por su población: no es el consumo de un hogar.",
+        "limitations": "El mapa ubica {centrales} centrales; {sinPotencia} no tienen potencia informada. Otras {sinUbicacion} que cuenta CAMMESA ({sinUbicacionMw}) no figuran en el registro y faltan en el mapa, aunque su generación está en los totales. En Yacyretá y Salto Grande la potencia es solo la parte argentina. CAMMESA corrige meses ya publicados, así que una cifra puede cambiar en la próxima actualización."
+      },
+      "ctaTitle": "Tu consumo de luz, mes a mes",
+      "ctaBody": "Subí las boletas de luz en PDF y Factura guarda el consumo en kWh y el gasto de cada mes. Así ves cuánta electricidad usa tu casa y cuánto te cuesta.",
+      "ctaButton": "Subí una boleta"
+    }
   }
 }

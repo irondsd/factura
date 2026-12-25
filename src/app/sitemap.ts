@@ -5,6 +5,7 @@ import {
   nonEmptyCategories,
   publishedGuides,
 } from "@/content-system/repository/guias";
+import { ATLAS_FETCHED } from "@/content/energia/atlas";
 import { SECTIONS } from "@/content/sections";
 import { nonEmptyContentCategories } from "@/content-system/repository/categories";
 import { nonEmptyContentLocations } from "@/content-system/repository/locations";
@@ -194,12 +195,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
               nonEmptyContentCategories(section.id),
             ]);
             return [
-              {
-                url: sectionIndexUrl(section.id),
-                lastModified: newestDate(pages.map((p) => p.meta.updated)),
-                changeFrequency: "monthly" as const,
-                priority: 0.8,
-              },
+              section.id === "energia"
+                ? // The one section whose front page is a page and not a list:
+                  // it exists in both languages, and it changes when its data
+                  // is imported, not when an article under it is edited.
+                  {
+                    url: sectionIndexUrl(section.id),
+                    lastModified: isoDate(ATLAS_FETCHED),
+                    changeFrequency: "monthly" as const,
+                    priority: 0.8,
+                    alternates: {
+                      languages: {
+                        "es-AR": localeUrl("/energia", "es"),
+                        en: localeUrl("/energia", "en"),
+                        "x-default": localeUrl("/energia", "es"),
+                      },
+                    },
+                  }
+                : {
+                    url: sectionIndexUrl(section.id),
+                    lastModified: newestDate(pages.map((p) => p.meta.updated)),
+                    changeFrequency: "monthly" as const,
+                    priority: 0.8,
+                  },
               ...categories.map((category) => {
                 const inCategory = pages.filter((page) =>
                   page.meta.categoryKeys.includes(category.key),

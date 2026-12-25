@@ -124,5 +124,7 @@ function plural(section: ContentSection): string {
         ? "estadísticas"
         : section === "proveedores"
           ? "proveedores"
-          : "investigaciones";
+          : section === "energia"
+            ? "páginas del atlas de energía"
+            : "investigaciones";
 }

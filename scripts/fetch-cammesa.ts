@@ -1,0 +1,194 @@
+#!/usr/bin/env bun
+/**
+ * Rebuilds the monthly data behind the energy atlas (/energia):
+ *
+ *   src/content/energia/data/cammesa.json            demand, generation, trade
+ *   src/content/energia/data/cammesa-centrales.json  capacity and output by plant
+ *
+ * Run: `bun scripts/fetch-cammesa.ts`   (or `bun run data:energia`)
+ *      `--dry-run`       parse, check and report without writing
+ *      `--revision`      accept files that end on a month already imported
+ *      `--raw-dir=PATH`  parse archived `${slug}.xlsx` files, no network
+ *
+ * Monthly. CAMMESA closes a month within the first weeks of the next one and
+ * replaces the files in place, revising earlier months as it goes, so every run
+ * rebuilds the whole series instead of appending to it. Run it, read the
+ * summary, commit the diff.
+ *
+ * ── When it refuses ───────────────────────────────────────────────────────
+ * It writes nothing and exits non-zero when: no new month has appeared; the
+ * files end on different months; a month is missing; a province or technology
+ * has a name we have never seen; or any month's provinces do not add up to the
+ * total CAMMESA prints in the same file (`scripts/lib/cammesa.ts`).
+ *
+ * ── Why not datos.energia.gob.ar ──────────────────────────────────────────
+ * The open-data portal carries CSV copies of these series stamped with a recent
+ * date, whose rows stop in February 2020. The spreadsheets on CAMMESA's own
+ * site are the live ones.
+ */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { assertNewer, buildCapacity, buildSeries, totals } from "./lib/cammesa";
+import { readSheet } from "./lib/xlsx";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const DATA = path.join(here, "../src/content/energia/data");
+const OUT = path.join(DATA, "cammesa.json");
+const OUT_PLANTS = path.join(DATA, "cammesa-centrales.json");
+
+const SOURCE_PAGE =
+  "https://cammesaweb.cammesa.com/estadistica-informe-sintesis-mem/";
+
+/** Download-manager ids, read off the page above. The id is what the server
+ * answers to; the slug is there so the URL says what it is. */
+const FILES = {
+  "demanda-mensual": 41426,
+  "generacion-local-mensual": 41434,
+  "balance-mensual": 41410,
+  "potencia-instalada": 41444,
+} as const;
+
+const args = process.argv.slice(2);
+const dryRun = args.includes("--dry-run");
+const revision = args.includes("--revision");
+const rawDir = args
+  .find((a) => a.startsWith("--raw-dir="))
+  ?.slice("--raw-dir=".length);
+
+async function load(slug: keyof typeof FILES): Promise<Buffer> {
+  if (rawDir) return readFileSync(path.join(rawDir, `${slug}.xlsx`));
+  const url = `https://cammesaweb.cammesa.com/download/${slug}/?wpdmdl=${FILES[slug]}`;
+  // The server answers a bare client with a 403 page.
+  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+  if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function main(): Promise<void> {
+  const [demand, generation, balance, capacity] = await Promise.all([
+    load("demanda-mensual"),
+    load("generacion-local-mensual"),
+    load("balance-mensual"),
+    load("potencia-instalada"),
+  ]);
+
+  const generationGrid = readSheet(generation);
+  const series = buildSeries(readSheet(demand), generationGrid);
+  const { months } = series;
+  const last = months[months.length - 1];
+
+  const stored = existsSync(OUT)
+    ? (JSON.parse(readFileSync(OUT, "utf8")) as { months: string[] }).months.at(
+        -1,
+      )
+    : null;
+  if (!revision) assertNewer(stored ?? null, last);
+
+  const power = buildCapacity(readSheet(capacity));
+  if (power.period !== last) {
+    throw new Error(`capacity is of ${power.period}, the series end ${last}`);
+  }
+
+  // GWh in this one file, MWh in the rest.
+  const grid = readSheet(balance);
+  const trade = (label: string) => {
+    const row = totals(grid, label, 1);
+    return months.map((period) => {
+      const gwh = row.get(period);
+      if (gwh === undefined) throw new Error(`balance: no ${label} ${period}`);
+      return Math.round(gwh * 1000);
+    });
+  };
+
+  // What Ley 27.191 counts as renewable: wind, solar, bio and hydro up to 50 MW.
+  // Our six sources fold the small dams into the large, so this one line is
+  // taken as CAMMESA prints it.
+  const official = totals(generationGrid, "Renovable");
+  const renovableLey = months.map((period) =>
+    Math.round(official.get(period) as number),
+  );
+
+  const fetched = new Date().toISOString().slice(0, 10);
+  const common = {
+    source: "CAMMESA — Estadísticas del Informe Síntesis del MEM",
+    sourceUrl: SOURCE_PAGE,
+    generatedBy: "scripts/fetch-cammesa.ts",
+    fetched,
+  };
+  const { porCentral, ...rest } = series;
+  // One line per series: a monthly refresh then reads as one line changed per
+  // series rather than as three thousand appended numbers.
+  const body = JSON.stringify(
+    {
+      id: "cammesa",
+      ...common,
+      unit: "MWh",
+      ...rest,
+      renovableLey,
+      intercambio: {
+        importacion: trade("Importacion"),
+        exportacion: trade("Exportacion"),
+      },
+      potencia: power.potencia,
+    },
+    null,
+    2,
+  ).replace(
+    /\[\s+([^\]]*?)\s+\]/g,
+    (_, inner: string) => `[${inner.replace(/\s+/g, " ")}]`,
+  );
+
+  const codes = [
+    ...new Set([...Object.keys(power.centrales), ...Object.keys(porCentral)]),
+  ].sort();
+  const plants = {
+    id: "cammesa-centrales",
+    ...common,
+    period: last,
+    centrales: Object.fromEntries(
+      codes.map((code) => [
+        code,
+        {
+          ...(power.centrales[code] ?? {}),
+          ...(porCentral[code] === undefined
+            ? {}
+            : { mwh12: Math.round(porCentral[code]) }),
+        },
+      ]),
+    ),
+  };
+
+  const total = (values: number[]) =>
+    values.slice(-12).reduce((s, v) => s + v, 0) / 1e6;
+  const generated = Object.values(series.provincias).reduce(
+    (s, p) =>
+      s +
+      Object.values(p.generacion).reduce((t, values) => t + total(values), 0),
+    0,
+  );
+  console.log(
+    [
+      `months      ${months[0]} … ${last} (${months.length}), stored until ${stored ?? "—"}`,
+      `demand      ${Object.values(series.demanda)
+        .reduce((s, v) => s + total(v), 0)
+        .toFixed(2)} TWh in the last twelve`,
+      `generation  ${generated.toFixed(2)} TWh`,
+      `capacity    ${Object.values(power.potencia)
+        .reduce((s, v) => s + v, 0)
+        .toFixed(0)} MW in ${Object.keys(power.centrales).length} plants`,
+      `provinces   ${Object.keys(series.provincias).length}, every month within tolerance of CAMMESA's totals`,
+    ].join("\n"),
+  );
+  if (dryRun) return;
+  writeFileSync(OUT, `${body}\n`);
+  writeFileSync(
+    OUT_PLANTS,
+    `${JSON.stringify(plants, null, 2).replace(/\{\s+("(?:mw|mwh12)[^{}]*?)\s+\}/g, (_, inner: string) => `{ ${inner.replace(/\s*\n\s*/g, " ")} }`)}\n`,
+  );
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});

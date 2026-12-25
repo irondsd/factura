@@ -50,7 +50,7 @@ const RENDERERS: { file: string; sections: readonly ContentSection[] }[] = [
   },
   {
     file: "src/components/section/SectionArticle.tsx",
-    sections: ["estadisticas", "investigaciones"],
+    sections: ["estadisticas", "investigaciones", "energia"],
   },
   {
     // The private preview promises to be the public page. A component it fails

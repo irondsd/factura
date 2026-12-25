@@ -2,7 +2,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { siteUrl } from "@/config/urls";
 import { UNPUBLISHED_ROBOTS } from "@/content-system/repository/visibility";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, type SeoOptions } from "@/lib/seo";
 import type { Locale } from "./config";
 import type { ContentSection } from "@/content-system/types";
 
@@ -26,12 +26,13 @@ export function pageMetadata({
   locale,
   title,
   description,
+  ...rest
 }: {
   path: string;
   locale: Locale;
   title: string;
   description: string;
-}): Metadata {
+} & Pick<SeoOptions, "titleAbsolute" | "images">): Metadata {
   const esUrl = localeUrl(path, "es");
   const enUrl = localeUrl(path, "en");
   return buildMetadata({
@@ -41,6 +42,7 @@ export function pageMetadata({
     description,
     languages: { "es-AR": esUrl, en: enUrl, "x-default": esUrl },
     alternateLocale: locale === "en" ? "es" : "en",
+    ...rest,
   });
 }
 

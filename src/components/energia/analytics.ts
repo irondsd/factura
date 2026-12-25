@@ -1,0 +1,38 @@
+"use client";
+
+import posthog from "posthog-js";
+import type { Capa } from "@/content/energia/atlas";
+import type { Fuente } from "@/content/energia/fuentes";
+import type { ProvinciaId } from "@/content/energia/provincias";
+
+// What readers do with the atlas, in one place. Every value is one of ours — a
+// province, a source, a plant, a page — and nothing here describes the reader.
+
+export const trackProvincia = (
+  provincia: ProvinciaId,
+  via: "map" | "select" | "table",
+) => posthog.capture("atlas_province_selected", { province: provincia, via });
+
+export const trackCapa = (capa: Capa) =>
+  posthog.capture("atlas_layer_changed", { control: "layer", value: capa });
+
+export const trackFuente = (fuente: Fuente | "todas" | "ninguna") =>
+  posthog.capture("atlas_layer_changed", { control: "source", value: fuente });
+
+export const trackCentral = (
+  central: { id: string; fuente: Fuente },
+  via: "map" | "list",
+) =>
+  posthog.capture("atlas_plant_opened", {
+    plant: central.id,
+    source: central.fuente,
+    via,
+  });
+
+export const trackPlay = () => posthog.capture("atlas_timeline_played");
+
+export const trackEnlace = (destino: string, lugar: string) =>
+  posthog.capture("atlas_page_link_clicked", {
+    destination: destino,
+    placement: lugar,
+  });

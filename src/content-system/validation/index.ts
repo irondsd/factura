@@ -170,4 +170,5 @@ export const VALIDATED_SECTIONS: readonly ContentSection[] = [
   "estadisticas",
   "investigaciones",
   "proveedores",
+  "energia",
 ];
