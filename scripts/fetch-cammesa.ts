@@ -4,22 +4,26 @@
  *
  *   src/content/energia/data/cammesa.json            demand, generation, trade
  *   src/content/energia/data/cammesa-centrales.json  capacity and output by plant
+ *   src/content/energia/data/cammesa-emision.json    CO₂ per kWh, and by fuel
  *
  * Run: `bun scripts/fetch-cammesa.ts`   (or `bun run data:energia`)
  *      `--dry-run`       parse, check and report without writing
  *      `--revision`      accept files that end on a month already imported
  *      `--raw-dir=PATH`  parse archived `${slug}.xlsx` files, no network
  *
- * Monthly. CAMMESA closes a month within the first weeks of the next one and
- * replaces the files in place, revising earlier months as it goes, so every run
- * rebuilds the whole series instead of appending to it. Run it, read the
- * summary, commit the diff.
+ * Monthly, or whenever: CAMMESA closes a month within the first weeks of the
+ * next one and replaces the files in place, revising earlier months as it goes,
+ * so every run rebuilds the whole series instead of appending to it. Skipping
+ * two or three months loses nothing; the next run brings them all. Run it, read
+ * the summary, commit the diff.
  *
  * ── When it refuses ───────────────────────────────────────────────────────
  * It writes nothing and exits non-zero when: no new month has appeared; the
- * files end on different months; a month is missing; a province or technology
- * has a name we have never seen; or any month's provinces do not add up to the
- * total CAMMESA prints in the same file (`scripts/lib/cammesa.ts`).
+ * files end on different months, or start later than what is already stored; a
+ * month is missing; a province or technology has a name we have never seen; any
+ * month's provinces do not add up to the total CAMMESA prints in the same file;
+ * or a month's emission factor is not its fuels' CO₂ over what the grid
+ * delivered (`scripts/lib/cammesa.ts`).
  *
  * ── Why not datos.energia.gob.ar ──────────────────────────────────────────
  * The open-data portal carries CSV copies of these series stamped with a recent
@@ -29,13 +33,21 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertNewer, buildCapacity, buildSeries, totals } from "./lib/cammesa";
+import {
+  assertKeepsHistory,
+  assertNewer,
+  buildCapacity,
+  buildEmissions,
+  buildSeries,
+  totals,
+} from "./lib/cammesa";
 import { readSheet } from "./lib/xlsx";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "../src/content/energia/data");
 const OUT = path.join(DATA, "cammesa.json");
 const OUT_PLANTS = path.join(DATA, "cammesa-centrales.json");
+const OUT_EMISSIONS = path.join(DATA, "cammesa-emision.json");
 
 const SOURCE_PAGE =
   "https://cammesaweb.cammesa.com/estadistica-informe-sintesis-mem/";
@@ -47,6 +59,7 @@ const FILES = {
   "generacion-local-mensual": 41434,
   "balance-mensual": 41410,
   "potencia-instalada": 41444,
+  "factor-de-emision": 41432,
 } as const;
 
 const args = process.argv.slice(2);
@@ -66,11 +79,12 @@ async function load(slug: keyof typeof FILES): Promise<Buffer> {
 }
 
 async function main(): Promise<void> {
-  const [demand, generation, balance, capacity] = await Promise.all([
+  const [demand, generation, balance, capacity, emission] = await Promise.all([
     load("demanda-mensual"),
     load("generacion-local-mensual"),
     load("balance-mensual"),
     load("potencia-instalada"),
+    load("factor-de-emision"),
   ]);
 
   const generationGrid = readSheet(generation);
@@ -78,17 +92,19 @@ async function main(): Promise<void> {
   const { months } = series;
   const last = months[months.length - 1];
 
-  const stored = existsSync(OUT)
-    ? (JSON.parse(readFileSync(OUT, "utf8")) as { months: string[] }).months.at(
-        -1,
-      )
-    : null;
+  const storedMonths = existsSync(OUT)
+    ? (JSON.parse(readFileSync(OUT, "utf8")) as { months: string[] }).months
+    : [];
+  const stored = storedMonths.at(-1);
   if (!revision) assertNewer(stored ?? null, last);
+  assertKeepsHistory(storedMonths[0] ?? null, months[0]);
 
   const power = buildCapacity(readSheet(capacity));
   if (power.period !== last) {
     throw new Error(`capacity is of ${power.period}, the series end ${last}`);
   }
+
+  const emissions = buildEmissions(readSheet(emission), months);
 
   // GWh in this one file, MWh in the rest.
   const grid = readSheet(balance);
@@ -119,24 +135,47 @@ async function main(): Promise<void> {
   const { porCentral, ...rest } = series;
   // One line per series: a monthly refresh then reads as one line changed per
   // series rather than as three thousand appended numbers.
-  const body = JSON.stringify(
+  const compact = (value: unknown) =>
+    JSON.stringify(value, null, 2).replace(
+      /\[\s+([^\]]*?)\s+\]/g,
+      (_, inner: string) => `[${inner.replace(/\s+/g, " ")}]`,
+    );
+  const body = compact({
+    id: "cammesa",
+    ...common,
+    unit: "MWh",
+    ...rest,
+    renovableLey,
+    intercambio: {
+      importacion: trade("Importacion"),
+      exportacion: trade("Exportacion"),
+    },
+    potencia: power.potencia,
+  });
+  // One line per month here, and one object: three new months are three new
+  // lines, and a person can read, check or add one without counting positions.
+  const emissionBody = JSON.stringify(
     {
-      id: "cammesa",
+      id: "cammesa-emision",
       ...common,
-      unit: "MWh",
-      ...rest,
-      renovableLey,
-      intercambio: {
-        importacion: trade("Importacion"),
-        exportacion: trade("Exportacion"),
-      },
-      potencia: power.potencia,
+      unit: "factor: g CO₂/kWh; oferta, mwh: MWh; tco2: t CO₂",
+      meses: months.map((mes, i) => ({
+        mes,
+        factor: emissions.factor[i],
+        oferta: emissions.oferta[i],
+        ...Object.fromEntries(
+          Object.entries(emissions.combustibles).map(([id, c]) => [
+            id,
+            { mwh: c.mwh[i], tco2: c.tco2[i] },
+          ]),
+        ),
+      })),
     },
     null,
     2,
   ).replace(
-    /\[\s+([^\]]*?)\s+\]/g,
-    (_, inner: string) => `[${inner.replace(/\s+/g, " ")}]`,
+    /^ {4}\{[\s\S]*?^ {4}\}/gm,
+    (month) => `    ${month.trim().replace(/\s*\n\s*/g, " ")}`,
   );
 
   const codes = [
@@ -177,11 +216,13 @@ async function main(): Promise<void> {
       `capacity    ${Object.values(power.potencia)
         .reduce((s, v) => s + v, 0)
         .toFixed(0)} MW in ${Object.keys(power.centrales).length} plants`,
+      `emission    ${emissions.factor.at(-1)} g CO₂/kWh in ${last}`,
       `provinces   ${Object.keys(series.provincias).length}, every month within tolerance of CAMMESA's totals`,
     ].join("\n"),
   );
   if (dryRun) return;
   writeFileSync(OUT, `${body}\n`);
+  writeFileSync(OUT_EMISSIONS, `${emissionBody}\n`);
   writeFileSync(
     OUT_PLANTS,
     `${JSON.stringify(plants, null, 2).replace(/\{\s+("(?:mw|mwh12)[^{}]*?)\s+\}/g, (_, inner: string) => `{ ${inner.replace(/\s*\n\s*/g, " ")} }`)}\n`,

@@ -31,6 +31,13 @@ export const trackCentral = (
 
 export const trackPlay = () => posthog.capture("atlas_timeline_played");
 
+/** The CO₂ calculator: which control was used and to what of ours. Never the
+ * kWh: that is the reader's bill. */
+export const trackHuella = (
+  control: "month" | "covers" | "window" | "cta",
+  value: string,
+) => posthog.capture("atlas_carbon_calculator_used", { control, value });
+
 export const trackEnlace = (destino: string, lugar: string) =>
   posthog.capture("atlas_page_link_clicked", {
     destination: destino,

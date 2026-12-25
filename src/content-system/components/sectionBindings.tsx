@@ -2,6 +2,14 @@ import type { ComponentType } from "react";
 import { ClosingCta } from "@/components/guides/cta";
 import { PaginaRelacionada } from "@/components/section/PaginaRelacionada";
 import { AtlasMapa } from "@/components/energia/AtlasMapa";
+import { HuellaCalculadora } from "@/components/energia/HuellaCalculadora";
+import { HuellaFactor } from "@/components/energia/HuellaFactor";
+import {
+  HuellaDoceMeses,
+  HuellaFactorOficial,
+  HuellaMensual,
+  HuellaOrigen,
+} from "@/components/energia/HuellaTablas";
 import { AblCalculadora } from "@/components/estadisticas/AblCalculadora";
 import { AblCoeficienteMapa } from "@/components/estadisticas/AblCoeficienteMapa";
 import { AblCoeficientesTabla } from "@/components/estadisticas/AblCoeficientesTabla";
@@ -118,6 +126,12 @@ export const SECTION_COMPONENT_BINDINGS = {
   EscriturasHistoria,
   EscriturasMonto,
   EscriturasResumen,
+  HuellaCalculadora,
+  HuellaDoceMeses,
+  HuellaFactor,
+  HuellaFactorOficial,
+  HuellaMensual,
+  HuellaOrigen,
   IpcViviendaChart,
   MultiploRegiones,
   OfertaAlquilerCabaMapa,

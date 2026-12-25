@@ -47,9 +47,10 @@ export const COMPONENT_SAMPLES = Object.fromEntries(
 ) as Record<ContentComponentName, string>;
 
 /** Components that reach the database when they render, so a test without one
- * has to bind something in their place. Only `PaginaRelacionada`: it takes an
- * href and resolves the target page's own title and summary through the
- * section registry, which is a query. */
+ * has to bind something in their place. Both ask the section registry, which is
+ * a query: `PaginaRelacionada` for the title and summary of the page its href
+ * names, `HuellaOrigen` for which atlas pages are published and can be linked. */
 export const DATABASE_BACKED_COMPONENTS: readonly ContentComponentName[] = [
+  "HuellaOrigen",
   "PaginaRelacionada",
 ];
