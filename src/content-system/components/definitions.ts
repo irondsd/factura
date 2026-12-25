@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FUENTES } from "@/content/energia/fuentes";
 import { chartIdSchema } from "../metadata/guias";
 import type { ContentSection } from "../types";
 import { SECTION_COMPONENT_NAMES } from "./sectionDefinitions";
@@ -97,10 +98,20 @@ const noProps = z.object({}).strict();
  * it is in. Any attribute written on one of these is a mistake. */
 const CONTEXT_BOUND = noProps;
 
-const DATA_SECTIONS = [
+/** The sections the statistics and research figures below belong to. */
+const FIGURE_SECTIONS = [
   "estadisticas",
   "investigaciones",
 ] as const satisfies readonly ContentSection[];
+
+/** Every section whose pages publish a dataset, and so carry its furniture. The
+ * atlas is one of them but draws its own figures: a map of rents by barrio has
+ * no business in its component picker. */
+const DATA_SECTIONS = [
+  ...FIGURE_SECTIONS,
+  "energia",
+] as const satisfies readonly ContentSection[];
+
 /** One statistics or research figure: a leaf the author writes bare, bound to
  * its own dataset and to the one page it belongs on.
  *
@@ -116,7 +127,7 @@ const dataFigure = (
   label: string,
   description: string,
 ): ContentComponentDefinition => ({
-  sections: DATA_SECTIONS,
+  sections: FIGURE_SECTIONS,
   kind: "leaf",
   props: noProps,
   description,
@@ -131,7 +142,11 @@ const dataFigure = (
  * generated version gave for free, kept now that the entries are written out. */
 type DataFigureName = Exclude<
   (typeof SECTION_COMPONENT_NAMES)[number],
-  "ClosingCta" | "PaginaRelacionada" | "IpcViviendaChart" | "ResumenRegion"
+  | "AtlasMapa"
+  | "ClosingCta"
+  | "PaginaRelacionada"
+  | "IpcViviendaChart"
+  | "ResumenRegion"
 >;
 
 const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
@@ -505,6 +520,7 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
       "noticias",
       "estadisticas",
       "investigaciones",
+      "energia",
     ],
     kind: "container",
     props: z
@@ -667,6 +683,7 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
       "noticias",
       "estadisticas",
       "investigaciones",
+      "energia",
     ],
     kind: "leaf",
     props: CONTEXT_BOUND,
@@ -694,6 +711,7 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
       "noticias",
       "estadisticas",
       "investigaciones",
+      "energia",
     ],
     kind: "container",
     props: noProps,
@@ -724,6 +742,7 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
       "noticias",
       "estadisticas",
       "investigaciones",
+      "energia",
     ],
     kind: "container",
     children: { only: "image", min: 2, max: 6 },
@@ -881,19 +900,23 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
     sections: ["guias", "proveedores", ...DATA_SECTIONS],
     kind: "container",
     props: z
-      .object({ href: z.string().regex(/^\/(estadisticas|investigaciones)\//) })
+      .object({
+        href: z.string().regex(/^\/(estadisticas|investigaciones|energia)\//),
+      })
       .strict(),
-    description: "A related statistics or research page card.",
+    description: "A related statistics, research or energy-atlas page card.",
     authoring: {
       label: "Página relacionada",
       group: "article-structure",
       rank: 70,
       propertyDescriptions: {
-        href: "Ruta de una página de estadísticas o investigación.",
+        href: "Ruta de una página de estadísticas, investigación o energía.",
       },
       propertyPlaceholders: { href: "/estadisticas/ruta" },
       childPlaceholder: "Una frase que explique por qué seguir leyendo.",
-      notes: ["La ruta debe comenzar con /estadisticas/ o /investigaciones/."],
+      notes: [
+        "La ruta debe comenzar con /estadisticas/, /investigaciones/ o /energia/.",
+      ],
     },
   },
   IpcViviendaChart: {
@@ -947,6 +970,26 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
       propertyDescriptions: {
         region: "Región del INDEC que resume la tarjeta.",
       },
+    },
+  },
+  // ── energia ───────────────────────────────────────────────────────────────
+  AtlasMapa: {
+    sections: ["energia"],
+    kind: "leaf",
+    props: z.object({ fuente: z.enum(FUENTES).optional() }).strict(),
+    description:
+      "The energy atlas map: provinces shaded by monthly demand, generation or the ratio between them, every power plant as a dot sized by capacity, a month slider and the profile of the selected province. `fuente` opens it on one source of generation; without it every plant is shown. The reader can change both. It carries its own source line.",
+    authoring: {
+      label: "Mapa del atlas de energía",
+      group: "maps",
+      rank: 10,
+      propertyDescriptions: {
+        fuente: "Fuente de generación con la que se abre el mapa.",
+      },
+      notes: [
+        "Una sola vez por página: es el mismo mapa de la portada del atlas.",
+        "Los datos se actualizan con el código, no desde el CMS.",
+      ],
     },
   },
   ...DATA_LEAF_COMPONENTS,

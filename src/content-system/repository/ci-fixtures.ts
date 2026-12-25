@@ -126,6 +126,23 @@ export const CI_CONTENT_CATEGORIES: readonly ContentCategory[] = [
     createdAt: DATE,
     updatedAt: DATE,
   },
+  {
+    id: "00000000-0000-4000-8000-000000000016",
+    section: "energia",
+    key: "ci-ejemplo",
+    slug: "ci-ejemplo",
+    label: "Ejemplo CI",
+    title: "Categoría del atlas de energía para CI",
+    description:
+      "Categoría determinista del atlas de energía usada para comprobar las superficies de categorías durante el build.",
+    sortOrder: 0,
+    lockVersion: 1,
+    createdBy: null,
+    updatedBy: null,
+    retiredAt: null,
+    createdAt: DATE,
+    updatedAt: DATE,
+  },
 ];
 
 export const CI_CONTENT_FIXTURES: readonly ContentDocument[] = [
@@ -393,6 +410,45 @@ export const CI_CONTENT_FIXTURES: readonly ContentDocument[] = [
     updatedBy: null,
     lockVersion: 1,
   },
+  {
+    id: "00000000-0000-4000-8000-000000000006",
+    section: "energia",
+    slug: "centrales-nucleares",
+    status: "published",
+    body: '## Una página del atlas de CI\n\nEsta página mínima comprueba que una página del atlas compila, dibuja el mapa y se renderiza durante el build.\n\n<AtlasMapa fuente="nuclear" />\n\n<Fuentes />\n',
+    title: "Página del atlas de prueba para CI",
+    titleTag: null,
+    description:
+      "Página mínima de prueba que verifica el renderizado de una página del atlas de energía durante el build de integración continua.",
+    summary:
+      "Una página mínima del atlas usada exclusivamente por el build de CI.",
+    cta: "Seguí tu consumo de luz con Factura.",
+    canonicalSlug: null,
+    parentId: null,
+    sortOrder: 0,
+    crumb: "Atlas CI",
+    metadata: {
+      keywords: ["energía", "prueba", "ci"],
+      categories: ["ci-ejemplo"],
+      locations: ["argentina"],
+      ogStat: "CI",
+      sources: [{ label: "Fixture de CI", href: "https://factura.uno" }],
+      dataset: {
+        name: "Dataset de energía de prueba para CI",
+        description: "Un dataset mínimo y determinista para el build.",
+        temporalCoverage: "2026-01",
+        spatialCoverage: "Argentina",
+        variableMeasured: ["valor de prueba"],
+      },
+    },
+    publishedAt: DATE,
+    contentUpdatedAt: DATE,
+    createdAt: DATE,
+    updatedAt: DATE,
+    createdBy: null,
+    updatedBy: null,
+    lockVersion: 1,
+  },
 ];
 
 function withoutBody(document: ContentDocument): ContentSummary {
@@ -472,4 +528,5 @@ export const CI_CONTENT_FIXTURE_PATHS = [
   "/estadisticas/ci-estadistica",
   "/investigaciones/ci-investigaciones",
   "/proveedores/ci-proveedor",
+  "/energia/centrales-nucleares",
 ] as const;

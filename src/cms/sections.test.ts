@@ -29,7 +29,12 @@ describe("the section registry", () => {
     // singular once, which put one name in the URLs and another in the data
     // until it was renamed. A new section is named in the plural from the
     // start so that never has to happen twice.
+    //
+    // `energia` is the exception, and not a slip: it names the subject of an
+    // atlas rather than a kind of article, there is nothing to count, and it
+    // is the word people search.
     for (const section of CMS_SECTIONS) {
+      if (section.id === "energia") continue;
       expect(section.id).toMatch(/s$/);
     }
   });

@@ -57,6 +57,14 @@ export const SECTION_PROFILES = {
     metadataAddons: ["vendor", "provider", "reviews", "financials"],
     maxCategories: 5,
   },
+  // The pages under the energy atlas: figures over CAMMESA and the plant
+  // registry, so they declare their dataset like any other data page.
+  energia: {
+    validation: "data",
+    newPageTemplate: "data",
+    metadataAddons: ["dataset"],
+    maxCategories: 3,
+  },
 } as const satisfies Record<ContentSection, SectionProfile>;
 
 export function sectionProfile(section: ContentSection): SectionProfile {

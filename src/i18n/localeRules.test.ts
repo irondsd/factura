@@ -79,7 +79,7 @@ describe("Spanish is unprefixed", () => {
 });
 
 describe("English pages", () => {
-  it.each(["/en", "/en/faq", "/en/normal", "/en/guiasx"])(
+  it.each(["/en", "/en/faq", "/en/normal", "/en/guiasx", "/en/energia"])(
     "passes %s through to the English page",
     async (path) => {
       const res = await route(path);
@@ -143,6 +143,9 @@ describe("the Spanish-only sections under /en", () => {
     ["/en/contratos", "/contratos"],
     ["/en/recibos/alquiler", "/recibos/alquiler"],
     ["/en/guias/x?y=1", "/guias/x?y=1"],
+    // The atlas: its front page is bilingual, everything under it is not.
+    ["/en/energia/parques-eolicos", "/energia/parques-eolicos"],
+    ["/en/energia/categoria/luz", "/energia/categoria/luz"],
   ])("redirects %s to %s", async (from, to) => {
     const res = await route(from);
     expect(res.status).toBe(307);

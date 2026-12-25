@@ -2,7 +2,8 @@
 
 A private, database-backed publishing console for `factura.uno`, with a separate
 MCP endpoint so agents can do the same work. It is in production: `/guias`,
-`/noticias`, `/estadisticas` and `/investigaciones` are served from PostgreSQL, edited at
+`/noticias`, `/estadisticas`, `/investigaciones` and the pages under `/energia`
+are served from PostgreSQL, edited at
 `/cms`, and illustrated from the media library at `/cms/media`. There are no
 `.mdx` sources on disk any more, and no filesystem fallback behind the database.
 

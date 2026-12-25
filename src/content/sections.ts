@@ -39,11 +39,22 @@ export const proveedores = createSection({
   relatedLabel: "Proveedor relacionado",
 });
 
+// The pages under the energy atlas (TASK-61 onwards). Their front page is not a
+// list of articles but the map itself, hand-built and bilingual at
+// `app/(site)/[lang]/energia/page.tsx`; these are its Spanish-only children.
+export const energia = createSection({
+  id: "energia",
+  label: "Atlas de energía",
+  backLabel: "← Volver al mapa del atlas",
+  relatedLabel: "Página relacionada del atlas",
+});
+
 export const SECTIONS: readonly ContentSection[] = [
   noticias,
   estadisticas,
   investigaciones,
   proveedores,
+  energia,
 ];
 
 /** Resolve a section by its id, for the shared routes and the MDX components

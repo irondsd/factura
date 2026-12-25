@@ -15,3 +15,11 @@
 # the same glob so that a new generated dataset dropped in this directory is
 # ignored by default instead of silently reintroducing the problem.
 src/content/estadisticas/data/*.json
+
+# The same, for the energy atlas:
+#
+#   cammesa.json             \  bun run data:energia        scripts/fetch-cammesa.ts
+#   cammesa-centrales.json   /
+#   centrales.json              bun run data:centrales      scripts/fetch-centrales.ts
+#   argentina-geo.json          bun run data:argentina-geo  scripts/build-argentina-geo.ts
+src/content/energia/data/*.json

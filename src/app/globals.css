@@ -106,6 +106,36 @@
      part of this map at all". Flat, unhatched, and darker than every step of
      the ramp, so it reads as a hole rather than as an extreme value. */
   --choro-backdrop: #b3aa99;
+
+  /* The energy atlas (/energia). Six sources as a categorical set, checked as
+     one against --card for the common forms of colour blindness; solar is the
+     one below 3:1, so it is never the only thing saying "solar" — every use
+     has the word or the table beside it. Fixed per source: a filter never
+     repaints the ones that stay. */
+  --energia-termica: #b5432a;
+  --energia-hidro: #2b6cb0;
+  --energia-eolica: #2a9d8f;
+  --energia-nuclear: #7b4bab;
+  --energia-solar: #d99a00;
+  --energia-bio: #6b8e23;
+
+  /* What the atlas shades the provinces with. Not the --choro ramp: that one
+     is orange, and thermal and solar plants are drawn on top of it. This is
+     the same idea in a colour none of the sources has. */
+  --energia-seq-1: #f3eddd;
+  --energia-seq-2: #e4d9c2;
+  --energia-seq-3: #cfc1a5;
+  --energia-seq-4: #b2a287;
+  --energia-seq-5: #8f8069;
+  --energia-seq-6: #665a48;
+  /* Generation against demand: diverging, neutral at parity. */
+  --energia-div-1: #b8693a;
+  --energia-div-2: #d49a6d;
+  --energia-div-3: #ebcfb1;
+  --energia-div-4: #efe9db;
+  --energia-div-5: #c3d7d8;
+  --energia-div-6: #86adb3;
+  --energia-div-7: #467a85;
 }
 
 /* Background utilities for vendor swatches/dots — apply by name, no inline

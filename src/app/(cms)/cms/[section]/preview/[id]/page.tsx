@@ -8,7 +8,7 @@ import { Faq } from "@/components/article/Faq";
 import { Fuentes } from "@/components/section/Fuentes";
 import { Metodologia } from "@/components/section/Metodologia";
 import { SectionList } from "@/components/section/SectionList";
-import { estadisticas, investigaciones } from "@/content/sections";
+import { energia, estadisticas, investigaciones } from "@/content/sections";
 import { dataLicense, licenseName } from "@/config/urls";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -143,7 +143,9 @@ export default async function CmsPreviewPage({ params, searchParams }: Props) {
       ? estadisticas
       : page.section === "investigaciones"
         ? investigaciones
-        : null;
+        : page.section === "energia"
+          ? energia
+          : null;
   const children = publicSection
     ? await publicSection.children(page.slug.split("/"))
     : [];

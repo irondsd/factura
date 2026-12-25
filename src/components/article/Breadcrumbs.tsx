@@ -8,7 +8,8 @@ import { breadcrumbLd } from "@/i18n/structuredData";
 // the markup to describe a trail the user can actually see, so keeping one
 // source here means the two can never drift.
 //
-// Spanish-only, like the rest of /guias — labels are inline, no dictionary.
+// Spanish by default, like the sections it was made for; a bilingual page passes
+// its own `label`.
 
 export type Crumb = {
   name: string;
@@ -23,8 +24,11 @@ const absolute = (href: string) =>
 export function Breadcrumbs({
   items,
   className,
+  label = "Ruta de navegación",
 }: {
   items: Crumb[];
+  /** The trail's spoken name, for the few pages that also exist in English. */
+  label?: string;
   className?: string;
 }) {
   return (
@@ -35,7 +39,7 @@ export function Breadcrumbs({
         )}
       />
 
-      <nav aria-label="Ruta de navegación" className={className}>
+      <nav aria-label={label} className={className}>
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 list-none p-0 m-0 font-mono text-micro uppercase tracking-label-wide text-muted">
           {items.map((item, i) => {
             const isLast = i === items.length - 1;

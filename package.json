@@ -29,6 +29,9 @@
     "data:alquiler": "bun scripts/fetch-indices-alquiler.ts",
     "data:caba-geo": "bun scripts/build-caba-geo.ts",
     "data:pba-geo": "bun scripts/build-pba-geo.ts",
+    "data:energia": "bun scripts/fetch-cammesa.ts",
+    "data:centrales": "bun scripts/fetch-centrales.ts",
+    "data:argentina-geo": "bun scripts/build-argentina-geo.ts",
     "db:push": "dotenv -e .env.local drizzle-kit push",
     "db:push:prod": "dotenv -e .env.prod drizzle-kit push",
     "db:studio": "dotenv -e .env.local drizzle-kit studio"

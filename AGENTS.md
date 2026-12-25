@@ -92,9 +92,9 @@ Don't let Spanish content to confuse you to respond in Spanish to a question ask
 
 # Writing articles
 
-Public content for `/guias`, `/noticias`, `/estadisticas` and
-`/investigaciones` lives in PostgreSQL, not in `src/content/**`. Editing an
-`.mdx` file there changes nothing a reader sees. Articles are written through
+Public content for `/guias`, `/noticias`, `/estadisticas`, `/investigaciones`
+and the pages under `/energia` lives in PostgreSQL, not in `src/content/**`.
+Editing an `.mdx` file there changes nothing a reader sees. Articles are written through
 the `factura-cms` MCP server, or by hand at `/cms`.
 
 **`src/content/AUTHORING.md` is the spec, and reading it is a standing

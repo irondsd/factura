@@ -13,7 +13,14 @@ import { cn } from "@/lib/cn";
 
 const INITIALLY_OPEN = 5;
 
-export function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({
+  items,
+  title = FAQ_SECTION.text,
+}: {
+  items: { q: string; a: string }[];
+  /** For a page that also exists in English. */
+  title?: string;
+}) {
   if (items.length === 0) return null;
 
   return (
@@ -23,7 +30,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
       id={FAQ_SECTION.id}
       className="my-12 scroll-mt-24 border-t border-line pt-6"
     >
-      <Eyebrow>{FAQ_SECTION.text}</Eyebrow>
+      <Eyebrow>{title}</Eyebrow>
 
       <dl className="mt-5 m-0 border-t border-line">
         {items.map(({ q, a }, index) => (

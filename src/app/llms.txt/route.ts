@@ -59,6 +59,13 @@ const SECTION_LLMS: Record<
     index:
       "Every company Factura has a page for, grouped by the service it leads with.",
   },
+  energia: {
+    heading: "Atlas de la energía",
+    blurb:
+      "An atlas of the Argentine electricity system: monthly demand and generation by province since January 2023, the mix by source, and a map of every power plant with its capacity, built from CAMMESA and the Secretaría de Energía. The front page exists in Spanish and in English (https://factura.uno/en/energia); the pages under it are Spanish-only. Electricity only: it does not cover gas, fuels or the full energy balance.",
+    index:
+      "The map, the generation mix of the last twelve months with its figures as text, and a table of demand and generation by province.",
+  },
 };
 
 // The file is English prose, so the Spanish `estado` values are spelled out for
@@ -90,7 +97,7 @@ const PREAMBLE = `# Factura
 
 > Factura is a bill ledger that turns uploaded PDF bills into spending, utility, and consumption insights for households.
 
-The product and trust pages are available in Spanish (default, at the canonical URLs below) and English (under the /en prefix, e.g. https://factura.uno/en, https://factura.uno/en/docs), with translations linked via hreflang. The editorial sections — Noticias, Guías, Estadísticas, Investigación, Proveedores, Normativa and Ubicaciones — are Spanish-only.
+The product and trust pages are available in Spanish (default, at the canonical URLs below) and English (under the /en prefix, e.g. https://factura.uno/en, https://factura.uno/en/docs), with translations linked via hreflang. The editorial sections — Noticias, Guías, Estadísticas, Investigación, Proveedores, Normativa and Ubicaciones — are Spanish-only. So is the Atlas de la energía, except for its front page.
 
 Factura helps users store, parse, and understand recurring bills such as electricity, gas, water, building expenses, internet, and other home costs.
 

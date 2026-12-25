@@ -42,6 +42,7 @@ export function siteNavLinks(
             { label: t.nav.guides, href: "/guias" },
           ]
         : []),
+      { label: t.nav.energy, href: "/energia" },
     ],
     signIn: { label: t.nav.signIn, href: "/login" },
   };
@@ -106,6 +107,7 @@ export function siteFooterColumns(
               { label: t.nav.research, href: "/investigaciones" },
             ]
           : []),
+        { label: t.nav.energy, href: "/energia" },
         { label: t.nav.glossary, href: "/glosario" },
         ...(es ? [{ label: t.nav.providers, href: "/proveedores" }] : []),
         { label: t.nav.faq, href: "/faq" },
@@ -152,6 +154,7 @@ const NAV_GLYPH: Record<string, string> = {
   "/estadisticas": "%", // rates and variations
   "/investigaciones": "*", // footnote star
   "/guias": "\u00b6", // ¶ prose
+  "/energia": "+", // the other pole
 };
 
 // The marketing nav links, in two dresses:

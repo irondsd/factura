@@ -42,6 +42,7 @@ describe("CI content fixtures", () => {
       estadisticas: "estadisticas",
       investigaciones: "investigaciones",
       proveedores: "proveedores",
+      energia: "energia",
     } as const;
 
     for (const pathname of CI_CONTENT_FIXTURE_PATHS) {

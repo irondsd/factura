@@ -17,7 +17,8 @@ const check = (
     | "noticias"
     | "estadisticas"
     | "investigaciones"
-    | "proveedores" = "guias",
+    | "proveedores"
+    | "energia" = "guias",
 ) => validateGrammar(body, section);
 const codes = (body: string) => check(body).diagnostics.map((d) => d.code);
 
@@ -116,19 +117,34 @@ describe("allowed components", () => {
     it(`accepts <${name}> as guides write it`, () => {
       const result = check(
         `${source}\n`,
-        (
-          [...SECTION_COMPONENT_NAMES, "Fuentes", "Subpaginas"] as string[]
-        ).includes(name)
-          ? "estadisticas"
-          : ["ProviderSummary", "Opiniones", "IndicadoresFinancieros"].includes(
-                name,
-              )
-            ? "proveedores"
-            : "guias",
+        name === "AtlasMapa"
+          ? "energia"
+          : (
+                [
+                  ...SECTION_COMPONENT_NAMES,
+                  "Fuentes",
+                  "Subpaginas",
+                ] as string[]
+              ).includes(name)
+            ? "estadisticas"
+            : [
+                  "ProviderSummary",
+                  "Opiniones",
+                  "IndicadoresFinancieros",
+                ].includes(name)
+              ? "proveedores"
+              : "guias",
       );
       expect(result.diagnostics).toEqual([]);
     });
   }
+
+  it("keeps the atlas map to the atlas, and to sources that exist", () => {
+    const source = '<AtlasMapa fuente="nuclear" />\n';
+    expect(check(source, "energia").diagnostics).toEqual([]);
+    expect(check(source, "estadisticas").ok).toBe(false);
+    expect(check('<AtlasMapa fuente="carbon" />\n', "energia").ok).toBe(false);
+  });
 
   it("keeps <ProviderSummary> to company pages", () => {
     const source = "<ProviderSummary />\n";

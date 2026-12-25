@@ -12,6 +12,7 @@ const SECTIONS = [
   "estadisticas",
   "investigaciones",
   "proveedores",
+  "energia",
 ];
 export function pagePath(raw: string): {
   section: string;

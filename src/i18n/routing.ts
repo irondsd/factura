@@ -42,12 +42,19 @@ export const SPANISH_ONLY_PREFIXES = [
   "/ubicacion",
 ];
 
+// Sections with a bilingual front page over Spanish-only children: `/energia` is
+// the atlas's map, which exists in English, and `/energia/<anything>` is an
+// article from the CMS, which does not. A bare prefix cannot say that, so these
+// are matched one segment deeper.
+export const SPANISH_ONLY_CHILDREN = ["/energia"];
+
 /** Whether a landing pathname belongs to a Spanish-only section. Takes a
  * browser pathname, so it tolerates (and ignores) an `/en` prefix. */
 export function isSpanishOnlyPath(pathname: string): boolean {
   const path = stripEnPrefix(pathname);
-  return SPANISH_ONLY_PREFIXES.some(
-    (p) => path === p || path.startsWith(`${p}/`),
+  return (
+    SPANISH_ONLY_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`)) ||
+    SPANISH_ONLY_CHILDREN.some((p) => path.startsWith(`${p}/`))
   );
 }
 

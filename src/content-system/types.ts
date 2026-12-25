@@ -11,6 +11,7 @@ export const CONTENT_SECTIONS = [
   "estadisticas",
   "investigaciones",
   "proveedores",
+  "energia",
 ] as const;
 
 export type ContentSection = (typeof CONTENT_SECTIONS)[number];

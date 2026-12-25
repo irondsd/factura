@@ -191,6 +191,7 @@ describe("CmsAuthorService", () => {
       patch: { name: "Ana Pérez Beltrán" },
     });
     expect([...expired].sort()).toEqual([
+      "energia",
       "estadisticas",
       "guias",
       "investigaciones",
