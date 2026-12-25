@@ -1959,6 +1959,20 @@
     "dropOverlayHint": "Drop anywhere on the page"
   },
   "atlas": {
+    "cta": {
+      "mix": "Electricity generation by source",
+      "large": {
+        "title": "Where does your electricity come from?",
+        "body": "Map Argentina’s power plants, see how much electricity each province uses, and estimate the CO₂ behind your bill.",
+        "action": "Explore the Energy Atlas"
+      },
+      "medium": {
+        "title": "Does your home use more electricity than average?",
+        "body": "Compare your bill with residential electricity use per person in your province.",
+        "action": "Compare my electricity use",
+        "mapDescription": "The map highlights the five provinces with the highest residential electricity use per person over the past 12 months."
+      }
+    },
     "fuentes": {
       "termica": "Thermal",
       "hidro": "Hydro",

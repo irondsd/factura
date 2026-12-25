@@ -42,7 +42,6 @@ export function siteNavLinks(
             { label: t.nav.guides, href: "/guias" },
           ]
         : []),
-      { label: t.nav.energy, href: "/energia" },
     ],
     signIn: { label: t.nav.signIn, href: "/login" },
   };
@@ -154,7 +153,6 @@ const NAV_GLYPH: Record<string, string> = {
   "/estadisticas": "%", // rates and variations
   "/investigaciones": "*", // footnote star
   "/guias": "\u00b6", // ¶ prose
-  "/energia": "+", // the other pole
 };
 
 // The marketing nav links, in two dresses:

@@ -1,3 +1,5 @@
+import { AtlasCta } from "@/components/energia/AtlasCta";
+import { isElectricityGuide } from "@/content/energia/electricity-guide";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ContentArticle } from "@/components/article/ContentArticle";
@@ -135,6 +137,7 @@ export default async function GuidePage({ params }: Props) {
           Fuentes: () => <Fuentes items={guide.metadata.sources ?? []} />,
         })}
       />
+      {isElectricityGuide(guide) && <AtlasCta placement="guide" />}
     </ContentArticle>
   );
 }

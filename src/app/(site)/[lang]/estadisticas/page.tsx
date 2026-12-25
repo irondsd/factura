@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AtlasCta } from "@/components/energia/AtlasCta";
 import { SectionIndex } from "@/components/section/SectionIndex";
 import { estadisticas } from "@/content/sections";
 import { sectionIndexMetadata } from "@/i18n/metadata";
@@ -49,6 +50,8 @@ export default function EstadisticasIndexPage() {
           </>
         ),
       }}
-    />
+    >
+      <AtlasCta locale="es" placement="statistics" className="mt-10" />
+    </SectionIndex>
   );
 }
