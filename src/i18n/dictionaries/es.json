@@ -1959,6 +1959,20 @@
     "dropOverlayHint": "Soltá donde quieras de la página"
   },
   "atlas": {
+    "cta": {
+      "mix": "Generación eléctrica por fuente",
+      "large": {
+        "title": "¿De dónde viene la luz de tu casa?",
+        "body": "Mirá en el mapa las centrales del país, cuánto consume cada provincia y cuánto CO₂ hay detrás de tu factura.",
+        "action": "Ver el Atlas de energía"
+      },
+      "medium": {
+        "title": "¿Tu casa gasta más luz que el promedio?",
+        "body": "Compará el consumo de tu factura con el consumo residencial por persona en tu provincia.",
+        "action": "Comparar mi consumo",
+        "mapDescription": "El mapa destaca las cinco provincias con mayor consumo residencial por persona en los últimos 12 meses."
+      }
+    },
     "fuentes": {
       "termica": "Térmica",
       "hidro": "Hidroeléctrica",

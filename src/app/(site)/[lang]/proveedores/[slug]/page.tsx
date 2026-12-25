@@ -1,3 +1,4 @@
+import { AtlasCta } from "@/components/energia/AtlasCta";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ContentArticle } from "@/components/article/ContentArticle";
@@ -141,6 +142,9 @@ export default async function ProveedorPage({ params }: Props) {
           Fuentes: () => <Fuentes items={document.metadata.sources ?? []} />,
         })}
       />
+      {document.metadata.categories.includes("luz") && (
+        <AtlasCta placement="provider" />
+      )}
     </ContentArticle>
   );
 }

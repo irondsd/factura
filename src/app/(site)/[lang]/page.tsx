@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AtlasCta } from "@/components/energia/AtlasCta";
 import { HomepageInsights } from "@/components/insights/Insights";
 import { SiteFooter } from "@/components/landing/Footer";
 import { LedgerPeek, LedgerSummary } from "@/components/landing/LedgerPeek";
@@ -141,6 +142,10 @@ export default async function LandingPage({ params }: Props) {
             ))}
           </ol>
         </section>
+
+        <div className={cn(WIDE_SHELL, "mb-10 sm:mb-12 lg:mb-16")}>
+          <AtlasCta locale={locale} placement="homepage" />
+        </div>
 
         <TrustBlock
           locale={locale}

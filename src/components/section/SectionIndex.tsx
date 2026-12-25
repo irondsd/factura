@@ -25,6 +25,7 @@ export async function SectionIndex({
   intro,
   insightsTitle,
   closing,
+  children,
 }: {
   section: ContentSection;
   /** <h1> and <title>. */
@@ -40,6 +41,7 @@ export async function SectionIndex({
    * read five titles and left. The pitch is the section's own to make, so each
    * one writes it. */
   closing: { title: string; body: React.ReactNode };
+  children?: React.ReactNode;
 }) {
   const [pages, categories] = await Promise.all([
     section.children([]),
@@ -87,6 +89,8 @@ export async function SectionIndex({
         <div className="mt-10">
           <SectionList section={section} pages={pages} />
         </div>
+
+        {children}
 
         {/* Held to the article column so it doesn't stretch across the full
             shell. */}

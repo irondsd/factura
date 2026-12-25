@@ -1,0 +1,215 @@
+.card {
+  --atlas-cta-accent: #ffb37b;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4rem, 29%);
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 3.5vw, 2.75rem);
+  border: 1px solid #375b57;
+  border-radius: var(--panel-radius);
+  background: radial-gradient(ellipse at 76% 18%, #234844, #112c2c 74%);
+  color: #faf2e5;
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.copy h2 {
+  margin: 0;
+  font: 500 clamp(1.55rem, 4.5vw, 3.5rem) / 1.08 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 39ch;
+  margin: 0.7rem 0 0;
+  color: #d2ded6;
+  font-size: clamp(0.875rem, 1.4vw, 1rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.action {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-top: 1rem;
+  color: var(--atlas-cta-accent);
+  font-weight: 650;
+  font-size: 0.875rem;
+}
+
+.card:is(:hover, :focus-visible) .action {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 27vw, 17rem);
+}
+
+.card[data-atlas-cta="medium"] {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+
+.card[data-atlas-cta="medium"] h2 {
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+}
+
+.card[data-atlas-cta="medium"] .map {
+  height: 7.25rem;
+}
+
+.mix {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid #587671;
+  font-size: 0.8125rem;
+}
+
+.mixTitle,
+.period {
+  margin: 0;
+}
+
+.mixTitle {
+  font-weight: 650;
+}
+
+.period {
+  margin-top: 0.2rem;
+  color: #c5d7ce;
+  font-size: 0.75rem;
+}
+
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 7px;
+  overflow: hidden;
+  margin-block: 0.75rem 0.45rem;
+  border-radius: 4px;
+}
+
+.stack span,
+.key {
+  background: currentColor;
+}
+
+.key {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 100%;
+}
+
+.legend {
+  display: grid;
+  gap: 0.45rem 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  margin: 0.7rem 0 0;
+  list-style: none;
+}
+
+.legend li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.125rem 0.4rem;
+  align-items: center;
+  line-height: 1.25;
+}
+
+.legend li > :last-child {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  color: #d2ded6;
+}
+
+.legend li:hover > :nth-child(2) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.card [data-color="termica"] {
+  color: #fa9b77;
+}
+.card [data-color="hidro"] {
+  color: #86c6ff;
+}
+.card [data-color="eolica"] {
+  color: #67d7c2;
+}
+.card [data-color="nuclear"] {
+  color: #d0a6ff;
+}
+.card [data-color="solar"] {
+  color: #fbd466;
+}
+.card [data-color="bio"] {
+  color: #c0dc81;
+}
+
+.card[data-active-source] [data-atlas-source] {
+  visibility: hidden;
+}
+
+.card[data-active-source="termica"] [data-atlas-source="termica"],
+.card[data-active-source="hidro"] [data-atlas-source="hidro"],
+.card[data-active-source="eolica"] [data-atlas-source="eolica"],
+.card[data-active-source="nuclear"] [data-atlas-source="nuclear"],
+.card[data-active-source="solar"] [data-atlas-source="solar"],
+.card[data-active-source="bio"] [data-atlas-source="bio"] {
+  visibility: visible;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-entered] [data-atlas-source] {
+    animation: reveal-plants 0.65s ease-out calc(var(--sequence) * 0.82s) both;
+  }
+}
+
+@keyframes reveal-plants {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 48rem) {
+  .card[data-atlas-cta="large"] {
+    grid-template-columns: minmax(0, 1.3fr) minmax(7rem, 0.75fr) minmax(
+        11rem,
+        1fr
+      );
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+  }
+
+  .mix {
+    grid-column: auto;
+    border-top: 0;
+    border-left: 1px solid #587671;
+    padding: 0 0 0 clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .legend {
+    grid-template-columns: 1fr;
+  }
+
+  .legend li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .legend li > :last-child {
+    grid-column: auto;
+  }
+}
