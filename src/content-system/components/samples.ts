@@ -34,6 +34,7 @@ const WRITTEN: Partial<Record<ContentComponentName, string>> = {
   CtaRow: "<CtaRow>\n\n<DemoCta />\n\n<SignupCta />\n\n</CtaRow>",
   InflacionChart: '<InflacionChart chart="luz-y-gas" />',
   IpcViviendaChart: '<IpcViviendaChart region="gba" variacion="mensual" />',
+  NuclearFicha: '<NuclearFicha central="embalse" />',
   ResumenRegion: '<ResumenRegion region="gba" />',
   PaginaRelacionada:
     '<PaginaRelacionada href="/estadisticas/alquiler-caba">\n\nPor qué seguir leyendo.\n\n</PaginaRelacionada>',

@@ -3,7 +3,7 @@
   "source": "CAMMESA — Estadísticas del Informe Síntesis del MEM",
   "sourceUrl": "https://cammesaweb.cammesa.com/estadistica-informe-sintesis-mem/",
   "generatedBy": "scripts/fetch-cammesa.ts",
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "unit": "factor: g CO₂/kWh; oferta, mwh: MWh; tco2: t CO₂",
   "meses": [
     { "mes": "2023-01", "factor": 296.29, "oferta": 14238812, "gas": { "mwh": 6803978, "tco2": 3054640 }, "gasoil": { "mwh": 984985, "tco2": 565090 }, "fueloil": { "mwh": 484256, "tco2": 396512 }, "carbon": { "mwh": 180373, "tco2": 202531 } },

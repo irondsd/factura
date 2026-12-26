@@ -5,6 +5,8 @@
  *   src/content/energia/data/cammesa.json            demand, generation, trade
  *   src/content/energia/data/cammesa-centrales.json  capacity and output by plant
  *   src/content/energia/data/cammesa-emision.json    CO₂ per kWh, and by fuel
+ *   src/content/energia/data/cammesa-nuclear.json    each nuclear plant by month,
+ *                                                    nuclear capacity by year
  *
  * Run: `bun scripts/fetch-cammesa.ts`   (or `bun run data:energia`)
  *      `--dry-run`       parse, check and report without writing
@@ -22,8 +24,9 @@
  * files end on different months, or start later than what is already stored; a
  * month is missing; a province or technology has a name we have never seen; any
  * month's provinces do not add up to the total CAMMESA prints in the same file;
- * or a month's emission factor is not its fuels' CO₂ over what the grid
- * delivered (`scripts/lib/cammesa.ts`).
+ * a month's emission factor is not its fuels' CO₂ over what the grid delivered;
+ * or the yearly nuclear capacity does not end on the sum of its machines
+ * (`scripts/lib/cammesa.ts`).
  *
  * ── Why not datos.energia.gob.ar ──────────────────────────────────────────
  * The open-data portal carries CSV copies of these series stamped with a recent
@@ -40,6 +43,7 @@ import {
   buildEmissions,
   buildSeries,
   totals,
+  yearlyCapacity,
 } from "./lib/cammesa";
 import { readSheet } from "./lib/xlsx";
 
@@ -47,6 +51,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "../src/content/energia/data");
 const OUT = path.join(DATA, "cammesa.json");
 const OUT_PLANTS = path.join(DATA, "cammesa-centrales.json");
+const OUT_NUCLEAR = path.join(DATA, "cammesa-nuclear.json");
 const OUT_EMISSIONS = path.join(DATA, "cammesa-emision.json");
 
 const SOURCE_PAGE =
@@ -99,9 +104,18 @@ async function main(): Promise<void> {
   if (!revision) assertNewer(stored ?? null, last);
   assertKeepsHistory(storedMonths[0] ?? null, months[0]);
 
-  const power = buildCapacity(readSheet(capacity));
+  const capacityGrid = readSheet(capacity);
+  const power = buildCapacity(capacityGrid);
   if (power.period !== last) {
     throw new Error(`capacity is of ${power.period}, the series end ${last}`);
+  }
+
+  const nuclearByYear = yearlyCapacity(capacityGrid, "Nuclear");
+  const nuclearNow = nuclearByYear[nuclearByYear.length - 1];
+  if (nuclearNow.mw !== power.potencia.nuclear) {
+    throw new Error(
+      `nuclear capacity: ${nuclearNow.mw} MW in ${nuclearNow.anio}, ${power.potencia.nuclear} MW by machine`,
+    );
   }
 
   const emissions = buildEmissions(readSheet(emission), months);
@@ -132,7 +146,7 @@ async function main(): Promise<void> {
     generatedBy: "scripts/fetch-cammesa.ts",
     fetched,
   };
-  const { porCentral, ...rest } = series;
+  const { porCentral, nucleares, ...rest } = series;
   // One line per series: a monthly refresh then reads as one line changed per
   // series rather than as three thousand appended numbers.
   const compact = (value: unknown) =>
@@ -177,6 +191,23 @@ async function main(): Promise<void> {
     /^ {4}\{[\s\S]*?^ {4}\}/gm,
     (month) => `    ${month.trim().replace(/\s*\n\s*/g, " ")}`,
   );
+
+  const nuclearBody = compact({
+    id: "cammesa-nuclear",
+    ...common,
+    unit: "mwh: MWh; mw: MW",
+    months,
+    centrales: Object.fromEntries(
+      Object.entries(nucleares)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([code, mwh]) => {
+          const plant = power.centrales[code];
+          if (!plant) throw new Error(`no capacity for nuclear plant ${code}`);
+          return [code, { mw: plant.mw, mwh }];
+        }),
+    ),
+    potenciaAnual: nuclearByYear,
+  });
 
   const codes = [
     ...new Set([...Object.keys(power.centrales), ...Object.keys(porCentral)]),
@@ -223,6 +254,7 @@ async function main(): Promise<void> {
   if (dryRun) return;
   writeFileSync(OUT, `${body}\n`);
   writeFileSync(OUT_EMISSIONS, `${emissionBody}\n`);
+  writeFileSync(OUT_NUCLEAR, `${nuclearBody}\n`);
   writeFileSync(
     OUT_PLANTS,
     `${JSON.stringify(plants, null, 2).replace(/\{\s+("(?:mw|mwh12)[^{}]*?)\s+\}/g, (_, inner: string) => `{ ${inner.replace(/\s*\n\s*/g, " ")} }`)}\n`,

@@ -22,8 +22,8 @@ export const gwh = (mwh: number, locale: Locale): string => {
 };
 
 /** MWh → "71,1 TWh". For national and yearly figures. */
-export const twh = (mwh: number, locale: Locale): string =>
-  `${numero(mwh / 1e6, locale, 1)}${NBSP}TWh`;
+export const twh = (mwh: number, locale: Locale, decimales = 1): string =>
+  `${numero(mwh / 1e6, locale, decimales)}${NBSP}TWh`;
 
 export const pct = (v: number, locale: Locale, decimales = 0): string =>
   `${numero(v, locale, decimales)}${locale === "en" ? "%" : `${NBSP}%`}`;

@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 // The arithmetic of the atlas map's camera. Pure, so it can be tested without a
 // browser: `useVista` is the half that listens to fingers and wheels.
 //
@@ -102,4 +104,30 @@ export function factorRueda(evento: {
   // One flick of a free-spinning wheel can report thousands of pixels at once.
   const paso = entre(px, -240, 240);
   return Math.exp(-paso * (evento.ctrlKey ? 0.011 : 0.0024));
+}
+
+/** One name for the plants that share a dot: «Atucha I y II», with what the
+ * names have in common said once. Names with nothing in common are listed. */
+export function nombreSitio(
+  nombres: readonly string[],
+  locale: Locale,
+): string {
+  if (nombres.length < 2) return nombres[0] ?? "";
+  const palabras = [...nombres]
+    .sort((a, b) => a.localeCompare(b, locale))
+    .map((nombre) => nombre.split(" "));
+  let comunes = 0;
+  while (
+    palabras.every(
+      (p) => p.length > comunes + 1 && p[comunes] === palabras[0][comunes],
+    )
+  ) {
+    comunes++;
+  }
+  const partes = palabras.map((p, i) =>
+    (i === 0 ? p : p.slice(comunes)).join(" "),
+  );
+  // Not Intl.ListFormat: it hears «II» as an i and writes «Atucha I e II», when
+  // the numeral is read «dos».
+  return `${partes.slice(0, -1).join(", ")} ${locale === "en" ? "and" : "y"} ${partes[partes.length - 1]}`;
 }

@@ -88,6 +88,7 @@ describe("allowed components", () => {
     PaginaRelacionada:
       '<PaginaRelacionada href="/estadisticas/alquiler-caba">Copia.</PaginaRelacionada>',
     IpcViviendaChart: '<IpcViviendaChart region="gba" variacion="mensual" />',
+    NuclearFicha: '<NuclearFicha central="embalse" />',
     ResumenRegion: '<ResumenRegion region="gba" />',
     ProviderSummary: "<ProviderSummary />",
     Opiniones: "<Opiniones />",
@@ -99,6 +100,7 @@ describe("allowed components", () => {
             "ClosingCta",
             "PaginaRelacionada",
             "IpcViviendaChart",
+            "NuclearFicha",
             "ResumenRegion",
           ].includes(name),
       ).map((name) => [name, `<${name} />`]),
@@ -117,7 +119,7 @@ describe("allowed components", () => {
     it(`accepts <${name}> as guides write it`, () => {
       const result = check(
         `${source}\n`,
-        name === "AtlasMapa" || name.startsWith("Huella")
+        name === "AtlasMapa" || /^(Huella|Nuclear)/.test(name)
           ? "energia"
           : (
                 [
@@ -144,6 +146,14 @@ describe("allowed components", () => {
     expect(check(source, "energia").diagnostics).toEqual([]);
     expect(check(source, "estadisticas").ok).toBe(false);
     expect(check('<AtlasMapa fuente="carbon" />\n', "energia").ok).toBe(false);
+  });
+
+  it("asks a plant's card for a plant that exists", () => {
+    const ficha = (props: string) =>
+      check(`<NuclearFicha${props} />\n`, "energia").ok;
+    expect(ficha(' central="atucha-1"')).toBe(true);
+    expect(ficha(' central="atucha-3"')).toBe(false);
+    expect(ficha("")).toBe(false);
   });
 
   it("keeps <ProviderSummary> to company pages", () => {

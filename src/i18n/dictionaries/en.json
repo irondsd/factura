@@ -2019,7 +2019,15 @@
         "notMeasured": "Not measured by CAMMESA",
         "isolated": "It is not connected to the national grid.",
         "registry": "It is not in CAMMESA's installed capacity; the figure comes from the Energy Secretariat's registry.",
-        "shared": "A binational plant: only the Argentine share is counted."
+        "shared": "A binational plant: only the Argentine share is counted.",
+        "operator": "Operator",
+        "state": "Status",
+        "states": {
+          "operacion": "Operating",
+          "extension": "Shut down for life extension"
+        },
+        "stateAsOf": "{estado}, as of {fecha}",
+        "sameSite": "Plants on this site"
       },
       "profile": {
         "demand": "Demand",

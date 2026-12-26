@@ -116,6 +116,10 @@ export type Series = {
   provincias: Partial<Record<ProvinciaId, ProvinciaSeries>>;
   /** Net generation per plant code over the last twelve months, MWh. */
   porCentral: Record<string, number>;
+  /** Every month of each nuclear plant, by plant code, MWh. Only these: with
+   * two plants in one province the province's series cannot tell them apart,
+   * and a plant that stops for two years is what their page is about. */
+  nucleares: Record<string, number[]>;
 };
 
 /** Both monthly workbooks → the atlas series, or an error saying which month
@@ -147,6 +151,7 @@ export function buildSeries(
     demanda: { residencial: blank(), comercial: blank(), grandes: blank() },
     provincias: {},
     porCentral: {},
+    nucleares: {},
   };
   const province = (id: ProvinciaId): ProvinciaSeries =>
     (series.provincias[id] ??= {
@@ -178,8 +183,9 @@ export function buildSeries(
     const i = at.get(periodOf(row.MES)) as number;
     const mwh = number(row["GENERACION NETA"]);
     (province(provinceOf(row)).generacion[source] ??= blank())[i] += mwh;
+    const plant = text(row.CENTRAL);
+    if (source === "nuclear") (series.nucleares[plant] ??= blank())[i] += mwh;
     if (i >= lastYear) {
-      const plant = text(row.CENTRAL);
       series.porCentral[plant] = (series.porCentral[plant] ?? 0) + mwh;
     }
   }
@@ -215,6 +221,9 @@ export function buildSeries(
     for (const [source, values] of Object.entries(p.generacion)) {
       p.generacion[source as Fuente] = round(values);
     }
+  }
+  for (const [plant, values] of Object.entries(series.nucleares)) {
+    series.nucleares[plant] = round(values);
   }
   return series;
 }
@@ -286,6 +295,27 @@ export function buildCapacity(grid: readonly Cell[][]): Capacity {
   }
   for (const plant of Object.values(centrales)) plant.mw = tidy(plant.mw);
   return { period: [...periods][0], potencia, centrales };
+}
+
+/** One line of «Potencia Anual Instalada», the block above the machines: the
+ * capacity at the end of each year and, for the current one, to date. Its
+ * header carries plain years, not dates, so `totals` does not see it. */
+export function yearlyCapacity(
+  grid: readonly Cell[][],
+  label: string,
+): { anio: number; mw: number }[] {
+  const header = grid.find((row) => isText(row[0], "TIPO"));
+  const row = grid.find((r) => isText(r[0], label));
+  if (!header || !row) throw new Error(`capacity: no yearly row «${label}»`);
+  const years = header.flatMap((cell, i) =>
+    typeof cell === "number" ? [{ anio: cell, mw: row[i] }] : [],
+  );
+  return years.map(({ anio, mw }, i) => {
+    if (typeof mw !== "number" || anio !== years[0].anio + i) {
+      throw new Error(`capacity: no «${label}» for ${years[0].anio + i}`);
+    }
+    return { anio, mw: Math.round(mw * 100) / 100 };
+  });
 }
 
 /** The fuels CAMMESA burns, by the name «Factor de Emisión» gives them. */

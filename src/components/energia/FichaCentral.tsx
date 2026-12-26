@@ -4,9 +4,15 @@ import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Central } from "@/content/energia/centrales";
 import { fuenteColor } from "@/content/energia/fuentes";
+import {
+  ESTADO_CONSULTADO,
+  OPERADOR_NUCLEAR,
+  nuclearPorCodigo,
+} from "@/content/energia/nucleares";
 import { PROVINCIAS } from "@/content/energia/provincias";
-import type { Locale } from "@/i18n/config";
-import { gwh, mw } from "./formato";
+import { type Locale, interpolate } from "@/i18n/config";
+import { cn } from "@/lib/cn";
+import { diaLargo, gwh, mw } from "./formato";
 import type { CopiaAtlas } from "./MapaAtlas";
 
 /** Shared with Paraguay and with Uruguay. CAMMESA counts Argentina's half of
@@ -16,16 +22,23 @@ const BINACIONALES = new Set(["YACYHI", "SGDEHIAR"]);
 /** The card of one power plant, over the bottom of the map. */
 export function FichaCentral({
   central,
+  vecinas,
   copy,
   locale,
+  onCentral,
   onClose,
 }: {
   central: Central;
+  /** Every plant drawn on the same site, this one included: at any zoom their
+   * dots are one dot, so the card is where a reader tells them apart. */
+  vecinas: readonly Central[];
   copy: CopiaAtlas;
   locale: Locale;
+  onCentral: (id: string) => void;
   onClose: () => void;
 }) {
   const t = copy.map.plant;
+  const nuclear = nuclearPorCodigo(central.id);
   const cerrar = useRef<HTMLButtonElement>(null);
   // Opened from the list by keyboard, the focus belongs in the card. Opened
   // with a finger or a mouse it stays put, so the page does not scroll.
@@ -58,6 +71,30 @@ export function FichaCentral({
       >
         <X size={17} aria-hidden />
       </button>
+      {vecinas.length > 1 && (
+        <div
+          role="group"
+          aria-label={t.sameSite}
+          className="mb-3 flex flex-wrap gap-1.5"
+        >
+          {vecinas.map((vecina) => (
+            <button
+              key={vecina.id}
+              type="button"
+              aria-pressed={vecina.id === central.id}
+              onClick={() => onCentral(vecina.id)}
+              className={cn(
+                "min-h-8 rounded-md border px-2.5 py-1 text-left font-prose text-xs transition-colors pointer-coarse:min-h-10",
+                vecina.id === central.id
+                  ? "border-ink/40 bg-paper-tint font-medium text-ink"
+                  : "border-line bg-card text-muted hover:border-accent",
+              )}
+            >
+              {vecina.nombre}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="m-0 flex items-center gap-1.5 font-prose text-xs text-muted">
         <span
           aria-hidden
@@ -76,8 +113,25 @@ export function FichaCentral({
         />
         <Dato
           nombre={t.generation}
-          valor={central.mwh12 ? gwh(central.mwh12, locale) : t.notMeasured}
+          valor={
+            central.mwh12 === undefined
+              ? t.notMeasured
+              : gwh(central.mwh12, locale)
+          }
         />
+        {nuclear && (
+          <>
+            <Dato nombre={t.operator} valor={OPERADOR_NUCLEAR} ancho />
+            <Dato
+              nombre={t.state}
+              valor={interpolate(t.stateAsOf, {
+                estado: t.states[nuclear.estado],
+                fecha: diaLargo(ESTADO_CONSULTADO, locale),
+              })}
+              ancho
+            />
+          </>
+        )}
       </dl>
       {notas.map((nota) => (
         <p
@@ -91,11 +145,27 @@ export function FichaCentral({
   );
 }
 
-function Dato({ nombre, valor }: { nombre: string; valor: string }) {
+function Dato({
+  nombre,
+  valor,
+  ancho = false,
+}: {
+  nombre: string;
+  valor: string;
+  /** Words rather than a figure: the whole width, in the text face. */
+  ancho?: boolean;
+}) {
   return (
-    <div>
+    <div className={cn(ancho && "col-span-2")}>
       <dt className="font-prose text-xs text-muted">{nombre}</dt>
-      <dd className="m-0 mt-0.5 font-mono text-[13.5px] text-ink">{valor}</dd>
+      <dd
+        className={cn(
+          "m-0 mt-0.5 text-ink",
+          ancho ? "font-prose text-[13px]" : "font-mono text-[13.5px]",
+        )}
+      >
+        {valor}
+      </dd>
     </div>
   );
 }

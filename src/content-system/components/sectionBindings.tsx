@@ -10,6 +10,14 @@ import {
   HuellaMensual,
   HuellaOrigen,
 } from "@/components/energia/HuellaTablas";
+import {
+  NuclearCifras,
+  NuclearFicha,
+  NuclearMensual,
+  NuclearPotencia,
+  NuclearTabla,
+} from "@/components/energia/NuclearFiguras";
+import { NuclearHogares } from "@/components/energia/NuclearHogares";
 import { AblCalculadora } from "@/components/estadisticas/AblCalculadora";
 import { AblCoeficienteMapa } from "@/components/estadisticas/AblCoeficienteMapa";
 import { AblCoeficientesTabla } from "@/components/estadisticas/AblCoeficientesTabla";
@@ -134,6 +142,12 @@ export const SECTION_COMPONENT_BINDINGS = {
   HuellaOrigen,
   IpcViviendaChart,
   MultiploRegiones,
+  NuclearCifras,
+  NuclearFicha,
+  NuclearHogares,
+  NuclearMensual,
+  NuclearPotencia,
+  NuclearTabla,
   OfertaAlquilerCabaMapa,
   OfertaCambio,
   OfertaCobertura,
