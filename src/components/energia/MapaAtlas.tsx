@@ -43,7 +43,7 @@ import { FichaCentral } from "./FichaCentral";
 import { mesCorto, mesLargo, mw, numero, pct } from "./formato";
 import { Perfil } from "./Perfil";
 import { type Puntero, useVista } from "./useVista";
-import type { Punto, Tamano, Vista } from "./vista";
+import { type Punto, type Tamano, type Vista, nombreSitio } from "./vista";
 
 // The atlas map: provinces shaded by month, power plants on top, a profile of
 // whatever is selected beside it (under it on a phone).
@@ -87,6 +87,10 @@ const radioBase = (potencia: number | null) =>
  * smaller where the whole country is drawn smaller. */
 const crecer = (zoom: number, ancho: number) =>
   Math.pow(zoom, 0.24) * (ancho < 480 ? 0.86 : 1);
+
+/** With this few plants on the map there is room for every name from the start,
+ * and the reader came for those plants. */
+const POCAS = 12;
 
 const mostrar = (el: HTMLElement | null, block: ScrollLogicalPosition) =>
   el?.scrollIntoView({
@@ -183,8 +187,17 @@ export function MapaAtlas({
     [marcas, fuente],
   );
 
+  const pocas = visibles.length <= POCAS;
+
   // ── Painting ────────────────────────────────────────────────────────────
-  const escena = useRef({ visibles, provincia, central, encima });
+  const escena = useRef({
+    visibles,
+    pocas,
+    provincia,
+    central,
+    encima,
+    locale,
+  });
   const pintar = useCallback((vista: Vista, tam: Tamano) => {
     actual.current = { vista, tam };
     grupo.current?.setAttribute(
@@ -215,7 +228,8 @@ export function MapaAtlas({
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, tam.w, tam.h);
 
-    const { visibles, provincia, central, encima } = escena.current;
+    const { visibles, pocas, provincia, central, encima, locale } =
+      escena.current;
     const base = Math.min(tam.w / MAPA.w, tam.h / MAPA.h) * 0.965;
     const z = vista.k / base;
     const factor = crecer(z, tam.w);
@@ -267,9 +281,40 @@ export function MapaAtlas({
       }
     }
 
-    c.textAlign = "center";
     c.textBaseline = "middle";
-    const ocupado: [number, number, number, number][] = [];
+    type Caja = [number, number, number, number];
+    const ocupado: Caja[] = [];
+    const libre = (caja: Caja) =>
+      !ocupado.some(
+        (o) =>
+          caja[0] < o[2] && caja[2] > o[0] && caja[1] < o[3] && caja[3] > o[1],
+      );
+
+    // A handful of plants: all of them named at any zoom, before the provinces,
+    // which give way. Plants on one site are one dot and get one name.
+    if (pocas) {
+      c.textAlign = "left";
+      const sitios = new Set<string>();
+      for (const { m, x, y, r } of enPane) {
+        if (m.sitio && sitios.has(m.sitio)) continue;
+        if (m.sitio) sitios.add(m.sitio);
+        const texto = nombreSitio(
+          m.sitio
+            ? visibles.filter((v) => v.sitio === m.sitio).map((v) => v.nombre)
+            : [m.nombre],
+          locale,
+        );
+        c.font = `600 11.5px ${tinta.letra}`;
+        const largo = c.measureText(texto).width;
+        // To the right of the dot, or to its left at the edge of the pane.
+        const inicio =
+          x + r + 6 + largo > tam.w ? x - r - 4 - largo : x + r + 4;
+        rotulo(texto, inicio, y, 600);
+        ocupado.push([inicio - 3, y - 9, inicio + largo + 3, y + 9]);
+      }
+    }
+
+    c.textAlign = "center";
     for (const id of PROVINCIA_IDS) {
       const caja = CAJAS[id];
       const texto = PROVINCIAS[id].corto;
@@ -280,32 +325,22 @@ export function MapaAtlas({
       const x = ROTULOS[id][0] * vista.k + vista.x;
       const y = ROTULOS[id][1] * vista.k + vista.y;
       if (x < 0 || y < 0 || x > tam.w || y > tam.h) continue;
+      const hueco: Caja = [x - largo / 2 - 3, y - 8, x + largo / 2 + 3, y + 8];
+      if (pocas && !elegido && !libre(hueco)) continue;
       rotulo(texto, x, y, elegido ? 650 : 500);
-      ocupado.push([x - largo / 2 - 3, y - 8, x + largo / 2 + 3, y + 8]);
+      ocupado.push(hueco);
     }
 
     // Plant names once there is room for them, biggest first.
-    if (z > 5) {
+    if (z > 5 && !pocas) {
       c.textAlign = "left";
       let puestos = 0;
       for (const { m, x, y, r } of enPane) {
         if (puestos >= 36) break;
         c.font = `400 11px ${tinta.letra}`;
         const largo = c.measureText(m.nombre).width;
-        const caja: [number, number, number, number] = [
-          x + r + 3,
-          y - 7,
-          x + r + 6 + largo,
-          y + 7,
-        ];
-        const choca = ocupado.some(
-          (o) =>
-            caja[0] < o[2] &&
-            caja[2] > o[0] &&
-            caja[1] < o[3] &&
-            caja[3] > o[1],
-        );
-        if (choca) continue;
+        const caja: Caja = [x + r + 3, y - 7, x + r + 6 + largo, y + 7];
+        if (!libre(caja)) continue;
         rotulo(m.nombre, x + r + 4, y, 400, Math.min(1, (z - 5) / 1.5));
         ocupado.push(caja);
         puestos++;
@@ -410,9 +445,9 @@ export function MapaAtlas({
   }, []);
 
   useEffect(() => {
-    escena.current = { visibles, provincia, central, encima };
+    escena.current = { visibles, pocas, provincia, central, encima, locale };
     vista.repintar();
-  }, [visibles, provincia, central, encima, vista, montado]);
+  }, [visibles, pocas, provincia, central, encima, locale, vista, montado]);
 
   // The labels are set in the page's own font, which may still be loading.
   useEffect(() => {
@@ -498,6 +533,11 @@ export function MapaAtlas({
   const marcaEncima =
     encima?.tipo === "central" ? porId.get(encima.id) : undefined;
   const fichaDe = central ? porId.get(central) : undefined;
+  const vecinas = fichaDe?.sitio
+    ? marcas
+        .filter((m) => m.sitio === fichaDe.sitio)
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, locale))
+    : [];
   const cortes = capa === "balance" ? CORTES_BALANCE : CORTES_GWH;
   const rampa = capa === "balance" ? "div" : "seq";
   const contornos = [
@@ -733,10 +773,15 @@ export function MapaAtlas({
 
             {fichaDe && (
               <FichaCentral
-                key={fichaDe.id}
+                key={fichaDe.sitio ?? fichaDe.id}
                 central={fichaDe}
+                vecinas={vecinas}
                 copy={copy}
                 locale={locale}
+                onCentral={(id) => {
+                  setCentral(id);
+                  trackCentral({ id, fuente: fichaDe.fuente }, "list");
+                }}
                 onClose={() => setCentral(null)}
               />
             )}
@@ -832,7 +877,7 @@ export function MapaAtlas({
           <Perfil
             provincia={provincia}
             mes={mes}
-            centrales={marcas}
+            centrales={fuente === "ninguna" ? marcas : visibles}
             copy={copy}
             locale={locale}
             onCentral={abrirCentral}

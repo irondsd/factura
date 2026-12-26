@@ -7,6 +7,7 @@ import {
   factorRueda,
   interpolar,
   limitar,
+  nombreSitio,
   type Punto,
   type Vista,
 } from "./vista";
@@ -95,4 +96,14 @@ describe("factorRueda", () => {
   it("answers a trackpad pinch, whose deltas are small", () => {
     expect(rueda(-10, { ctrlKey: true })).toBeGreaterThan(rueda(-10));
   });
+});
+
+it("names the plants of one site once", () => {
+  expect(nombreSitio(["Embalse"], "es")).toBe("Embalse");
+  expect(nombreSitio(["Atucha II", "Atucha I"], "es")).toBe("Atucha I y II");
+  expect(nombreSitio(["Atucha I", "Atucha II"], "en")).toBe("Atucha I and II");
+  expect(nombreSitio(["Tucumán", "El Bracho"], "es")).toBe(
+    "El Bracho y Tucumán",
+  );
+  expect(nombreSitio(["Ullum", "Ullum 4"], "es")).toBe("Ullum y Ullum 4");
 });

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { FUENTES } from "@/content/energia/fuentes";
+import { NUCLEAR_IDS } from "@/content/energia/nucleares";
 import { chartIdSchema } from "../metadata/guias";
 import type { ContentSection } from "../types";
 import { SECTION_COMPONENT_NAMES } from "./sectionDefinitions";
@@ -157,6 +158,7 @@ type DataFigureName = Exclude<
   | "ClosingCta"
   | "PaginaRelacionada"
   | "IpcViviendaChart"
+  | "NuclearFicha"
   | "ResumenRegion"
 >;
 
@@ -484,6 +486,31 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "tables-comparisons",
       "CAMMESA y el factor oficial, por año",
       "CAMMESA's yearly factor beside the Secretaría de Energía's combined, operating and build margins, year by year.",
+    ),
+    NuclearCifras: atlasFigure(
+      "charts-summaries",
+      "Energía nuclear: las tres cifras",
+      "Argentina's nuclear plants in three dated figures: generation over the last twelve months, their share of the country's generation and installed capacity. The prose never types them.",
+    ),
+    NuclearHogares: atlasFigure(
+      "tables-comparisons",
+      "Cuántas casas equivale una central nuclear",
+      "Interactive calculator: the reader picks one nuclear plant or all three and a home's monthly kWh, and gets how many homes like it would use as much electricity in a year as the plant generated. Says it is an equivalence and not a supply.",
+    ),
+    NuclearMensual: atlasFigure(
+      "charts-summaries",
+      "Generación nuclear por central y mes",
+      "Monthly generation of Atucha I, Atucha II and Embalse since January 2023, one row per plant on one scale, so a stopped plant shows as a gap. Every month is in a table under it.",
+    ),
+    NuclearPotencia: atlasFigure(
+      "charts-summaries",
+      "Potencia nuclear por año",
+      "Installed nuclear capacity at the end of each year since 2002, with a table of the years it changed.",
+    ),
+    NuclearTabla: atlasFigure(
+      "tables-comparisons",
+      "Las tres centrales nucleares, en tabla",
+      "The three nuclear plants side by side: place, capacity, generation over twelve months, year connected to the grid and current state, dated.",
     ),
     MultiploRegiones: dataFigure(
       "charts-summaries",
@@ -1031,6 +1058,19 @@ export const CONTENT_COMPONENT_DEFINITIONS = {
         "Una sola vez por página: es el mismo mapa de la portada del atlas.",
         "Los datos se actualizan con el código, no desde el CMS.",
       ],
+    },
+  },
+  NuclearFicha: {
+    sections: ["energia"],
+    kind: "leaf",
+    props: z.object({ central: z.enum(NUCLEAR_IDS) }).strict(),
+    description:
+      "One nuclear plant's card: place, current state with the date it was checked, capacity, generation over twelve months, connection to the grid, reactor and fuel. `central` picks the plant. For the top of that plant's own section.",
+    authoring: {
+      label: "Ficha de una central nuclear",
+      group: "charts-summaries",
+      rank: 30,
+      propertyDescriptions: { central: "Central que muestra la ficha." },
     },
   },
   ...DATA_LEAF_COMPONENTS,

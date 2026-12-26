@@ -6,6 +6,7 @@ import {
   buildEmissions,
   buildSeries,
   periodOf,
+  yearlyCapacity,
 } from "./cammesa";
 import type { Cell } from "./xlsx";
 
@@ -64,6 +65,13 @@ function workbooks({
 }
 
 describe("buildSeries", () => {
+  it("keeps every month of each nuclear plant, and only of those", () => {
+    expect(buildSeries(...workbooks({ technology: "NUC" })).nucleares).toEqual({
+      COST: YEAR.map(() => 100),
+    });
+    expect(buildSeries(...workbooks()).nucleares).toEqual({});
+  });
+
   it("adds the detail up by province, source and buyer", () => {
     const series = buildSeries(...workbooks());
     expect(series.months).toEqual(YEAR);
@@ -143,6 +151,32 @@ describe("buildCapacity", () => {
     expect(() =>
       buildCapacity([header, row("2026-10", "A", 1), row("2026-11", "A", 1)]),
     ).toThrow(/mixes months/);
+  });
+});
+
+describe("yearlyCapacity", () => {
+  const sheet = (years: number[], values: (number | null)[]): Cell[][] => [
+    ["POTENCIA ANUAL INSTALADA", ...years.map(() => null)],
+    ["TIPO", ...years],
+    ["Eólica", ...years.map(() => 1)],
+    ["Nuclear", ...values],
+  ];
+
+  it("reads one source's line by year", () => {
+    expect(
+      yearlyCapacity(sheet([2024, 2025], [1755, 1763.004]), "Nuclear"),
+    ).toEqual([
+      { anio: 2024, mw: 1755 },
+      { anio: 2025, mw: 1763 },
+    ]);
+  });
+
+  it("refuses a year without a value, a skipped year and a missing line", () => {
+    const read = (years: number[], values: (number | null)[]) => () =>
+      yearlyCapacity(sheet(years, values), "Nuclear");
+    expect(read([2024, 2025], [1755, null])).toThrow(/for 2025/);
+    expect(read([2023, 2025], [1755, 1763])).toThrow(/for 2024/);
+    expect(() => yearlyCapacity(sheet([2025], [1]), "Solar")).toThrow(/Solar/);
   });
 });
 

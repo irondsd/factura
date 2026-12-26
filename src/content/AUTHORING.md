@@ -494,6 +494,14 @@ other data page (§4, A data page; §7). What is particular to them:
   `<HuellaFactorOficial />` (the Secretaría de Energía's yearly factors beside
   CAMMESA's). The two factors are different measures; never use one as the
   other, and never promise that the result is valid for a company's inventory.
+- **The nuclear page** (`centrales-nucleares`) is built from
+  `<NuclearCifras />`, `<NuclearTabla />`, `<NuclearMensual />`,
+  `<NuclearPotencia />`, `<NuclearHogares />` (how many homes a plant's year of
+  generation equals) and one `<NuclearFicha central="…" />` per plant:
+  `atucha-1`, `atucha-2` or `embalse`. Three plants, two sites. A plant's
+  state, connection date and fuel are in `energia/nucleares.ts`, read off
+  Nucleoeléctrica Argentina's site; capacity counts a plant that is stopped, so
+  never call installed capacity what the plants are producing.
 - **The figures come from CAMMESA and cover electricity only.** Gas, fuels and
   the rest of the energy balance are outside; a page that says "energía" for
   them is wrong. The city and the province of Buenos Aires are one row, and
@@ -510,7 +518,9 @@ other data page (§4, A data page; §7). What is particular to them:
   imported). It feeds the map, the charts and the CO₂ calculator, whose file,
   `cammesa-emision.json`, has one line per month. The Secretaría de Energía's
   yearly factor is the one file edited by hand: add a line to `anios` in
-  `factor-emision-oficial.json` when it publishes a new year.
+  `factor-emision-oficial.json` when it publishes a new year. At each refresh
+  also read the plants' state on na-sa.com.ar and update `estado` and
+  `ESTADO_CONSULTADO` in `nucleares.ts`: it is dated on the page.
   `bun run data:centrales` once a quarter for the plant registry. Both imports
   write JSON under `src/content/energia/data` and need a deploy.
 

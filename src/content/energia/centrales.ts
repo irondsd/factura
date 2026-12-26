@@ -46,6 +46,9 @@ export type Central = {
   /** The capacity is the registry's: CAMMESA has no installed capacity for this
    * plant in the latest month. */
   registro?: true;
+  /** Shared by the plants that stand on one site, too close together for any
+   * zoom of the map to separate them. Absent when a plant stands alone. */
+  sitio?: string;
 };
 
 const POR_CODIGO = cammesa.centrales as Record<string, Cammesa>;
@@ -53,7 +56,7 @@ const REGISTRO = registro.centrales as Registro[];
 
 export const REGISTRO_URL = registro.sourceUrl;
 
-export const CENTRALES: readonly Central[] = REGISTRO.map((plant, i) => {
+const TODAS: Central[] = REGISTRO.map((plant, i) => {
   const medida = plant.codigo ? POR_CODIGO[plant.codigo] : undefined;
   return {
     id: plant.codigo ?? `r${i}`,
@@ -64,13 +67,42 @@ export const CENTRALES: readonly Central[] = REGISTRO.map((plant, i) => {
     provincia: medida?.provincia ?? plant.provincia,
     en: plant.en,
     mw: medida?.mw ?? plant.mw,
-    ...(medida?.mwh12 ? { mwh12: medida.mwh12 } : {}),
+    // Zero is a measurement: a plant that stood still for a year is not a plant
+    // nobody measures.
+    ...(medida?.mwh12 !== undefined ? { mwh12: medida.mwh12 } : {}),
     ...(plant.aislada ? { aislada: true as const } : {}),
     ...(medida?.mw === undefined && plant.mw !== null
       ? { registro: true as const }
       : {}),
   };
 });
+
+/** Under this many kilometres apart, two plants are one place on the map. */
+const MISMO_SITIO_KM = 1;
+
+/** Groups plants of one source by site, following neighbours of neighbours. */
+function agruparSitios(centrales: readonly Central[]): readonly Central[] {
+  const sitio = centrales.map((_, i) => i);
+  const raiz = (i: number): number => (sitio[i] === i ? i : raiz(sitio[i]));
+  centrales.forEach((a, i) => {
+    for (let j = 0; j < i; j++) {
+      const b = centrales[j];
+      if (a.fuente !== b.fuente) continue;
+      const dy = (a.en[1] - b.en[1]) * 111;
+      const dx =
+        (a.en[0] - b.en[0]) * 111 * Math.cos((a.en[1] * Math.PI) / 180);
+      if (Math.hypot(dx, dy) < MISMO_SITIO_KM) sitio[raiz(i)] = raiz(j);
+    }
+  });
+  const raices = centrales.map((_, i) => raiz(i));
+  return centrales.map((central, i) =>
+    raices.filter((r) => r === raices[i]).length > 1
+      ? { ...central, sitio: centrales[raices[i]].id }
+      : central,
+  );
+}
+
+export const CENTRALES: readonly Central[] = agruparSitios(TODAS);
 
 /** Plants CAMMESA counts and the registry does not list, so they have no
  * coordinates and are missing from the map. */

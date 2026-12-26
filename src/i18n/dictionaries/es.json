@@ -2019,7 +2019,15 @@
         "notMeasured": "CAMMESA no la mide",
         "isolated": "No está conectada a la red nacional.",
         "registry": "No figura en la potencia instalada que informa CAMMESA; el dato es del registro de la Secretaría de Energía.",
-        "shared": "Es una central binacional: se cuenta la parte argentina."
+        "shared": "Es una central binacional: se cuenta la parte argentina.",
+        "operator": "Opera",
+        "state": "Estado",
+        "states": {
+          "operacion": "En operación",
+          "extension": "Parada por extensión de vida"
+        },
+        "stateAsOf": "{estado}, al {fecha}",
+        "sameSite": "Centrales en este sitio"
       },
       "profile": {
         "demand": "Demanda",
