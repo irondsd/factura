@@ -51,12 +51,16 @@ export function AbsaCuadroTarifario() {
             },
             {
               header: "Valor del m³",
+              headClassName: "pl-3",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (row) => formatVm(row.vm),
             },
             {
               header: "Variación",
+              headClassName: "pl-3",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (row) =>
                 row.change === null ? (
                   <span className="text-muted">—</span>
@@ -66,6 +70,8 @@ export function AbsaCuadroTarifario() {
             },
             {
               header: "Norma",
+              headClassName: "pl-3",
+              cellClassName: "pl-3",
               cell: (row) => row.norm,
             },
           ]}

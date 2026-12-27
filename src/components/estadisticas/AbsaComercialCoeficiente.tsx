@@ -7,6 +7,7 @@ import {
   formatVm,
   HEARING,
 } from "@/content/estadisticas/data/absa-tarifas";
+import { cn } from "@/lib/cn";
 
 // Decomposes the February 2026 non-residential change into its two factors.
 
@@ -94,18 +95,24 @@ export function AbsaComercialCoeficiente() {
             },
             {
               header: "Enero 2026",
+              headClassName: "pl-3",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (row) => fmt(row, row.before),
             },
             {
               header: "Febrero 2026",
+              headClassName: "pl-3",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (row) => fmt(row, row.after),
             },
             {
               header: "Variación",
+              headClassName: "pl-3",
               numeric: true,
-              cellClassName: (row) => row.id === "comercial" && "font-semibold",
+              cellClassName: (row) =>
+                cn("pl-3", row.id === "comercial" && "font-semibold"),
               cell: (row) => formatPct(row.change),
             },
           ]}

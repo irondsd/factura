@@ -319,6 +319,13 @@
     @apply px-0 py-3 font-prose text-[13px];
     border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
   }
+  /* A row's name, in a `<th scope="row">`. Browsers centre and embolden a `<th>`
+     by default; this puts it back to reading like the `<td>`s beside it, under
+     a left-aligned heading. Not part of `fd-td`, because hand-written totals
+     rows rely on that bold. `DataTable` writes it from `rowHeader: true`. */
+  .fd-rowhead {
+    @apply text-left font-normal;
+  }
   /* A cell holding a number. Right-aligned so the digits line up column-wise,
      lining figures so they are the same width, and never wrapped — a price or a
      rate broken across two lines stops being one value.
