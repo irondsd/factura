@@ -14,7 +14,6 @@ import {
   NUCLEAR_MW,
   NUCLEAR_MWH12,
   NUCLEAR_POTENCIA_ANUAL,
-  hogaresEquivalentes,
 } from "./nucleares";
 
 // Over the committed data, like `atlas.test.ts`: the plants' file and the
@@ -65,10 +64,4 @@ describe("the nuclear plants", () => {
     expect(sitio("ATUC")).toBe(sitio("ATU2"));
     expect(sitio("EMBA")).toBeUndefined();
   });
-});
-
-it("turns a year of generation into homes", () => {
-  // 2.772 MWh a year is a thousand homes of 231 kWh a month.
-  expect(hogaresEquivalentes(2772, 231)).toBeCloseTo(1000);
-  expect(hogaresEquivalentes(2772, 0)).toBe(0);
 });

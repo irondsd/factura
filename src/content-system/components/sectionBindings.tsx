@@ -11,6 +11,14 @@ import {
   HuellaOrigen,
 } from "@/components/energia/HuellaTablas";
 import {
+  EolicaCifras,
+  EolicaHogares,
+  EolicaMensual,
+  EolicaPotencia,
+  EolicaProvincias,
+  EolicaTabla,
+} from "@/components/energia/EolicaFiguras";
+import {
   NuclearCifras,
   NuclearFicha,
   NuclearMensual,
@@ -128,6 +136,12 @@ export const SECTION_COMPONENT_BINDINGS = {
   DelitosResidentes,
   DelitosResumen,
   DelitosRobos,
+  EolicaCifras,
+  EolicaHogares,
+  EolicaMensual,
+  EolicaPotencia,
+  EolicaProvincias,
+  EolicaTabla,
   EscriturasAnual,
   EscriturasEstacionalidad,
   EscriturasHipotecas,

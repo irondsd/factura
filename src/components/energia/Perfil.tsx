@@ -31,6 +31,22 @@ const POBLACION = PROVINCIA_IDS.filter((id) => id !== SIN_DATOS).reduce(
   0,
 );
 
+/** The five largest, counting a wind farm built in stages as one plant. The
+ * entry opens its largest stage. */
+function mayores(centrales: readonly Central[]) {
+  const vistos = new Set<string>();
+  return centrales
+    .flatMap((c) => {
+      if (c.mw === null) return [];
+      if (!c.parque) return [{ ...c, mw: c.mw }];
+      if (vistos.has(c.parque.id)) return [];
+      vistos.add(c.parque.id);
+      return [{ ...c, nombre: c.parque.nombre, mw: c.parque.mw ?? c.mw }];
+    })
+    .sort((a, b) => b.mw - a.mw)
+    .slice(0, 5);
+}
+
 /** What the map says about one province, or about the country when none is
  * selected. */
 export function Perfil({
@@ -65,9 +81,9 @@ export function Perfil({
   }))
     .filter((fila) => fila.mwh > 0)
     .sort((a, b) => b.mwh - a.mwh);
-  const grandes = centrales
-    .filter((c) => c.mw !== null && (!provincia || c.provincia === provincia))
-    .slice(0, 5);
+  const grandes = mayores(
+    centrales.filter((c) => !provincia || c.provincia === provincia),
+  );
   const habitantes = provincia ? PROVINCIAS[provincia].poblacion : POBLACION;
 
   return (
@@ -169,7 +185,7 @@ export function Perfil({
                   />
                   <span className="min-w-0 flex-1 truncate">{c.nombre}</span>
                   <span className="shrink-0 font-mono text-xs text-muted">
-                    {mw(c.mw as number, locale)}
+                    {mw(c.mw, locale)}
                   </span>
                 </button>
               </li>

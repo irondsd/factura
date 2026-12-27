@@ -90,6 +90,38 @@ const NOMBRE_POR_CODIGO: Record<string, string> = {
   ANCHFV: "Anchoris",
   SANRFV: "San Rafael",
   ELBIEO: "La Elbita",
+  // Wind farms, by the name their owner gives them. The sources are listed in
+  // `src/content/energia/eolicos.ts`.
+  VIVOEO: "Vivoratá",
+  ENE1EO: "Vientos Bonaerenses I",
+  EN1MEO: "Vientos Bonaerenses II",
+  CASAEO: "CASA (YPF Luz)",
+  CAVEEO: "CASA (Cementos Avellaneda)",
+  BVENEO: "Buena Ventura",
+  PAMEEO: "Pampa Energía II",
+  BAHIEO: "Pampa Energía III",
+  PEP3EO: "Pampa Energía IV",
+  PE32EO: "Pampa Energía IV (etapa 2)",
+  VSECEO: "Vientos del Secano",
+  RINCEO: "La Rinconada",
+  GNV1EO: "La Genoveva I",
+  GNV2EO: "La Genoveva II",
+  SJMTEO: "Mataco-San Jorge",
+  MAT3EO: "Mataco-San Jorge (ampliación)",
+  NEC1EO: "Vientos de Necochea",
+  NECOEO: "Necochea",
+  VLO2EO: "Villalonga II",
+  LHEREO: "Vientos Los Hércules",
+  MANAEO: "Manantiales Behr",
+  ARAUEO: "Arauco I",
+  ARA2EO: "Arauco I (etapa 2)",
+  AR21EO: "Arauco II (etapas 1 y 2)",
+  AR22EO: "Arauco II (etapas 3 y 4)",
+  DIADEO: "Diadema I",
+  RAW3EO: "Rawson III",
+  // The registry calls this solar plant in Salta «La Genoveva II», which is a
+  // wind farm of the same company in Buenos Aires.
+  SCARFV: "San Carlos",
   LMOLFV: "Malargüe",
   TOC3FV: "Tocota III",
   LEV1EO: "General Levalle I",
@@ -99,7 +131,7 @@ const NOMBRE_POR_CODIGO: Record<string, string> = {
   LOM1EO: "Loma Blanca I",
   LOM2EO: "Loma Blanca II",
   LOM3EO: "Loma Blanca III",
-  LOM4EO: "Loma Blanca IV",
+  LOM4EO: "Trelew (Loma Blanca IV)",
   LOM6EO: "Loma Blanca VI",
   RAW1EO: "Rawson I",
   RAW2EO: "Rawson II",
@@ -170,12 +202,10 @@ const ACENTOS: Record<string, string> = {
  * produce, because a third of these plants have no code to key on. */
 const RETOQUES: Record<string, string> = {
   "Aceros Parana": "Aceros Paraná",
-  "AG Cementos Avellaneda-Olav": "Cementos Avellaneda (Olavarría)",
   "AG Cementos Avellaneda S. Luis": "Cementos Avellaneda (San Luis)",
   "Alte Brown": "Almirante Brown",
   "Autoprod.Shell": "Shell",
   "Biogas San Martín Norte III d": "San Martín Norte III D",
-  "C.At.Necochea I": "Necochea I",
   "Capitán Sarmien": "Capitán Sarmiento",
   "Colón Bsas": "Colón",
   "Ecoenerg Cerri": "Ecoenergía Cerri",
@@ -184,7 +214,6 @@ const RETOQUES: Record<string, string> = {
   "Ensenada. Brs": "Ensenada (biogás)",
   "Mar de Ajo": "Mar de Ajó",
   "Motores Costane": "Costanera (motores)",
-  "Necochea Eolico": "Necochea (eólico)",
   "Pacuca Bio Energia. Roque Perez. Bsas": "Pacuca (Roque Pérez)",
   "S.Miguel N": "San Miguel Norte",
   "S.Vicente Bsas": "San Vicente",
@@ -234,8 +263,6 @@ const RETOQUES: Record<string, string> = {
   "Medanito Pampetrol Sapem AG": "El Medanito (Pampetrol)",
   Realico: "Realicó",
   "360 Energy Fv": "360 Energy",
-  "Arauco II (Etapa 1 y 2)": "Arauco II (etapas 1 y 2)",
-  "Arauco II R1.5 ET3y4": "Arauco II (etapas 3 y 4)",
   "E. Ren. las Lomas": "Las Lomas",
   "L.Rioja Sur": "La Rioja Sur",
   "Aconcagua Energía Autogener": "Aconcagua Energía",
@@ -368,7 +395,56 @@ export type CentralRegistro = {
   mw: number | null;
   /** True when it is not wired to the national grid. */
   aislada?: true;
+  /** True when the dot marks the area and not the machines. */
+  aproximada?: true;
 };
+
+/** Where a plant is, for the few the registry places wrong. */
+const UBICACION_CORREGIDA: Record<string, [number, number]> = {
+  // The registry puts it in Mar Chiquita, 250 km away. It stands beside the
+  // cement works in Olavarría, with the machines Cementos Avellaneda owns.
+  CASAEO: [-60.2292, -36.9619],
+  // 18 km off. The turbines on OpenStreetMap, Global Energy Monitor and the
+  // gate in Ternium's environmental study agree on this place.
+  OLAVEO: [-60.7867, -36.7268],
+};
+
+/** Plants CAMMESA counts and the registry does not list yet. A row here is
+ * dropped, and says so, as soon as the registry carries the code. */
+export const AGREGADAS: readonly CentralRegistro[] = [
+  {
+    // Centre of the 52 turbines in table 4 of Aluar's environmental study:
+    // https://www.aluar.com.ar/assets/admin/archivos/menu_principal/pdf/72/Ampliacion_PEAL_etapa_iv_v.pdf
+    codigo: "FLECEO",
+    nombre: "La Flecha (Aluar)",
+    fuente: "eolica",
+    provincia: "chubut",
+    en: [-65.39, -42.73],
+    mw: null,
+  },
+  {
+    // Site of the extension in AES's environmental study:
+    // https://www.ambiente.gba.gob.ar/ParticipacionCiudadana/ADENDA%203.pdf
+    codigo: "VBONEO",
+    nombre: "Vientos Bonaerenses III",
+    fuente: "eolica",
+    provincia: "buenos-aires",
+    en: [-62.205, -38.385],
+    mw: null,
+    aproximada: true,
+  },
+  {
+    // No coordinates published: the Pourtalé area, partido de Olavarría, which
+    // is where PCR says it is.
+    codigo: "OLA1EO",
+    nombre: "Olavarría",
+    fuente: "eolica",
+    provincia: "buenos-aires",
+    en: [-60.5906, -37.0207],
+    mw: null,
+    aproximada: true,
+  },
+];
 
 /** Rows that carry no province, placed by hand. */
 const PROVINCIA_POR_CODIGO: Record<string, ProvinciaId> = {
@@ -400,7 +476,7 @@ export function buildCentrales(csv: string): CentralRegistro[] {
     const { coordinates } = JSON.parse(row.geojson) as {
       coordinates: [number, number];
     };
-    const [lon, lat] = coordinates;
+    const [lon, lat] = UBICACION_CORREGIDA[codigo ?? ""] ?? coordinates;
     if (!(lon > -74 && lon < -53 && lat > -56 && lat < -21)) {
       throw new Error(`${label}: outside Argentina at ${lon}, ${lat}`);
     }
@@ -415,11 +491,29 @@ export function buildCentrales(csv: string): CentralRegistro[] {
       ...(/aislad/i.test(row.sistema) ? { aislada: true as const } : {}),
     };
   });
-  return plants.sort(
-    (a, b) =>
-      a.provincia.localeCompare(b.provincia) ||
-      a.nombre.localeCompare(b.nombre, "es") ||
-      (a.codigo ?? "").localeCompare(b.codigo ?? "") ||
-      a.en[0] - b.en[0],
-  );
+  return plants.sort(porLugar);
 }
+
+/** The registry plus what it is missing, and which of our additions it has
+ * caught up with and can be deleted from `AGREGADAS`. */
+export function completar(plants: readonly CentralRegistro[]): {
+  centrales: CentralRegistro[];
+  sobran: string[];
+} {
+  const codes = new Set(plants.map((plant) => plant.codigo));
+  return {
+    centrales: [
+      ...plants,
+      ...AGREGADAS.filter((plant) => !codes.has(plant.codigo)),
+    ].sort(porLugar),
+    sobran: AGREGADAS.flatMap(({ codigo }) =>
+      codigo && codes.has(codigo) ? [codigo] : [],
+    ),
+  };
+}
+
+const porLugar = (a: CentralRegistro, b: CentralRegistro): number =>
+  a.provincia.localeCompare(b.provincia) ||
+  a.nombre.localeCompare(b.nombre, "es") ||
+  (a.codigo ?? "").localeCompare(b.codigo ?? "") ||
+  a.en[0] - b.en[0];

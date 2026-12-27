@@ -415,7 +415,7 @@ export const CI_CONTENT_FIXTURES: readonly ContentDocument[] = [
     section: "energia",
     slug: "centrales-nucleares",
     status: "published",
-    body: '## Una página del atlas de CI\n\nEsta página mínima comprueba que una página del atlas compila, dibuja el mapa y se renderiza durante el build.\n\n<AtlasMapa fuente="nuclear" />\n\n<HuellaFactor />\n\n<HuellaCalculadora />\n\n<HuellaMensual />\n\n<HuellaOrigen />\n\n<HuellaDoceMeses />\n\n<HuellaFactorOficial />\n\n<NuclearCifras />\n\n<NuclearTabla />\n\n<NuclearMensual />\n\n<NuclearPotencia />\n\n<NuclearHogares />\n\n<NuclearFicha central="embalse" />\n\n<Fuentes />\n',
+    body: '## Una página del atlas de CI\n\nEsta página mínima comprueba que una página del atlas compila, dibuja el mapa y se renderiza durante el build.\n\n<AtlasMapa fuente="nuclear" />\n\n<HuellaFactor />\n\n<HuellaCalculadora />\n\n<HuellaMensual />\n\n<HuellaOrigen />\n\n<HuellaDoceMeses />\n\n<HuellaFactorOficial />\n\n<NuclearCifras />\n\n<NuclearTabla />\n\n<NuclearMensual />\n\n<NuclearPotencia />\n\n<NuclearHogares />\n\n<NuclearFicha central="embalse" />\n\n<EolicaCifras />\n\n<EolicaHogares />\n\n<EolicaMensual />\n\n<EolicaPotencia />\n\n<EolicaProvincias />\n\n<EolicaTabla />\n\n<Fuentes />\n',
     title: "Página del atlas de prueba para CI",
     titleTag: null,
     description:

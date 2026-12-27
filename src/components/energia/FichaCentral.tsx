@@ -39,6 +39,7 @@ export function FichaCentral({
 }) {
   const t = copy.map.plant;
   const nuclear = nuclearPorCodigo(central.id);
+  const { parque } = central;
   const cerrar = useRef<HTMLButtonElement>(null);
   // Opened from the list by keyboard, the focus belongs in the card. Opened
   // with a finger or a mouse it stays put, so the page does not scroll.
@@ -52,6 +53,7 @@ export function FichaCentral({
     BINACIONALES.has(central.id) && t.shared,
     central.aislada && t.isolated,
     central.registro && !central.aislada && t.registry,
+    central.aproximada && t.approximate,
   ].filter((nota): nota is string => Boolean(nota));
 
   return (
@@ -119,6 +121,24 @@ export function FichaCentral({
               : gwh(central.mwh12, locale)
           }
         />
+        {parque && (
+          <>
+            {parque.mw !== undefined && (
+              <Dato
+                nombre={t.farm}
+                valor={interpolate(t.farmTotal, {
+                  parque: parque.nombre,
+                  potencia: mw(parque.mw, locale),
+                })}
+                ancho
+              />
+            )}
+            {parque.empresa && (
+              <Dato nombre={t.company} valor={parque.empresa} letra />
+            )}
+            <Dato nombre={t.since} valor={String(parque.desde)} />
+          </>
+        )}
         {nuclear && (
           <>
             <Dato nombre={t.operator} valor={OPERADOR_NUCLEAR} ancho />
@@ -149,11 +169,14 @@ function Dato({
   nombre,
   valor,
   ancho = false,
+  letra = ancho,
 }: {
   nombre: string;
   valor: string;
-  /** Words rather than a figure: the whole width, in the text face. */
+  /** The whole width, for more words than half of it holds. */
   ancho?: boolean;
+  /** Words rather than a figure: in the text face. */
+  letra?: boolean;
 }) {
   return (
     <div className={cn(ancho && "col-span-2")}>
@@ -161,7 +184,7 @@ function Dato({
       <dd
         className={cn(
           "m-0 mt-0.5 text-ink",
-          ancho ? "font-prose text-[13px]" : "font-mono text-[13.5px]",
+          letra ? "font-prose text-[13px]" : "font-mono text-[13.5px]",
         )}
       >
         {valor}

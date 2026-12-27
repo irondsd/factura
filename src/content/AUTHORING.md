@@ -502,6 +502,15 @@ other data page (§4, A data page; §7). What is particular to them:
   state, connection date and fuel are in `energia/nucleares.ts`, read off
   Nucleoeléctrica Argentina's site; capacity counts a plant that is stopped, so
   never call installed capacity what the plants are producing.
+- **The wind page** (`parques-eolicos`) is built from `<EolicaCifras />`,
+  `<EolicaProvincias />`, `<EolicaMensual />`, `<EolicaPotencia />`,
+  `<EolicaHogares />` and `<EolicaTabla />` (every farm, with search, province
+  and order), next to `<AtlasMapa fuente="eolica" />`, which on this page shades
+  the provinces by wind generation and filters the table when a province is
+  chosen. CAMMESA counts grid connections, and `energia/eolicos.ts` groups them
+  into farms the way their owners present them, so say the rule wherever the
+  page says how many farms there are: other counts use another one. A farm's
+  year is the one in which CAMMESA began to count its capacity.
 - **The figures come from CAMMESA and cover electricity only.** Gas, fuels and
   the rest of the energy balance are outside; a page that says "energía" for
   them is wrong. The city and the province of Buenos Aires are one row, and
@@ -521,6 +530,9 @@ other data page (§4, A data page; §7). What is particular to them:
   `factor-emision-oficial.json` when it publishes a new year. At each refresh
   also read the plants' state on na-sa.com.ar and update `estado` and
   `ESTADO_CONSULTADO` in `nucleares.ts`: it is dated on the page.
+  A new wind farm stops the build until `eolicos.ts` gives it a name, a company
+  and a year; if the registry does not list it, its place goes in `AGREGADAS`
+  in `scripts/lib/centrales.ts`.
   `bun run data:centrales` once a quarter for the plant registry. Both imports
   write JSON under `src/content/energia/data` and need a deploy.
 

@@ -1989,6 +1989,9 @@
         "generacion": "Generación",
         "balance": "Generación / demanda"
       },
+      "sourceLayers": {
+        "eolica": "Generación eólica"
+      },
       "layerUnits": {
         "demanda": "GWh en el mes",
         "generacion": "GWh en el mes",
@@ -2027,7 +2030,12 @@
           "extension": "Parada por extensión de vida"
         },
         "stateAsOf": "{estado}, al {fecha}",
-        "sameSite": "Centrales en este sitio"
+        "sameSite": "Centrales en este sitio",
+        "farm": "Parte del parque",
+        "farmTotal": "{parque}, {potencia} en total",
+        "company": "Empresa",
+        "since": "El parque funciona desde",
+        "approximate": "La ubicación es aproximada."
       },
       "profile": {
         "demand": "Demanda",

@@ -1989,6 +1989,9 @@
         "generacion": "Generation",
         "balance": "Generation / demand"
       },
+      "sourceLayers": {
+        "eolica": "Wind generation"
+      },
       "layerUnits": {
         "demanda": "GWh in the month",
         "generacion": "GWh in the month",
@@ -2027,7 +2030,12 @@
           "extension": "Shut down for life extension"
         },
         "stateAsOf": "{estado}, as of {fecha}",
-        "sameSite": "Plants on this site"
+        "sameSite": "Plants on this site",
+        "farm": "Part of",
+        "farmTotal": "{parque} wind farm, {potencia} in total",
+        "company": "Company",
+        "since": "Wind farm running since",
+        "approximate": "The location is approximate."
       },
       "profile": {
         "demand": "Demand",

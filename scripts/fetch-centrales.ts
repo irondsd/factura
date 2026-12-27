@@ -12,6 +12,9 @@
  * and joined by plant code in `src/content/energia/centrales.ts`. Run this one
  * after that one when a new plant shows up in the «sin ubicación» count.
  *
+ * The few plants CAMMESA counts and the registry lacks are added by hand in
+ * `scripts/lib/centrales.ts` (`AGREGADAS`), each with where its place was read.
+ *
  * It refuses to write when a row has an unknown technology or province, sits
  * outside Argentina or repeats a code, and when the file lost more than a tenth
  * of the plants we already had.
@@ -21,7 +24,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildCentrales, type CentralRegistro } from "./lib/centrales";
+import {
+  buildCentrales,
+  completar,
+  type CentralRegistro,
+} from "./lib/centrales";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "../src/content/energia/data");
@@ -43,7 +50,7 @@ async function load(): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const plants = buildCentrales(await load());
+  const { centrales: plants, sobran } = completar(buildCentrales(await load()));
   const stored = existsSync(OUT)
     ? (
         JSON.parse(readFileSync(OUT, "utf8")) as {
@@ -71,6 +78,9 @@ async function main(): Promise<void> {
       `plants      ${plants.length} (we had ${stored})`,
       `with a code CAMMESA uses   ${joined}`,
       `without capacity here      ${plants.filter((p) => p.mw === null).length}`,
+      ...(sobran.length
+        ? [`now in the registry, delete from AGREGADAS: ${sobran.join(", ")}`]
+        : []),
     ].join("\n"),
   );
   if (args.includes("--dry-run")) return;

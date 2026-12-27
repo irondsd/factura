@@ -318,6 +318,35 @@ export function yearlyCapacity(
   });
 }
 
+/** When each plant of one source went into commercial operation, by plant code,
+ * as "YYYY-MM-DD". A plant with several machines gets the latest of their
+ * dates, and one that was extended carries the date of the extension, so this
+ * says when capacity last grew, not when the plant opened. CAMMESA leaves the
+ * column blank for what was running before 2019. */
+export function commercialDates(
+  grid: readonly Cell[][],
+  source: Fuente,
+): Record<string, string> {
+  const dates: Record<string, string> = {};
+  for (const row of detail(grid, "POTENCIA INSTALADA [MW]")) {
+    if (FUENTE_POR_NOMBRE[text(row.TECNOLOGIA)] !== source) continue;
+    const column = Object.keys(row).find((name) =>
+      name.startsWith("FECHA HABILITACIÓN COMERCIAL"),
+    );
+    if (!column) throw new Error("capacity: no commercial operation dates");
+    const serial = row[column];
+    if (typeof serial !== "number") continue;
+    const date = new Date(Date.UTC(1899, 11, 30) + serial * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
+    const code = text(row.CENTRAL);
+    if (!dates[code] || date > dates[code]) dates[code] = date;
+  }
+  return Object.fromEntries(
+    Object.entries(dates).sort(([a], [b]) => a.localeCompare(b)),
+  );
+}
+
 /** The fuels CAMMESA burns, by the name «Factor de Emisión» gives them. */
 export const COMBUSTIBLES = {
   gas: "GAS NATURAL",

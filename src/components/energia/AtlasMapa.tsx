@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { Enlazada } from "./Enlazada";
 import { mesLargo } from "./formato";
-import { MapaAtlas } from "./MapaAtlas";
+import { type FuenteConCapa, MapaAtlas } from "./MapaAtlas";
 
 /** The atlas map with its source line: the front page's centrepiece, and
  * `<AtlasMapa fuente="nuclear" />` in the body of any page under it, opened on
@@ -33,6 +33,11 @@ export async function AtlasMapa({
         copy={{ fuentes: t.atlas.fuentes, map: t.atlas.map }}
         locale={locale}
         fuente={fuente}
+        capaFuente={
+          fuente && fuente in t.atlas.map.sourceLayers
+            ? (fuente as FuenteConCapa)
+            : undefined
+        }
       />
     </DataFigure>
   );
