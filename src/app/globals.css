@@ -199,6 +199,11 @@
   --color-muted-faint: var(--muted-faint);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  /* Overrides --color-accent for `text-*` utilities only: the bright accent is
+     under 4.5:1 on every surface here, so `text-accent` gets the darker shade
+     while borders and fills keep the bright one. The wordmark dot is a brand
+     mark, not text to read, and opts out with `text-(--accent)`. */
+  --text-color-accent: var(--accent-text);
   --color-ok: var(--ok);
   /* Trustpilot's own star green, on the footer's review link — the one colour
      in the chrome that isn't ours. */

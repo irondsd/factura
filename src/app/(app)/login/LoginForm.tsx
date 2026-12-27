@@ -124,7 +124,7 @@ export function LoginForm({
     <div className="flex min-h-screen flex-col items-center justify-center px-5 py-10 text-center">
       <div className="fd-panel w-full max-w-[420px] px-6 py-9 shadow-receipt sm:px-10 sm:py-11">
         <span className="font-display font-semibold text-[34px] tracking-tight">
-          Factura<span className="text-accent">.</span>
+          Factura<span className="text-(--accent)">.</span>
         </span>
 
         {shareDenied && (

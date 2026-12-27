@@ -40,7 +40,7 @@ export function Wordmark({ size = 34 }: { size?: number | string }) {
       className="font-display font-medium tracking-tight text-ink leading-none"
       style={{ fontSize: size }}
     >
-      Factura<span className="text-accent">.</span>
+      Factura<span className="text-(--accent)">.</span>
     </span>
   );
 }

@@ -90,7 +90,7 @@ export async function TrustBlock({
               as a section the reader is meant to have arrived at. */}
           <h2 className="font-display font-medium text-[21px] @4xl:text-[26px] leading-[1.15] tracking-tight text-ink m-0">
             {title}
-            <span className="text-accent">.</span>
+            <span className="text-(--accent)">.</span>
           </h2>
           {/* The ledger counting itself, the way a printed slip does. Decoration,
               so it stays out of the accessibility tree. */}

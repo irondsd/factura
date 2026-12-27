@@ -66,7 +66,7 @@ export function CmsShell({
             href="/cms"
             className="shrink-0 font-display font-medium text-[26px] tracking-[-0.04em] no-underline text-ink"
           >
-            Factura<span className="text-accent">.</span>CMS
+            Factura<span className="text-(--accent)">.</span>CMS
           </Link>
           <CmsNav links={NAV} />
           <div className="ml-auto lg:ml-0">
