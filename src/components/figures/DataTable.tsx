@@ -43,7 +43,8 @@ export type DataColumn<Row> = {
   /** Render this column's cells as `<th scope="row">` rather than `<td>`.
    * For a table whose first column names the thing each row is about, which is
    * what lets a screen reader say the name again on every value it reads out.
-   * Styling is unchanged — it still gets `fd-td`. */
+   * It still reads like a `<td>`: `fd-rowhead` undoes the centring and bold a
+   * browser gives every `<th>`, and `cellClassName` can override either. */
   rowHeader?: boolean;
 };
 
@@ -104,6 +105,7 @@ export function DataTable<Row>({
       {columns.map((column, i) => {
         const cellClass = cn(
           "fd-td",
+          column.rowHeader && "fd-rowhead",
           column.numeric && "fd-num",
           typeof column.cellClassName === "function"
             ? column.cellClassName(row)

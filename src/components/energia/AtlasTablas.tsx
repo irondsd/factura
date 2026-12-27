@@ -176,17 +176,21 @@ export function TablaProvincias({
     {
       header: `${t.generation} (GWh)`,
       numeric: true,
+      headClassName: "sm:pl-3",
+      cellClassName: "sm:pl-3",
       cell: (fila) => numero(fila.generacion / 1000, locale),
     },
     {
       header: t.ratio,
       numeric: true,
+      headClassName: "sm:pl-3",
+      cellClassName: "sm:pl-3",
       cell: (fila) => pct(fila.balance, locale),
     },
     {
       header: t.main,
-      headClassName: estrecha,
-      cellClassName: estrecha,
+      headClassName: cn("pl-4", estrecha),
+      cellClassName: cn("pl-4", estrecha),
       cell: (fila) =>
         fila.principal && (
           <span className="whitespace-nowrap">
