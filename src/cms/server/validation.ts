@@ -1,5 +1,5 @@
 import "server-only";
-import { assertContentRenders } from "@/content-system/render/renderContent";
+import { assertContentRenders } from "@/content-system/render/compile";
 import {
   buildContentIndex,
   type CollectionEntry,

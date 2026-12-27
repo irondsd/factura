@@ -8,6 +8,11 @@ export default defineConfig({
       // Next resolves this marker itself; Node cannot. See the stub for why an
       // empty module is the right answer here.
       "server-only": path.resolve(__dirname, "test/stubs/server-only.ts"),
+      // The alias Next's own bundler applies in the App Router. The package's
+      // default entry is the Pages Router one, which renders nothing on the
+      // server until its loaders are preloaded, so a lazy figure would come out
+      // empty here and full on the site.
+      "next/dynamic": "next/dist/shared/lib/app-dynamic.js",
     },
   },
   test: {
