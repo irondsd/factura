@@ -273,10 +273,13 @@ function assertKnownFigures(rows: Map<string, Record<string, number>>): void {
     // the June release. These figures also guard the current positional map.
     { period: "2026-06", id: "tipo1", expect: 1_511_139.53 },
     { period: "2026-06", id: "tipo2", expect: 1_443_877.67 },
-    { period: "2026-06", id: "tipo3", expect: 1_810_091.10 },
+    { period: "2026-06", id: "tipo3", expect: 1_810_091.1 },
     { period: "2026-06", id: "tipo4", expect: 1_623_156.29 },
     { period: "2026-06", id: "total", expect: 1_549_509.11 },
-    { period: "2026-09", id: "total", expect: 1_665_347.02 },
+    // September came out provisional at 1.665.347,02 and was revised in the
+    // November 2026 workbook. Only settled months belong in this list: a
+    // provisional one fails the next refresh over a revision, not a reorder.
+    { period: "2026-09", id: "total", expect: 1_665_317.74 },
   ];
   for (const { period, id, expect } of known) {
     const got = rows.get(period)?.[id];
@@ -293,14 +296,16 @@ function assertKnownFigures(rows: Map<string, Record<string, number>>): void {
 
 /** Guard the ICC column mapping and the latest official levels, including the
  * June revision carried into the September workbook. */
-function assertKnownIccFigures(rows: Map<string, Record<string, number>>): void {
+function assertKnownIccFigures(
+  rows: Map<string, Record<string, number>>,
+): void {
   const known: { period: string; id: string; expect: number }[] = [
     { period: "2026-06", id: "nivel", expect: 32_924.28 },
     { period: "2026-06", id: "materiales", expect: 34_331.81 },
     { period: "2026-06", id: "manoObra", expect: 32_431.58 },
-    { period: "2026-06", id: "gastosGenerales", expect: 27_314.60 },
-    { period: "2026-09", id: "nivel", expect: 35_386.03 },
-    { period: "2026-09", id: "materiales", expect: 35_934.56 },
+    { period: "2026-06", id: "gastosGenerales", expect: 27_314.6 },
+    { period: "2026-09", id: "nivel", expect: 35_385.49 },
+    { period: "2026-09", id: "materiales", expect: 35_933.43 },
     { period: "2026-09", id: "manoObra", expect: 35_905.66 },
     { period: "2026-09", id: "gastosGenerales", expect: 29_461.26 },
   ];

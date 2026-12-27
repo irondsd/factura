@@ -190,8 +190,11 @@ function municipios(items: Item[]): Row[] {
       .map((c) => c.s)
       .join(" ")
       .trim();
-    const usd = cells.filter((c) => c.x >= 505 && c.x < 628 && NUM.test(c.s));
-    const pcts = cells.filter((c) => c.x >= 628 && PCT.test(c.s));
+    // The figure and the percentages are told apart by the "%", not by an x
+    // bound between them: the "mes" column drifts a point or two per issue, and
+    // the August 2026 Oeste report starts it left of where it had always been.
+    const usd = cells.filter((c) => c.x >= 505 && NUM.test(c.s));
+    const pcts = cells.filter((c) => c.x >= 505 && PCT.test(c.s));
     // A row that isn't name + one figure + two percentages is not a data row.
     if (!name || usd.length !== 1 || pcts.length !== 2) continue;
     out.push({
@@ -255,11 +258,19 @@ const addMonths = (p: string, n: number): string => {
 
 /** Zonaprop files a report under the month it was *published*, which is the
  * month after the data — except when it slips, which it does. Both are tried. */
-const urlsFor = (slug: string, period: string): string[] =>
-  [1, 2].map(
-    (off) =>
-      `${BASE}/${addMonths(period, off).replace("-", "/")}/INDEX_GBA_${slug}_REPORTE_${period}.pdf`,
+const urlsFor = (slug: string, period: string): string[] => {
+  // The Norte report for July 2026 was uploaded without the zone in its name.
+  const names =
+    slug === "NORTE"
+      ? [`INDEX_GBA_NORTE_REPORTE_${period}`, `INDEX_GBA_REPORTE_${period}`]
+      : [`INDEX_GBA_${slug}_REPORTE_${period}`];
+  return [1, 2].flatMap((off) =>
+    names.map(
+      (name) =>
+        `${BASE}/${addMonths(period, off).replace("-", "/")}/${name}.pdf`,
+    ),
   );
+};
 
 async function download(urls: string[]): Promise<Uint8Array | null> {
   for (const url of urls) {

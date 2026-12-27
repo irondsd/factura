@@ -21,12 +21,12 @@ import raw from "./venta-pba.json";
 //     agency publishes the province's. This is a listings portal's own index,
 //     and every page that renders it has to say so. `SOURCE_KIND` exists to
 //     stop that caveat being forgotten in a caption.
-//   • **The history is ten months and cannot be extended backwards.** Zonaprop
+//   • **The history is short and cannot be extended backwards.** Zonaprop
 //     deletes each PDF about eleven months after publishing it, so the series
 //     begins where Factura started collecting rather than where the source
 //     begins. `scripts/fetch-pba-inmobiliario.ts` accumulates; see its header.
-//   • **A missing month is normal.** 2026-02 was never captured, and one report
-//     failed to publish in 2026-04. `null` means "no figure for this partido
+//   • **A missing month is normal.** 2026-02 was never captured, 2026-07 has
+//     only Norte and 2026-10 has no Sur. `null` means "no figure for this partido
 //     this month", never zero, and the gaps are not at the same place for every
 //     partido.
 //
@@ -69,7 +69,21 @@ const DATA = raw as unknown as {
 /** Every month in the dataset, oldest first, as `YYYY-MM`. */
 export const PERIODS: readonly string[] = DATA.periods;
 
-export const LAST_PERIOD = PERIODS[PERIODS.length - 1];
+/** The newest month in the file, complete or not. Only the history chart reads
+ * it: a line can stop early, a map cannot. */
+export const LAST_COLLECTED = PERIODS[PERIODS.length - 1];
+
+/** The newest month with a figure for every priced partido, which is what the
+ * map, the table and the rankings show. Zonaprop's three zone reports do not
+ * always all appear (October 2026 has no Sur), and a ranking of the zones that
+ * did would name the wrong cheapest partido without looking wrong. */
+export const LAST_PERIOD = (() => {
+  const complete = PERIODS.filter((_, i) =>
+    PRICED.every((p) => DATA.partidos[p.id]?.usd[i] != null),
+  );
+  if (!complete.length) throw new Error("venta-pba: no complete period");
+  return complete[complete.length - 1];
+})();
 
 /** Named in every figure's source note, because "who says so" is the first
  * thing a reader has to know about a number nobody official publishes. */

@@ -43,6 +43,8 @@ describe("absa-tarifas", () => {
     expect(vmAt("202608")).toBe(314.71);
     expect(vmAt("202609")).toBe(314.71);
     expect(vmAt("202610")).toBe(335.24);
+    expect(vmAt("202611")).toBe(335.24);
+    expect(vmAt("202612")).toBe(346.88);
     expect(STEPS.some((s) => s.period === "202604")).toBe(false);
   });
 
@@ -56,6 +58,7 @@ describe("absa-tarifas", () => {
       "RESO-2026-448-GDEBA-MIYSPGP",
       "RESO-2026-600-GDEBA-MIYSPGP",
       "RESO-2026-754-GDEBA-MIYSPGP",
+      "RESO-2026-885-GDEBA-MIYSPGP",
     ]);
     expect(STEPS.every((step) => step.official)).toBe(true);
   });
@@ -86,11 +89,14 @@ describe("absa-tarifas", () => {
     // The nominal series runs ahead of the deflated one by design — a decree is
     // published before it applies. Every month past the IPC must carry a null
     // rather than an index silently held over from the last published month.
-    expect(REAL_THROUGH).toBe("202609");
+    expect(REAL_THROUGH).toBe("202611");
     expect(REAL_THROUGH).toBe(IPC[IPC.length - 1].period);
-    expect(IPC[IPC.length - 1]).toEqual({ period: "202609", index: 12523.1733 });
+    expect(IPC[IPC.length - 1]).toEqual({
+      period: "202611",
+      index: 12995.8494,
+    });
     expect(MONTHS[MONTHS.length - 1].period).toBe(LAST_STEP.period);
-    expect(MONTHS[MONTHS.length - 1].period).toBe("202610");
+    expect(MONTHS[MONTHS.length - 1].period).toBe("202612");
     expect(MONTHS[MONTHS.length - 1].realGap).toBeNull();
     for (const m of MONTHS) {
       const hasIpc = IPC.some((r) => r.period === m.period);
@@ -101,20 +107,22 @@ describe("absa-tarifas", () => {
 
   it("finds the lag and the overshoot the page describes", () => {
     // The narrative: fourteen months losing ground, then a correction that
-    // overshot. If either sign flips, the prose is wrong.
+    // overshot and has stayed ahead since. If a sign flips, the prose is wrong.
     expect(WORST_LAG.realGap).toBeLessThan(0);
     expect(WORST_LAG.period).toBe("202511");
-    expect(PEAK_REAL.realGap).toBeGreaterThan(0);
-    expect(PEAK_REAL.period).toBe("202602");
     // The correction lands the month the 40 % takes effect, not before it.
-    expect(Number(PEAK_REAL.period)).toBeGreaterThan(Number(WORST_LAG.period));
+    const ahead = MONTHS.filter((m) => m.realGap !== null && m.realGap > 0);
+    expect(ahead[0].period).toBe("202602");
+    // The peak moves with each update: October 2026 passed February's.
+    expect(PEAK_REAL.realGap).toBeGreaterThan(ahead[0].realGap as number);
+    expect(PEAK_REAL.period).toBe("202610");
   });
 
   it("computes the 2026 cumulative the headline uses", () => {
-    expect(LAST_STEP.period).toBe("202610");
-    expect(LAST_STEP.vm).toBe(335.24);
-    expect(changeBetween("202608", "202610")).toBeCloseTo(6.5, 1);
-    expect(CUMULATIVE_2026).toBeCloseTo(70.4, 1);
+    expect(LAST_STEP.period).toBe("202612");
+    expect(LAST_STEP.vm).toBe(346.88);
+    expect(changeBetween("202610", "202612")).toBeCloseTo(3.5, 1);
+    expect(CUMULATIVE_2026).toBeCloseTo(76.3, 1);
     expect(changeBetween("202512", "202602")).toBeCloseTo(40, 1);
   });
 });

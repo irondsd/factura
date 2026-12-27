@@ -29,10 +29,10 @@ import { niceTicks } from "@/lib/svg-chart";
 // heading, the figures and the control; only the plot waits for the browser.
 //
 // ── Gaps are drawn as gaps ────────────────────────────────────────────────
-// `connectNulls` is deliberately off. Two months are missing from the series —
-// nothing was captured in 2026-02, and one report failed to appear in
-// 2026-04 — and bridging them would draw a straight line through a month
-// nobody observed. A broken line is the honest rendering of a broken record.
+// `connectNulls` is deliberately off. Some months lack a zone's report (2026-04,
+// 2026-07 and 2026-10 so far), and bridging them would draw a straight line
+// through a month nobody observed. A broken line is the honest rendering of a
+// broken record.
 
 export type SerieRow = {
   /** `YYYY-MM`, the join key. */

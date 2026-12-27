@@ -7,6 +7,7 @@ import {
 import {
   formatPct,
   formatUsd,
+  LAST_COLLECTED,
   LAST_PERIOD,
   PERIODS,
   periodLabel,
@@ -21,10 +22,9 @@ import { partidosOfZona, ZONAS } from "@/content/shared/pba";
 // instead of across the geography.
 //
 // ── What this figure is honest about ──────────────────────────────────────
-// Ten months. Not because the market is ten months old but because the source
+// A short axis. Not because the market is young but because the source
 // deletes its own back issues after about eleven, so the series begins where
-// Factura started keeping them rather than where Zonaprop's index does. It will
-// be a year long in two months and five years long in five years. The caption
+// Factura started keeping them rather than where Zonaprop's index does. The caption
 // says so, because a reader who has just been shown a decade of CABA history on
 // the neighbouring page will otherwise read the short axis as a short market.
 //
@@ -83,11 +83,15 @@ export function VentaPbaHistoria() {
       note={
         <>
           La serie arranca en {periodLabel(PERIODS[0])} y llega hasta{" "}
-          {periodLabel(LAST_PERIOD)}. Es corta por una razón que conviene decir:{" "}
-          {SOURCE} publica un informe por mes y da de baja los anteriores al
-          cabo de unos once meses, así que esta serie empieza cuando Factura
-          empezó a guardarlos y se alarga un mes por mes. La variación anual de
-          cada partido sí mira doce meses atrás, porque la publica la fuente.
+          {periodLabel(LAST_COLLECTED)}
+          {LAST_COLLECTED === LAST_PERIOD
+            ? null
+            : `, aunque ${periodLabel(LAST_PERIOD)} es el último mes con dato en todos los partidos y el que muestran el mapa y la lista de abajo del gráfico`}
+          . Es corta por una razón que conviene decir: {SOURCE} publica un
+          informe por mes y da de baja los anteriores al cabo de unos once
+          meses, así que esta serie empieza cuando Factura empezó a guardarlos y
+          se alarga un mes por mes. La variación anual de cada partido sí mira
+          doce meses atrás, porque la publica la fuente.
         </>
       }
     >
