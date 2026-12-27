@@ -6,6 +6,7 @@ import {
   contentDocumentTag,
   contentRenderableTag,
   contentTag,
+  discoveryTag,
   insightsTag,
   locationsTag,
 } from "@/content-system/repository/tags";
@@ -76,6 +77,10 @@ export type PublicCacheScope = "listings" | "page";
  *   document tag reaches its own route, and the cached 404 of a slug that did
  *   not resolve until this write.
  *
+ * - **The discovery files expire now too**, whenever a listing moved: a crawler
+ *   that fetches the sitemap once in a few days must not be handed the copy from
+ *   before the publish. Three routes, which the section tag refreshes anyway.
+ *
  * Without `slugs` (a category, author or media edit) no single page was taken
  * up or down, so the whole section's documents and its category rows are
  * marked stale.
@@ -91,6 +96,7 @@ export function revalidatePublicContent(
     scope === "page" ? contentRenderableTag(section) : contentTag(section),
     "max",
   );
+  if (scope === "listings") revalidateTag(discoveryTag, { expire: 0 });
   if (!slugs) {
     revalidateTag(contentDocumentsTag(section), "max");
     revalidateTag(contentCategoriesTag(section), "max");

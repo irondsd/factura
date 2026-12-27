@@ -139,6 +139,9 @@ the rule is to reach as few routes as the change needs:
   document tags of the pages that went up, came down or moved are expired
   outright (`{ expire: 0 }`), so a withdrawn page stops serving on the next
   request and a new one stops being a cached 404.
+- The discovery files (sitemap, `feed.xml`, `llms.txt`) are expired outright too,
+  under `content:discovery`: a crawler that comes every few days would otherwise
+  always get the copy from before the last publish.
 - Articles do not carry the section tag. Their category chips read
   `content:<section>:categories`, and a guide's related rail is cached per page
   under `content:guias:rail:<slug>`. On a write that changes what is published,

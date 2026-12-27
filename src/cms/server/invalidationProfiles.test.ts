@@ -25,10 +25,11 @@ beforeEach(() => {
 });
 
 describe("a publication", () => {
-  it("marks the section stale and expires only the named page", () => {
+  it("marks the section stale and expires only the named page and the discovery files", () => {
     revalidatePublicContent("guias", ["una-guia"]);
     expect(calls).toEqual([
       ["content:guias", "max"],
+      ["content:discovery", { expire: 0 }],
       ["content:guias:doc:una-guia", { expire: 0 }],
     ]);
   });
@@ -36,6 +37,7 @@ describe("a publication", () => {
   it("expires every named page, as a rename's two addresses", () => {
     revalidatePublicContent("guias", ["vieja", "nueva"]);
     expect(calls.filter(([, profile]) => profile !== "max")).toEqual([
+      ["content:discovery", { expire: 0 }],
       ["content:guias:doc:vieja", { expire: 0 }],
       ["content:guias:doc:nueva", { expire: 0 }],
     ]);
@@ -53,19 +55,23 @@ describe("a preview-only change", () => {
 });
 
 describe("a section-wide edit", () => {
-  it("deletes nothing when no page is named", () => {
+  it("deletes only the discovery files when no page is named", () => {
     revalidatePublicContent("guias");
     expect(calls).toEqual([
       ["content:guias", "max"],
+      ["content:discovery", { expire: 0 }],
       ["content:guias:docs", "max"],
       ["content:guias:categories", "max"],
     ]);
   });
 
-  it("deletes nothing for a location or an insight", () => {
+  it("deletes no page for a location or an insight", () => {
     revalidatePublicLocations();
     revalidatePublicInsights();
-    expect(calls.length).toBeGreaterThan(0);
-    expect(calls.every(([, profile]) => profile === "max")).toBe(true);
+    const deleted = calls.filter(([, profile]) => profile !== "max");
+    expect(calls.length).toBeGreaterThan(deleted.length);
+    expect(new Set(deleted.map(([tag]) => tag))).toEqual(
+      new Set(["content:discovery"]),
+    );
   });
 });
