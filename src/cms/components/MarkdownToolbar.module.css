@@ -59,7 +59,7 @@
 .summary:hover,
 .blockSelect:hover {
   border-color: var(--line);
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--card);
 }
 
@@ -94,7 +94,7 @@
 .more[open] .summary {
   border-color: var(--accent);
   background: var(--card);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .menu {
@@ -128,7 +128,7 @@
 
 .menuItem:hover {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .menuShortcut {
