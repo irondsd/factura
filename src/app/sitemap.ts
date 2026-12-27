@@ -53,10 +53,11 @@ const LANDING: {
 ];
 
 // How long a generated sitemap may stand before it is rebuilt regardless of
-// tags. The tags are the update path: a publish expires `content:<section>`,
-// this route inherits that tag from the reads below, and the next request
-// re-renders it within seconds. This line bounds how long a render that went
-// wrong anyway can survive.
+// tags. The tags are the update path: a publish expires `content:discovery`,
+// which this route picks up from `publicContentVersions`, and the next request
+// waits for a new render. This line bounds how long a render that went wrong
+// anyway can survive. Both need Next 16.5 or later to reach Vercel at all (see
+// `@/content-system/repository/versions`).
 //
 // It used to bound nothing. A route does re-render on this TTL, but every read
 // below was a `revalidate: false` entry private to this route's bundle

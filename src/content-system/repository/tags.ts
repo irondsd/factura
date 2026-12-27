@@ -87,6 +87,16 @@ export const contentRailTag = (section: ContentSection, slug: string): string =>
 /** The one global registry read by articles, hubs and discovery surfaces. */
 export const locationsTag = "content:locations";
 
+/** The discovery files: the sitemap, `/feed.xml` and `/llms.txt`. They carry
+ * the section tags too, but those are only marked stale, and a stale route is
+ * served once more before it catches up. For a page that is a visitor behind by
+ * one view; for a file a crawler fetches every few days it means the crawler
+ * always gets the version before the last publish. So the CMS expires this one
+ * outright, and the first fetch after a publish is already right. Only the
+ * route carries it (`./versions`), never the cached lists it is built from, so
+ * a publish still re-reads only the section that moved. */
+export const discoveryTag = "content:discovery";
+
 /** The «destacados» list. Its own tag rather than a section's: one insight can
  * surface on the homepage and its section index, and editing it should not
  * rebuild every article in that section. What an insight *derives* from its

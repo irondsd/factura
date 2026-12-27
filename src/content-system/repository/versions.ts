@@ -2,6 +2,7 @@ import "server-only";
 import { sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { CONTENT_SECTIONS, type ContentSection } from "../types";
+import { discoveryTag } from "./tags";
 
 // What the public can currently see, as a handful of short hashes — read
 // *uncached*, on every render of the surfaces that aggregate several sections
@@ -27,6 +28,14 @@ import { CONTENT_SECTIONS, type ContentSection } from "../types";
 // database, whatever happened to any tag. So the route TTL becomes a real
 // repair floor, and the tags stay the fast path — they still purge the route
 // the moment something is published.
+//
+// That holds only for a route that is allowed to run again. Before Next 16.5
+// the build handed Vercel anything at `/sitemap.xml` as a plain static file,
+// without its TTL or its tags (vercel/next.js#100861), so the sitemap stayed
+// at its build until the next deployment whatever this module did. `next start`
+// never showed it. If a discovery file freezes again, look at the live headers
+// first: `accept-ranges` with a `filename` and an `age` past the TTL is a static
+// file, not a stale cache.
 //
 // The fingerprint covers exactly what a listing can show: which pages are
 // public, at which address, through which revision (a publish or a rename
@@ -79,10 +88,21 @@ async function readVersions(): Promise<PublicContentVersions> {
 export const everyVersion = (versions: PublicContentVersions): string =>
   [versions.locations, ...CONTENT_SECTIONS.map((s) => versions[s])].join("|");
 
+/** Puts `discoveryTag` on the route that calls it. A route handler can only
+ * pick up a tag from a cached read, so this caches a constant: the tag is the
+ * point and the value is not. */
+const joinDiscovery = unstable_cache(async () => true, ["discovery"], {
+  revalidate: false,
+  tags: [discoveryTag],
+});
+
 /** The current fingerprints. Deliberately not cached: it is the one read that
- * has to be fresh for every other one to be allowed not to be. */
-export const publicContentVersions = (): Promise<PublicContentVersions> =>
-  readVersions();
+ * has to be fresh for every other one to be allowed not to be. Reading them is
+ * what makes a route a discovery file, so it is tagged as one here. */
+export async function publicContentVersions(): Promise<PublicContentVersions> {
+  await joinDiscovery();
+  return readVersions();
+}
 
 /** `read`, cached for as long as `version` stands.
  *

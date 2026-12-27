@@ -104,6 +104,9 @@ export function LoginForm({
       // LAN origin when this form was opened from another machine.
       callbackUrl: new URL(callbackUrl, window.location.origin).href,
     });
+    // An API route that sets a cookie and redirects, so a full navigation is the
+    // point; the router cannot follow it.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = `/api/auth/callback/resend?${qs.toString()}`;
   }
 
