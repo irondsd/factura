@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import {
   SegmentedControl,
   type SegmentedOption,
@@ -190,6 +190,21 @@ export function Delta({
       {glyph} {Math.abs(pct).toFixed(0)}%
     </span>
   );
+}
+
+/** Selection state for togglable chart legends: a set of hidden ids plus a
+ * toggle. Empty set = everything shown, which is the default. */
+export function useHiddenSet() {
+  const [hidden, setHidden] = useState<Set<string>>(() => new Set());
+  const toggle = useCallback((id: string) => {
+    setHidden((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+  return { hidden, toggle };
 }
 
 export function Legend({

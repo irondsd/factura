@@ -4,9 +4,9 @@ import dynamic from "next/dynamic";
 
 // Client-side lazy boundary; see IpcChartBody for the reason it is separate
 // from the interactive implementation.
+export type { Marker } from "@/components/figures/chart-marks";
 export type {
   HistoryRow,
-  Marker,
   Point,
   RateRow,
   RateSeries,

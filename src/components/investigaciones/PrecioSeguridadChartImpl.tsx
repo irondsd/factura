@@ -1,18 +1,28 @@
 "use client";
 
 import {
-  CartesianGrid,
   ReferenceArea,
   ReferenceLine,
-  ResponsiveContainer,
   Scatter,
   ScatterChart,
-  Tooltip,
-  XAxis,
-  YAxis,
   ZAxis,
 } from "recharts";
-import { niceTicks } from "@/lib/svg-chart";
+import {
+  ACCENT,
+  BaseAxis,
+  ChartTooltip,
+  Grid,
+  Plot,
+  TipCard,
+  TipRow,
+  ValueAxis,
+} from "@/components/figures/chart-kit";
+import { bandLabel } from "@/components/figures/chart-marks";
+import {
+  FitCurve,
+  axisTitle,
+  tightScale,
+} from "@/components/figures/chart-scatter";
 
 // The interactive half of the scatter on
 // /investigaciones/barrios-seguros-baratos-caba. The <figure> shell — caption,
@@ -28,15 +38,6 @@ import { niceTicks } from "@/lib/svg-chart";
 //   3. the barrios themselves, on top, because the whole point of a scatter is
 //      that a reader can find their own and disagree.
 
-const AXIS = "var(--line)";
-const ACCENT = "var(--accent)";
-
-const tickStyle = {
-  fontSize: 11,
-  fill: "var(--muted)",
-  fontFamily: "var(--font-mono)",
-} as const;
-
 /** "16,5k" — pesos per m², where the thousands are the only part that reads at
  * axis size. */
 const rentAxis = (v: number) =>
@@ -46,26 +47,6 @@ const rateAxis = (v: number) => Math.round(v).toString();
 const ars = (v: number) =>
   `$ ${Math.round(v).toLocaleString("es-AR", { maximumFractionDigits: 0 })}`;
 const dec1 = (v: number) => v.toFixed(1).replace(".", ",");
-
-/** An axis that fits the data rather than the round numbers around it.
- *
- * `niceTicks` widens its range out to the next round step at both ends, which is
- * right for a series read against zero. It is wrong here, where neither axis
- * starts at zero and the extra step at each end is a third of the plot spent on
- * empty space, squashing the cloud the figure exists to show. So: keep
- * `niceTicks` for *where the gridlines go*, and clip the domain to the data plus
- * a small margin, dropping ticks that fall outside. */
-function tightAxis(min: number, max: number, pad: number, target = 4) {
-  const lo = min - (max - min) * pad;
-  const hi = max + (max - min) * pad;
-  return {
-    domain: [lo, hi] as [number, number],
-    ticks: niceTicks(lo, hi, target).ticks.filter((t) => t >= lo && t <= hi),
-  };
-}
-
-const card =
-  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 export type Point = {
   id: string;
@@ -79,39 +60,36 @@ export type Point = {
   score: number;
 };
 
-function PointTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: Point }[];
-}) {
-  const p = active ? payload?.[0]?.payload : undefined;
-  if (!p) return null;
+function PointTip({ p }: { p: Point }) {
   return (
-    <div className={`${card} min-w-[230px]`}>
-      <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
-        {p.label}
-      </div>
-      <div className="flex items-center gap-2.5 mt-[3px]">
-        <span className="flex-1 text-muted">Alquiler</span>
-        <span className="font-semibold">{ars(p.rentPerMetre)}/m²</span>
-      </div>
-      <div className="flex items-center gap-2.5 mt-[3px]">
-        <span className="flex-1 text-muted">Delitos c/1.000 hab.</span>
-        <span className="font-semibold">{dec1(p.crimeRate)}</span>
-      </div>
-      <div className="flex items-center gap-2.5 mt-[3px]">
-        <span className="flex-1 text-muted">
-          {p.residual < 0 ? "Más barato" : "Más caro"} de lo esperado
-        </span>
-        <span className="text-muted">{ars(Math.abs(p.residual))}/m²</span>
-      </div>
-      <div className="flex items-center gap-2.5 mt-[3px]">
-        <span className="flex-1 text-muted">Puntaje combinado</span>
-        <span className="text-muted">{Math.round(p.score)}/100</span>
-      </div>
-    </div>
+    <TipCard width={230} title={p.label}>
+      <TipRow
+        label="Alquiler"
+        value={<>{ars(p.rentPerMetre)}/m²</>}
+        swatch={false}
+        weight="strong"
+      />
+      <TipRow
+        label="Delitos c/1.000 hab."
+        value={dec1(p.crimeRate)}
+        swatch={false}
+        weight="strong"
+      />
+      <TipRow
+        label={
+          p.residual < 0
+            ? "Más barato de lo esperado"
+            : "Más caro de lo esperado"
+        }
+        value={<>{ars(Math.abs(p.residual))}/m²</>}
+        swatch={false}
+      />
+      <TipRow
+        label="Puntaje combinado"
+        value={<>{Math.round(p.score)}/100</>}
+        swatch={false}
+      />
+    </TipCard>
   );
 }
 
@@ -132,105 +110,70 @@ export function PrecioSeguridadScatter({
 }) {
   const crimes = points.map((p) => p.crimeRate);
   const rents = points.map((p) => p.rentPerMetre);
-  const x = tightAxis(Math.min(...crimes), Math.max(...crimes), 0.06, 5);
-  const y = tightAxis(Math.min(...rents), Math.max(...rents), 0.08, 4);
+  const x = tightScale(crimes, 0.06, 5);
+  const y = tightScale(rents, 0.08, 4);
 
   return (
-    <div className="h-[320px] sm:h-[380px]">
-      <ResponsiveContainer width="100%" height="100%">
-        <ScatterChart
-          margin={{ top: 8, right: 12, left: 0, bottom: 4 }}
-          accessibilityLayer
-        >
-          <CartesianGrid stroke={AXIS} strokeDasharray="2 3" />
-          <XAxis
-            type="number"
-            dataKey="crimeRate"
-            name="Delitos cada 1.000 habitantes"
-            domain={x.domain}
-            ticks={x.ticks}
-            tick={tickStyle}
-            axisLine={{ stroke: AXIS }}
-            tickLine={false}
-            tickFormatter={rateAxis}
-            label={{
-              value: "Delitos registrados cada 1.000 hab. por año",
-              position: "insideBottom",
-              offset: -4,
-              fill: "var(--muted)",
-              fontSize: 10,
-              fontFamily: "var(--font-mono)",
-            }}
-            height={44}
-          />
-          <YAxis
-            type="number"
-            dataKey="rentPerMetre"
-            name="Alquiler"
-            width={52}
-            domain={y.domain}
-            ticks={y.ticks}
-            tick={tickStyle}
-            axisLine={false}
-            tickLine={false}
-            tickFormatter={rentAxis}
-          />
-          <ZAxis range={[42, 42]} />
+    <Plot className="h-[320px] sm:h-[380px]">
+      <ScatterChart margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
+        <Grid vertical />
+        <BaseAxis
+          type="number"
+          dataKey="crimeRate"
+          name="Delitos cada 1.000 habitantes"
+          domain={[x.lo, x.hi]}
+          ticks={x.ticks}
+          tickFormatter={rateAxis}
+          label={axisTitle("Delitos registrados cada 1.000 hab. por año")}
+          height={44}
+        />
+        <ValueAxis
+          type="number"
+          dataKey="rentPerMetre"
+          name="Alquiler"
+          width={52}
+          scale={y}
+          tickFormatter={rentAxis}
+        />
+        <ZAxis range={[42, 42]} />
 
-          {/* The corner the page is named after: below both medians. Drawn
+        {/* The corner the page is named after: below both medians. Drawn
               first so everything else sits on top of it. */}
-          <ReferenceArea
-            x1={x.domain[0]}
-            x2={median.crimeRate}
-            y1={y.domain[0]}
-            y2={median.rentPerMetre}
-            fill="var(--accent)"
-            fillOpacity={0.07}
-            label={{
-              value: "Más barato y más tranquilo",
-              position: "insideBottomLeft",
-              fill: "var(--muted)",
-              fontSize: 10,
-              fontFamily: "var(--font-mono)",
-            }}
-          />
-          {/* Drawn in the muted ink rather than the grid's own colour, and a
+        <ReferenceArea
+          x1={x.lo}
+          x2={median.crimeRate}
+          y1={y.lo}
+          y2={median.rentPerMetre}
+          fill="var(--accent)"
+          fillOpacity={0.07}
+          label={bandLabel("Más barato y más tranquilo", "insideBottomLeft")}
+        />
+        {/* Drawn in the muted ink rather than the grid's own colour, and a
               step heavier. The grid is already dashed, so a median line at
               `var(--line)` reads as one more gridline — and the caption calls
               these "las líneas punteadas", which has to point at something a
               reader can pick out. */}
-          <ReferenceLine
-            x={median.crimeRate}
-            stroke="var(--muted)"
-            strokeOpacity={0.6}
-            strokeWidth={1.25}
-            strokeDasharray="5 4"
-          />
-          <ReferenceLine
-            y={median.rentPerMetre}
-            stroke="var(--muted)"
-            strokeOpacity={0.6}
-            strokeWidth={1.25}
-            strokeDasharray="5 4"
-          />
+        <ReferenceLine
+          x={median.crimeRate}
+          stroke="var(--muted)"
+          strokeOpacity={0.6}
+          strokeWidth={1.25}
+          strokeDasharray="5 4"
+        />
+        <ReferenceLine
+          y={median.rentPerMetre}
+          stroke="var(--muted)"
+          strokeOpacity={0.6}
+          strokeWidth={1.25}
+          strokeDasharray="5 4"
+        />
 
-          <Tooltip
-            cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-            isAnimationActive={false}
-            content={(props) => <PointTooltip {...props} />}
-          />
+        <ChartTooltip<Point>>{(p) => <PointTip p={p} />}</ChartTooltip>
 
-          {/* The fit under the barrios, so a dot is never hidden by it. */}
-          <Scatter
-            data={line}
-            line={{ stroke: "var(--muted)", strokeWidth: 1.5 }}
-            shape={() => <g />}
-            legendType="none"
-            isAnimationActive={false}
-          />
-          <Scatter data={points} fill={ACCENT} isAnimationActive={false} />
-        </ScatterChart>
-      </ResponsiveContainer>
-    </div>
+        {/* The fit under the barrios, so a dot is never hidden by it. */}
+        <FitCurve points={line} />
+        <Scatter data={points} fill={ACCENT} isAnimationActive={false} />
+      </ScatterChart>
+    </Plot>
   );
 }

@@ -6,16 +6,27 @@ import {
   AreaChart,
   Bar,
   BarChart,
-  CartesianGrid,
   Cell,
-  Line,
   LineChart,
   ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
 } from "recharts";
+import {
+  ACCENT,
+  AXIS,
+  BaseAxis,
+  ChartHead,
+  ChartTooltip,
+  Fade,
+  Grid,
+  PLOT_MARGIN,
+  Plot,
+  TipCard,
+  TipRow,
+  ValueAxis,
+  YearAxis,
+  activeDot,
+} from "@/components/figures/chart-kit";
+import { SeriesLine } from "@/components/figures/chart-line";
 import { SegmentedControl } from "@/components/ui";
 import { niceTicks } from "@/lib/svg-chart";
 
@@ -37,28 +48,10 @@ import { niceTicks } from "@/lib/svg-chart";
 // calendar; readers can switch to monthly values and inspect the seasonal
 // figure separately.
 
-const AXIS = "var(--line)";
-const ACCENT = "var(--accent)";
 /** For the second series in a two-series figure, and for the bars a chart
  * needs to hold back — a partial year, a month that is still moving. */
 const MUTED_BAR = "var(--choro-3)";
 const DEEP = "var(--choro-6)";
-
-const tickStyle = {
-  fontSize: 11,
-  fill: "var(--muted)",
-  fontFamily: "var(--font-mono)",
-} as const;
-
-const card =
-  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
-
-/** Year from `YYYY-MM`; the month belongs in the tooltip. */
-const yearOf = (period: string) => period.slice(0, 4);
-
-/** Januaries, so the axis lands on year boundaries however wide it is drawn. */
-const xTicksOf = (rows: { period: string }[]) =>
-  rows.filter((r) => r.period.endsWith("-01")).map((r) => r.period);
 
 /** Thousands separators on an axis, abbreviated past ten thousand: the rolling
  * view runs to 148.641 and the raw labels would be wider than the plot. */
@@ -66,79 +59,6 @@ const axisCount = (v: number) =>
   v >= 10_000
     ? `${(v / 1000).toLocaleString("es-AR", { maximumFractionDigits: 0 })} mil`
     : v.toLocaleString("es-AR");
-
-function Head({
-  title,
-  stat,
-  children,
-}: {
-  title: string;
-  stat: React.ReactNode;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-      <div className="min-w-0">
-        <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
-          {title}
-        </h3>
-        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
-          {stat}
-        </p>
-      </div>
-      {children && <div className="flex flex-wrap gap-2">{children}</div>}
-    </div>
-  );
-}
-
-function Row({
-  label,
-  value,
-  color,
-  strong,
-}: {
-  label: string;
-  value: string;
-  color?: string;
-  strong?: boolean;
-}) {
-  return (
-    <div className="flex items-center gap-2.5 mt-[3px]">
-      <span
-        className="w-2 h-2 inline-block shrink-0"
-        style={color ? { background: color } : undefined}
-      />
-      <span className="flex-1 text-muted">{label}</span>
-      <span className={strong ? "font-semibold" : "text-muted"}>{value}</span>
-    </div>
-  );
-}
-
-function TipShell({
-  title,
-  note,
-  width = 220,
-  children,
-}: {
-  title: string;
-  note?: string | null;
-  width?: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={card} style={{ minWidth: width }}>
-      <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
-        {title}
-      </div>
-      {children}
-      {note && (
-        <div className="text-muted mt-2 pt-1.5 border-t border-line normal-case leading-[1.5]">
-          {note}
-        </div>
-      )}
-    </div>
-  );
-}
 
 // ── 1. The spine ──────────────────────────────────────────────────────────
 
@@ -162,22 +82,19 @@ const VIEWS: { value: View; label: string }[] = [
   { value: "mensual", label: "Mensual" },
 ];
 
-function HistoriaTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: HistoriaRow }[];
-}) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
+function HistoriaTip({ row }: { row: HistoriaRow }) {
   return (
-    <TipShell title={row.title} note={row.note}>
-      <Row label="En el mes" value={row.mensualLabel} color={ACCENT} strong />
+    <TipCard title={row.title} note={row.note} width={220}>
+      <TipRow
+        label="En el mes"
+        value={row.mensualLabel}
+        color={ACCENT}
+        weight="strong"
+      />
       {row.rollingLabel && (
-        <Row label="Últimos 12 meses" value={row.rollingLabel} />
+        <TipRow label="Últimos 12 meses" value={row.rollingLabel} />
       )}
-    </TipShell>
+    </TipCard>
   );
 }
 
@@ -205,76 +122,49 @@ export function HistoriaChart({
   const values = shown.map((r) =>
     view === "rolling" ? (r.rolling as number) : r.mensual,
   );
-  const { ticks, lo, hi } = niceTicks(0, Math.max(...values), 5);
+  const scale = niceTicks(0, Math.max(...values), 5);
 
   return (
     <>
-      <Head title={title} stat={view === "rolling" ? statRolling : statMensual}>
+      <ChartHead
+        title={title}
+        stat={view === "rolling" ? statRolling : statMensual}
+      >
         <SegmentedControl
           label="Vista"
           options={VIEWS}
           value={view}
           onChange={setView}
         />
-      </Head>
+      </ChartHead>
 
-      <div className="h-[300px] sm:h-[370px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart
-            data={shown}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <defs>
-              <linearGradient id="escrituras-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={ACCENT} stopOpacity={0.22} />
-                <stop offset="100%" stopColor={ACCENT} stopOpacity={0.02} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="period"
-              ticks={xTicksOf(shown)}
-              tickFormatter={yearOf}
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval="preserveStartEnd"
-              minTickGap={24}
-            />
-            <YAxis
-              // Wide enough for "150 mil" on one line: at 54 the label wraps
-              // and the tick reads as two stacked words.
-              width={64}
-              domain={[lo, hi]}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={axisCount}
-            />
-            <Tooltip
-              cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-              isAnimationActive={false}
-              content={(props) => <HistoriaTooltip {...props} />}
-            />
-            <Area
-              type="monotone"
-              dataKey={view}
-              stroke={ACCENT}
-              strokeWidth={2}
-              fill="url(#escrituras-fill)"
-              dot={false}
-              activeDot={{ r: 3.5, fill: ACCENT, stroke: "var(--card)" }}
-              isAnimationActive={false}
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[300px] sm:h-[370px]">
+        <AreaChart data={shown} margin={PLOT_MARGIN}>
+          <Fade id="escrituras-fill" color={ACCENT} from={0.22} />
+          <Grid />
+          <YearAxis rows={shown} minTickGap={24} />
+          <ValueAxis
+            // Wide enough for "150 mil" on one line: at 54 the label wraps
+            // and the tick reads as two stacked words.
+            width={64}
+            scale={scale}
+            tickFormatter={axisCount}
+          />
+          <ChartTooltip<HistoriaRow>>
+            {(row) => <HistoriaTip row={row} />}
+          </ChartTooltip>
+          <Area
+            type="monotone"
+            dataKey={view}
+            stroke={ACCENT}
+            strokeWidth={2}
+            fill="url(#escrituras-fill)"
+            dot={false}
+            activeDot={activeDot(ACCENT)}
+            isAnimationActive={false}
+          />
+        </AreaChart>
+      </Plot>
     </>
   );
 }
@@ -294,26 +184,18 @@ export type AnualRow = {
   note: string | null;
 };
 
-function AnualTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: AnualRow }[];
-}) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
+function AnualTip({ row }: { row: AnualRow }) {
   return (
-    <TipShell title={String(row.year)} note={row.note} width={240}>
-      <Row
+    <TipCard title={String(row.year)} note={row.note} width={240}>
+      <TipRow
         label="Compraventas"
         value={row.compraventasLabel}
         color={row.complete ? ACCENT : MUTED_BAR}
-        strong
+        weight="strong"
       />
-      <Row label="Hipotecas" value={row.hipotecasLabel} />
-      <Row label="Hipotecas por 100 compraventas" value={row.shareLabel} />
-    </TipShell>
+      <TipRow label="Hipotecas" value={row.hipotecasLabel} />
+      <TipRow label="Hipotecas por 100 compraventas" value={row.shareLabel} />
+    </TipCard>
   );
 }
 
@@ -330,65 +212,42 @@ export function AnualChart({
   rows: AnualRow[];
   average: number;
 }) {
-  const { ticks, lo, hi } = niceTicks(
-    0,
-    Math.max(...rows.map((r) => r.compraventas)),
-    5,
-  );
+  const scale = niceTicks(0, Math.max(...rows.map((r) => r.compraventas)), 5);
 
   return (
     <>
-      <Head title={title} stat={stat} />
+      <ChartHead title={title} stat={stat} />
 
-      <div className="h-[280px] sm:h-[330px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={rows}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="year"
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval="preserveStartEnd"
-              minTickGap={14}
-            />
-            <YAxis
-              // Wide enough for "150 mil" on one line: at 54 the label wraps
-              // and the tick reads as two stacked words.
-              width={64}
-              domain={[lo, hi]}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={axisCount}
-            />
-            <ReferenceLine y={average} stroke={AXIS} strokeWidth={1.5} />
-            <Tooltip
-              cursor={{ fill: "var(--accent-soft)" }}
-              isAnimationActive={false}
-              content={(props) => <AnualTooltip {...props} />}
-            />
-            <Bar dataKey="compraventas" isAnimationActive={false}>
-              {rows.map((r) => (
-                <Cell
-                  key={r.year}
-                  fill={r.complete ? ACCENT : MUTED_BAR}
-                  fillOpacity={r.complete ? 1 : 0.55}
-                />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[280px] sm:h-[330px]">
+        <BarChart data={rows} margin={PLOT_MARGIN}>
+          <Grid />
+          <BaseAxis
+            dataKey="year"
+            interval="preserveStartEnd"
+            minTickGap={14}
+          />
+          <ValueAxis
+            // Wide enough for "150 mil" on one line: at 54 the label wraps
+            // and the tick reads as two stacked words.
+            width={64}
+            scale={scale}
+            tickFormatter={axisCount}
+          />
+          <ReferenceLine y={average} stroke={AXIS} strokeWidth={1.5} />
+          <ChartTooltip<AnualRow> cursor="bar">
+            {(row) => <AnualTip row={row} />}
+          </ChartTooltip>
+          <Bar dataKey="compraventas" isAnimationActive={false}>
+            {rows.map((r) => (
+              <Cell
+                key={r.year}
+                fill={r.complete ? ACCENT : MUTED_BAR}
+                fillOpacity={r.complete ? 1 : 0.55}
+              />
+            ))}
+          </Bar>
+        </BarChart>
+      </Plot>
     </>
   );
 }
@@ -413,27 +272,19 @@ const HIP_VIEWS: { value: HipView; label: string }[] = [
   { value: "hipotecas", label: "Hipotecas por mes" },
 ];
 
-function HipotecaTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: HipotecaRow }[];
-}) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
+function HipotecaTip({ row }: { row: HipotecaRow }) {
   return (
-    <TipShell title={row.title} note={row.note} width={250}>
+    <TipCard title={row.title} note={row.note} width={250}>
       {row.shareLabel && (
-        <Row
+        <TipRow
           label="Hipotecas por cada 100 compraventas, últimos 12 meses"
           value={row.shareLabel}
           color={DEEP}
-          strong
+          weight="strong"
         />
       )}
-      <Row label="Hipotecas en el mes" value={row.hipotecasLabel} />
-    </TipShell>
+      <TipRow label="Hipotecas en el mes" value={row.hipotecasLabel} />
+    </TipCard>
   );
 }
 
@@ -453,7 +304,7 @@ export function HipotecasChart({
     () => (view === "share" ? rows.filter((r) => r.share !== null) : rows),
     [view, rows],
   );
-  const { ticks, lo, hi } = niceTicks(
+  const scale = niceTicks(
     0,
     Math.max(
       ...shown.map((r) =>
@@ -465,65 +316,32 @@ export function HipotecasChart({
 
   return (
     <>
-      <Head title={title} stat={view === "share" ? statShare : statCount}>
+      <ChartHead title={title} stat={view === "share" ? statShare : statCount}>
         <SegmentedControl
           label="Vista"
           options={HIP_VIEWS}
           value={view}
           onChange={setView}
         />
-      </Head>
+      </ChartHead>
 
-      <div className="h-[280px] sm:h-[330px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={shown}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="period"
-              ticks={xTicksOf(shown)}
-              tickFormatter={yearOf}
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval="preserveStartEnd"
-              minTickGap={24}
-            />
-            <YAxis
-              width={view === "share" ? 44 : 64}
-              domain={[lo, hi]}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={(v: number) =>
-                view === "share" ? `${v}` : axisCount(v)
-              }
-            />
-            <Tooltip
-              cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-              isAnimationActive={false}
-              content={(props) => <HipotecaTooltip {...props} />}
-            />
-            <Line
-              type="monotone"
-              dataKey={view}
-              stroke={DEEP}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 3.5, fill: DEEP, stroke: "var(--card)" }}
-              isAnimationActive={false}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[280px] sm:h-[330px]">
+        <LineChart data={shown} margin={PLOT_MARGIN}>
+          <Grid />
+          <YearAxis rows={shown} minTickGap={24} />
+          <ValueAxis
+            width={view === "share" ? 44 : 64}
+            scale={scale}
+            tickFormatter={(v: number) =>
+              view === "share" ? `${v}` : axisCount(v)
+            }
+          />
+          <ChartTooltip<HipotecaRow>>
+            {(row) => <HipotecaTip row={row} />}
+          </ChartTooltip>
+          <SeriesLine dataKey={view} color={DEEP} />
+        </LineChart>
+      </Plot>
     </>
   );
 }
@@ -541,20 +359,17 @@ export type SeasonRow = {
   vsFlat: string;
 };
 
-function SeasonTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: SeasonRow }[];
-}) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
+function SeasonTip({ row }: { row: SeasonRow }) {
   return (
-    <TipShell title={row.month} width={210}>
-      <Row label="Del año" value={row.shareLabel} color={ACCENT} strong />
-      <Row label="Contra un mes parejo" value={row.vsFlat} />
-    </TipShell>
+    <TipCard title={row.month} width={210}>
+      <TipRow
+        label="Del año"
+        value={row.shareLabel}
+        color={ACCENT}
+        weight="strong"
+      />
+      <TipRow label="Contra un mes parejo" value={row.vsFlat} />
+    </TipCard>
   );
 }
 
@@ -571,61 +386,32 @@ export function EstacionalidadChart({
   rows: SeasonRow[];
   flat: number;
 }) {
-  const { ticks, lo, hi } = niceTicks(
-    0,
-    Math.max(...rows.map((r) => r.share)),
-    5,
-  );
+  const scale = niceTicks(0, Math.max(...rows.map((r) => r.share)), 5);
 
   return (
     <>
-      <Head title={title} stat={stat} />
+      <ChartHead title={title} stat={stat} />
 
-      <div className="h-[250px] sm:h-[290px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={rows}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="short"
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval={0}
-            />
-            <YAxis
-              width={40}
-              domain={[lo, hi]}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={(v: number) => `${v} %`}
-            />
-            <ReferenceLine y={flat} stroke={AXIS} strokeWidth={1.5} />
-            <Tooltip
-              cursor={{ fill: "var(--accent-soft)" }}
-              isAnimationActive={false}
-              content={(props) => <SeasonTooltip {...props} />}
-            />
-            <Bar dataKey="share" isAnimationActive={false}>
-              {rows.map((r) => (
-                <Cell
-                  key={r.short}
-                  fill={r.share >= flat ? ACCENT : MUTED_BAR}
-                />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[250px] sm:h-[290px]">
+        <BarChart data={rows} margin={PLOT_MARGIN}>
+          <Grid />
+          <BaseAxis dataKey="short" interval={0} />
+          <ValueAxis
+            width={40}
+            scale={scale}
+            tickFormatter={(v: number) => `${v} %`}
+          />
+          <ReferenceLine y={flat} stroke={AXIS} strokeWidth={1.5} />
+          <ChartTooltip<SeasonRow> cursor="bar">
+            {(row) => <SeasonTip row={row} />}
+          </ChartTooltip>
+          <Bar dataKey="share" isAnimationActive={false}>
+            {rows.map((r) => (
+              <Cell key={r.short} fill={r.share >= flat ? ACCENT : MUTED_BAR} />
+            ))}
+          </Bar>
+        </BarChart>
+      </Plot>
     </>
   );
 }
@@ -649,27 +435,19 @@ const CURRENCIES: { value: Currency; label: string }[] = [
   { value: "ars", label: "$" },
 ];
 
-function MontoTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: MontoRow }[];
-}) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
+function MontoTip({ row }: { row: MontoRow }) {
   return (
-    <TipShell title={row.title} note={row.note} width={240}>
+    <TipCard title={row.title} note={row.note} width={240}>
       {row.usdLabel && (
-        <Row
+        <TipRow
           label="Promedio en dólares"
           value={row.usdLabel}
           color={ACCENT}
-          strong
+          weight="strong"
         />
       )}
-      <Row label="Promedio en pesos" value={row.arsLabel} />
-    </TipShell>
+      <TipRow label="Promedio en pesos" value={row.arsLabel} />
+    </TipCard>
   );
 }
 
@@ -693,7 +471,7 @@ export function MontoChart({
     () => (currency === "usd" ? rows.filter((r) => r.usd !== null) : rows),
     [currency, rows],
   );
-  const { ticks, lo, hi } = niceTicks(
+  const scale = niceTicks(
     0,
     Math.max(
       ...shown.map((r) => (currency === "usd" ? (r.usd as number) : r.ars)),
@@ -703,67 +481,34 @@ export function MontoChart({
 
   return (
     <>
-      <Head title={title} stat={currency === "usd" ? statUsd : statArs}>
+      <ChartHead title={title} stat={currency === "usd" ? statUsd : statArs}>
         <SegmentedControl
           label="Moneda"
           options={CURRENCIES}
           value={currency}
           onChange={setCurrency}
         />
-      </Head>
+      </ChartHead>
 
-      <div className="h-[280px] sm:h-[330px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={shown}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="period"
-              ticks={xTicksOf(shown)}
-              tickFormatter={yearOf}
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval="preserveStartEnd"
-              minTickGap={24}
-            />
-            <YAxis
-              width={currency === "ars" ? 62 : 64}
-              domain={[lo, hi]}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={(v: number) =>
-                currency === "ars"
-                  ? `${(v / 1_000_000).toLocaleString("es-AR", { maximumFractionDigits: 0 })} M`
-                  : axisCount(v)
-              }
-            />
-            <Tooltip
-              cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-              isAnimationActive={false}
-              content={(props) => <MontoTooltip {...props} />}
-            />
-            <Line
-              type="monotone"
-              dataKey={currency}
-              stroke={ACCENT}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 3.5, fill: ACCENT, stroke: "var(--card)" }}
-              isAnimationActive={false}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[280px] sm:h-[330px]">
+        <LineChart data={shown} margin={PLOT_MARGIN}>
+          <Grid />
+          <YearAxis rows={shown} minTickGap={24} />
+          <ValueAxis
+            width={currency === "ars" ? 62 : 64}
+            scale={scale}
+            tickFormatter={(v: number) =>
+              currency === "ars"
+                ? `${(v / 1_000_000).toLocaleString("es-AR", { maximumFractionDigits: 0 })} M`
+                : axisCount(v)
+            }
+          />
+          <ChartTooltip<MontoRow>>
+            {(row) => <MontoTip row={row} />}
+          </ChartTooltip>
+          <SeriesLine dataKey={currency} color={ACCENT} />
+        </LineChart>
+      </Plot>
     </>
   );
 }

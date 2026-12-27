@@ -1,18 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
+import { Area, AreaChart, LineChart, ReferenceLine } from "recharts";
 import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  Line,
-  LineChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+  ACCENT,
+  AXIS,
+  BaseAxis,
+  ChartHead,
+  ChartTooltip,
+  Fade,
+  Grid,
+  PLOT_MARGIN,
+  Plot,
+  TipCard,
+  TipRow,
+  ValueAxis,
+  yearOf,
+} from "@/components/figures/chart-kit";
+import { SeriesLine } from "@/components/figures/chart-line";
 import { SegmentedControl } from "@/components/ui";
 import { niceTicks } from "@/lib/svg-chart";
 
@@ -35,19 +40,8 @@ import { niceTicks } from "@/lib/svg-chart";
 // a monthly measurement — uses `monotone`, so the two are visibly different
 // kinds of thing before anybody reads the legend.
 
-const AXIS = "var(--line)";
-const ACCENT = "var(--accent)";
 const IPC_LINE = "var(--choro-3)";
 const DEEP = "var(--choro-6)";
-
-const tickStyle = {
-  fontSize: 11,
-  fill: "var(--muted)",
-  fontFamily: "var(--font-mono)",
-} as const;
-
-const card =
-  "rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]";
 
 /** Januaries and Julys: a tick every six
  * months lands on round dates without crowding the axis on a phone. */
@@ -56,54 +50,18 @@ const xTicksOf = (rows: { period: string }[]) =>
     .filter((r) => r.period.endsWith("01") || r.period.endsWith("07"))
     .map((r) => r.period);
 
-function Head({
-  title,
-  stat,
-  children,
-}: {
-  title: string;
-  stat: React.ReactNode;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-      <div className="min-w-0">
-        <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
-          {title}
-        </h3>
-        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
-          {stat}
-        </p>
-      </div>
-      {children && <div className="flex flex-wrap gap-2">{children}</div>}
-    </div>
-  );
-}
+/** A ring rather than a dot: on a staircase the point is the step's edge. */
+const hollowDot = (color: string) => ({
+  r: 3,
+  fill: "var(--card)",
+  stroke: color,
+  strokeWidth: 1.5,
+});
 
-function Row({
-  label,
-  value,
-  color,
-  strong,
-}: {
-  label: string;
-  value: string;
-  color?: string;
-  strong?: boolean;
-}) {
-  return (
-    <div className="flex items-center gap-2.5 mt-1">
-      {color && (
-        <span
-          className="w-2 h-2 inline-block shrink-0"
-          style={{ background: color }}
-        />
-      )}
-      <span className="flex-1 text-muted">{label}</span>
-      <span className={strong ? "font-semibold" : "font-medium"}>{value}</span>
-    </div>
-  );
-}
+/** A tooltip's small print, wrapped: a decree's name is a line and a half. */
+const Note = ({ children }: { children: ReactNode }) => (
+  <span className="block max-w-[15rem]">{children}</span>
+);
 
 // ── 1. What a cubic metre costs ───────────────────────────────────────────
 
@@ -118,30 +76,24 @@ export type TarifaRow = {
   changeLabel: string | null;
 };
 
-function TarifaTooltip({
-  active,
-  payload,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: TarifaRow }[];
-}) {
-  const row = active ? payload?.[0]?.payload : null;
-  if (!row) return null;
+function TarifaTip({ row }: { row: TarifaRow }) {
   return (
-    <div className={card}>
-      <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
-        {row.title}
-      </div>
-      <Row label="Valor del m³" value={row.vmLabel} color={ACCENT} strong />
+    <TipCard title={row.title} note={row.norm && <Note>{row.norm}</Note>}>
+      <TipRow
+        label="Valor del m³"
+        value={row.vmLabel}
+        color={ACCENT}
+        weight="strong"
+      />
       {row.changeLabel && (
-        <Row label="Contra el valor anterior" value={row.changeLabel} />
+        <TipRow
+          label="Contra el valor anterior"
+          value={row.changeLabel}
+          swatch={false}
+          weight="medium"
+        />
       )}
-      {row.norm && (
-        <div className="mt-2 pt-1.5 border-t border-line text-muted max-w-[15rem]">
-          {row.norm}
-        </div>
-      )}
-    </div>
+    </TipCard>
   );
 }
 
@@ -154,70 +106,41 @@ export function TarifaChart({
   stat: React.ReactNode;
   rows: TarifaRow[];
 }) {
-  const { ticks, lo, hi } = niceTicks(0, Math.max(...rows.map((r) => r.vm)), 5);
+  const scale = niceTicks(0, Math.max(...rows.map((r) => r.vm)), 5);
 
   return (
     <>
-      <Head title={title} stat={stat} />
+      <ChartHead title={title} stat={stat} />
 
-      <div className="h-[260px] sm:h-[310px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart
-            data={rows}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <defs>
-              <linearGradient id="absa-vm" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={ACCENT} stopOpacity={0.28} />
-                <stop offset="100%" stopColor={ACCENT} stopOpacity={0.02} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="period"
-              ticks={xTicksOf(rows)}
-              tickFormatter={(p: string) => p.slice(0, 4)}
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-            />
-            <YAxis
-              width={64}
-              domain={[lo, hi]}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={(v: number) => `$${v.toLocaleString("es-AR")}`}
-            />
-            <Tooltip
-              cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-              isAnimationActive={false}
-              content={(props) => <TarifaTooltip {...props} />}
-            />
-            <Area
-              type="stepAfter"
-              dataKey="vm"
-              stroke={ACCENT}
-              strokeWidth={2}
-              fill="url(#absa-vm)"
-              isAnimationActive={false}
-              dot={false}
-              activeDot={{
-                r: 3,
-                fill: "var(--card)",
-                stroke: ACCENT,
-                strokeWidth: 1.5,
-              }}
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[260px] sm:h-[310px]">
+        <AreaChart data={rows} margin={PLOT_MARGIN}>
+          <Fade id="absa-vm" color={ACCENT} from={0.28} />
+          <Grid />
+          <BaseAxis
+            dataKey="period"
+            ticks={xTicksOf(rows)}
+            tickFormatter={yearOf}
+          />
+          <ValueAxis
+            width={64}
+            scale={scale}
+            tickFormatter={(v: number) => `$${v.toLocaleString("es-AR")}`}
+          />
+          <ChartTooltip<TarifaRow>>
+            {(row) => <TarifaTip row={row} />}
+          </ChartTooltip>
+          <Area
+            type="stepAfter"
+            dataKey="vm"
+            stroke={ACCENT}
+            strokeWidth={2}
+            fill="url(#absa-vm)"
+            isAnimationActive={false}
+            dot={false}
+            activeDot={hollowDot(ACCENT)}
+          />
+        </AreaChart>
+      </Plot>
     </>
   );
 }
@@ -244,30 +167,30 @@ const VIEWS: { value: View; label: string }[] = [
   { value: "indices", label: "Las dos series" },
 ];
 
-function BrechaTooltip({
-  active,
-  payload,
-  view,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: BrechaRow }[];
-  view: View;
-}) {
-  const row = active ? payload?.[0]?.payload : null;
-  if (!row) return null;
+function BrechaTip({ row, view }: { row: BrechaRow; view: View }) {
   return (
-    <div className={card}>
-      <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
-        {row.title}
-      </div>
+    <TipCard
+      title={row.title}
+      note={
+        row.ipcLabel === null && (
+          <Note>El IPC de este mes todavía no se publicó.</Note>
+        )
+      }
+    >
       {view === "indices" ? (
         <>
-          <Row label="Tarifa de ABSA" value={row.tarifaLabel} color={ACCENT} />
+          <TipRow
+            label="Tarifa de ABSA"
+            value={row.tarifaLabel}
+            color={ACCENT}
+            weight="medium"
+          />
           {row.ipcLabel && (
-            <Row
+            <TipRow
               label="Precios en general"
               value={row.ipcLabel}
               color={IPC_LINE}
+              weight="medium"
             />
           )}
         </>
@@ -278,23 +201,19 @@ function BrechaTooltip({
             view === "indices" ? "mt-2 pt-1.5 border-t border-line" : ""
           }
         >
-          <Row
+          <TipRow
             label={
               (row.brecha ?? 0) >= 0
                 ? "Por encima de la inflación"
                 : "Por detrás de la inflación"
             }
             value={row.brechaLabel}
-            strong
+            swatch={false}
+            weight="strong"
           />
         </div>
       )}
-      {row.ipcLabel === null && (
-        <div className="mt-2 pt-1.5 border-t border-line text-muted max-w-[14rem]">
-          El IPC de este mes todavía no se publicó.
-        </div>
-      )}
-    </div>
+    </TipCard>
   );
 }
 
@@ -317,7 +236,7 @@ export function BrechaChart({
 
   return (
     <>
-      <Head title={title} stat={stat}>
+      <ChartHead title={title} stat={stat}>
         <SegmentedControl
           options={VIEWS}
           value={view}
@@ -325,125 +244,66 @@ export function BrechaChart({
           dividers
           label="Cómo ver la serie"
         />
-      </Head>
+      </ChartHead>
 
-      <div className="h-[260px] sm:h-[310px]">
-        <ResponsiveContainer width="100%" height="100%">
-          {view === "indices" ? (
-            <LineChart
-              data={rows}
-              margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-              accessibilityLayer
-            >
-              <CartesianGrid
-                stroke={AXIS}
-                strokeDasharray="2 3"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="period"
-                ticks={xTicksOf(rows)}
-                tickFormatter={(p: string) => p.slice(0, 4)}
-                tick={tickStyle}
-                axisLine={{ stroke: AXIS }}
-                tickLine={false}
-              />
-              <YAxis
-                width={52}
-                domain={[indexScale.lo, indexScale.hi]}
-                ticks={indexScale.ticks}
-                tick={tickStyle}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-                isAnimationActive={false}
-                content={(props) => <BrechaTooltip {...props} view={view} />}
-              />
-              {/* Both series start here; the line makes the base visible rather
+      <Plot className="h-[260px] sm:h-[310px]">
+        {view === "indices" ? (
+          <LineChart data={rows} margin={PLOT_MARGIN}>
+            <Grid />
+            <BaseAxis
+              dataKey="period"
+              ticks={xTicksOf(rows)}
+              tickFormatter={yearOf}
+            />
+            <ValueAxis width={52} scale={indexScale} />
+            <ChartTooltip<BrechaRow>>
+              {(row) => <BrechaTip row={row} view={view} />}
+            </ChartTooltip>
+            {/* Both series start here; the line makes the base visible rather
                   than implied by the axis. */}
-              <ReferenceLine y={100} stroke={AXIS} strokeWidth={1.5} />
-              <Line
-                type="monotone"
-                dataKey="ipc"
-                stroke={IPC_LINE}
-                strokeWidth={2}
-                dot={false}
-                connectNulls={false}
-                isAnimationActive={false}
-              />
-              <Line
-                type="stepAfter"
-                dataKey="tarifa"
-                stroke={ACCENT}
-                strokeWidth={2}
-                dot={false}
-                isAnimationActive={false}
-              />
-            </LineChart>
-          ) : (
-            <AreaChart
-              data={rows}
-              margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-              accessibilityLayer
-            >
-              <defs>
-                <linearGradient id="absa-gap" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={DEEP} stopOpacity={0.3} />
-                  <stop offset="100%" stopColor={DEEP} stopOpacity={0.02} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid
-                stroke={AXIS}
-                strokeDasharray="2 3"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="period"
-                ticks={xTicksOf(rows)}
-                tickFormatter={(p: string) => p.slice(0, 4)}
-                tick={tickStyle}
-                axisLine={{ stroke: AXIS }}
-                tickLine={false}
-              />
-              <YAxis
-                width={52}
-                domain={[gapScale.lo, gapScale.hi]}
-                ticks={gapScale.ticks}
-                tick={tickStyle}
-                axisLine={false}
-                tickLine={false}
-                tickFormatter={(v: number) => `${v > 0 ? "+" : ""}${v} %`}
-              />
-              <Tooltip
-                cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-                isAnimationActive={false}
-                content={(props) => <BrechaTooltip {...props} view={view} />}
-              />
-              {/* Parity. Above it the tariff has outrun general prices since
+            <ReferenceLine y={100} stroke={AXIS} strokeWidth={1.5} />
+            <SeriesLine dataKey="ipc" color={IPC_LINE} activeDot />
+            <SeriesLine
+              type="stepAfter"
+              dataKey="tarifa"
+              color={ACCENT}
+              activeDot
+            />
+          </LineChart>
+        ) : (
+          <AreaChart data={rows} margin={PLOT_MARGIN}>
+            <Fade id="absa-gap" color={DEEP} from={0.3} />
+            <Grid />
+            <BaseAxis
+              dataKey="period"
+              ticks={xTicksOf(rows)}
+              tickFormatter={yearOf}
+            />
+            <ValueAxis
+              width={52}
+              scale={gapScale}
+              tickFormatter={(v: number) => `${v > 0 ? "+" : ""}${v} %`}
+            />
+            <ChartTooltip<BrechaRow>>
+              {(row) => <BrechaTip row={row} view={view} />}
+            </ChartTooltip>
+            {/* Parity. Above it the tariff has outrun general prices since
                   December 2024; below it, it has fallen behind them. */}
-              <ReferenceLine y={0} stroke="var(--muted)" strokeWidth={1.5} />
-              <Area
-                type="stepAfter"
-                dataKey="brecha"
-                stroke={DEEP}
-                strokeWidth={2}
-                fill="url(#absa-gap)"
-                connectNulls={false}
-                isAnimationActive={false}
-                dot={false}
-                activeDot={{
-                  r: 3,
-                  fill: "var(--card)",
-                  stroke: DEEP,
-                  strokeWidth: 1.5,
-                }}
-              />
-            </AreaChart>
-          )}
-        </ResponsiveContainer>
-      </div>
+            <ReferenceLine y={0} stroke="var(--muted)" strokeWidth={1.5} />
+            <Area
+              type="stepAfter"
+              dataKey="brecha"
+              stroke={DEEP}
+              strokeWidth={2}
+              fill="url(#absa-gap)"
+              connectNulls={false}
+              isAnimationActive={false}
+              dot={false}
+              activeDot={hollowDot(DEEP)}
+            />
+          </AreaChart>
+        )}
+      </Plot>
     </>
   );
 }
