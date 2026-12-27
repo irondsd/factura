@@ -693,7 +693,9 @@ in that module's header comment. A new figure is a component in the manifest
 plus its data, and it is unusable until deployed. If it is interactive, its
 client code goes in `XImpl.tsx` behind a lazy `X.tsx` (`MapaCaba.tsx` is the
 shape), so only the pages that draw it download it; `boundaries.test.ts` fails
-otherwise.
+otherwise. A recharts chart is built from the shared axes, grid, heading and
+tooltip in `components/figures/chart-kit.tsx` and the `chart-*.tsx` files beside
+it; do not write another copy of those.
 
 **Sources.** One entry per dataset, a real link, and a note that says what was
 taken and how it was transformed. Put `<Fuentes />` in the body; with the tag

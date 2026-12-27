@@ -1,19 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { Bar, BarChart, LineChart, ReferenceLine } from "recharts";
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Line,
-  LineChart,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { Legend } from "@/components/charts/primitives";
+  ACCENT,
+  AXIS,
+  BaseAxis,
+  ChartHead,
+  ChartTooltip,
+  Grid,
+  PLOT_MARGIN,
+  Plot,
+  TipCard,
+  TipRow,
+  ValueAxis,
+  activeDot,
+  pct1,
+  pctAxis,
+  ranked,
+} from "@/components/figures/chart-kit";
+import { SeriesLine } from "@/components/figures/chart-line";
+import { Legend, useHiddenSet } from "@/components/charts/primitives";
 import { Select } from "@/components/ui";
 import { niceTicks } from "@/lib/svg-chart";
 
@@ -37,23 +44,6 @@ import { niceTicks } from "@/lib/svg-chart";
 // plot itself waits for the browser, because recharts has to measure a box
 // before it can draw into one.
 
-const AXIS = "var(--line)";
-const ACCENT = "var(--accent)";
-
-const tickStyle = {
-  fontSize: 11,
-  fill: "var(--muted)",
-  fontFamily: "var(--font-mono)",
-} as const;
-
-/** Axis tick: Argentine decimal comma, and the unit kept. Four or five ticks is
- * few enough that repeating "%" costs nothing, and a bare "300" beside a series
- * that could plausibly be an index level is one more thing to have to work out. */
-const decimal = (v: number) =>
-  `${(Math.round(v * 10) / 10).toString().replace(".", ",")} %`;
-
-const percent = (v: number) => `${v.toFixed(1).replace(".", ",")} %`;
-
 /** One plotted point. `label` goes on the axis, `title` in the tooltip — see the
  * note where these are built, in ./IpcViviendaChart.tsx.
  *
@@ -74,14 +64,6 @@ export type Row = {
 
 export type Range = { min: number; max: number };
 
-/** Shared axis setup. The ticks are computed rather than left to recharts, so
- * the gridlines land on round numbers and zero is always one of them — on a
- * variation chart, zero is the line every value is read against. */
-function yAxis({ min, max }: Range) {
-  const { ticks, lo, hi } = niceTicks(min, max, 4);
-  return { ticks, domain: [lo, hi] as [number, number] };
-}
-
 /** The name of what is being plotted, printed in the tooltip and at the head of
  * the stat line.
  *
@@ -97,68 +79,27 @@ const MEASURE = {
 
 export type Measure = keyof typeof MEASURE;
 
-/** One line of the tooltip. The measure the chart is drawing gets the filled
- * swatch and the heavier type; the other is there for context and is dressed to
- * say so. */
-function TipRow({
-  name,
-  value,
-  plotted,
-}: {
-  name: string;
-  value: number;
-  plotted: boolean;
-}) {
-  return (
-    <div className="flex items-center gap-2.5 mt-[3px]">
-      <span
-        className="w-2 h-2 inline-block shrink-0"
-        style={
-          plotted
-            ? { background: ACCENT }
-            : { boxShadow: `inset 0 0 0 1px ${ACCENT}` }
-        }
-      />
-      <span className="flex-1 text-muted">{name}</span>
-      <span className={plotted ? "font-semibold" : "text-muted"}>
-        {percent(value)}
-      </span>
-    </div>
+/** Both measures of the hovered month. The one the chart is drawing gets the
+ * filled swatch and the heavier type; the other is there for context and is
+ * dressed to say so. */
+function MonthTip({ row, measure }: { row: Row; measure: Measure }) {
+  const line = (of: Measure, value: number) => (
+    <TipRow
+      label={MEASURE[of]}
+      value={pct1(value)}
+      color={ACCENT}
+      outlined={of !== measure}
+      weight={of === measure ? "strong" : "muted"}
+    />
   );
-}
-
-function ChartTooltip({
-  active,
-  payload,
-  measure,
-}: {
-  active?: boolean;
-  payload?: readonly { payload?: Row }[];
-  measure: Measure;
-}) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
   return (
-    <div className="rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[210px]">
-      <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
-        {row.title}
-      </div>
-      <TipRow
-        name={MEASURE.mensual}
-        value={row.mensual}
-        plotted={measure === "mensual"}
-      />
+    <TipCard title={row.title} width={210}>
+      {line("mensual", row.mensual)}
       {/* Dropped rather than shown as a blank for the dataset's first year:
           there is no 2019 here to compare 2020 against, and an em dash beside a
           measure invites the reader to wonder which months are missing. */}
-      {row.interanual !== undefined && (
-        <TipRow
-          name={MEASURE.interanual}
-          value={row.interanual}
-          plotted={measure === "interanual"}
-        />
-      )}
-    </div>
+      {row.interanual !== undefined && line("interanual", row.interanual)}
+    </TipCard>
   );
 }
 
@@ -189,23 +130,20 @@ function Header({
   const last = rows[rows.length - 1];
 
   return (
-    <div className="mb-4 flex items-start justify-between gap-4">
-      <div className="min-w-0">
-        {/* An h3, not a paragraph: fourteen figures is most of this page, and
-            their titles are what a reader scanning the table of contents — or a
-            search engine reading the outline — is looking for. */}
-        <h3 className="font-mono text-micro uppercase tracking-label-wide text-muted m-0 scroll-mt-24">
-          {title}
-        </h3>
-        <p className="font-prose text-xs text-muted mt-1.5 opacity-85 leading-[1.6]">
+    <ChartHead
+      title={title}
+      stat={
+        <>
           <span className="text-ink">{MEASURE[measure]}</span> · Máximo{" "}
-          {percent(max.value)} ({shortTitle(max.title)}) · Mínimo{" "}
-          {percent(min.value)} ({shortTitle(min.title)}) · Último dato{" "}
-          {percent(last.value)} ({shortTitle(last.title)})
-        </p>
-      </div>
-      {action && <div className="flex-none">{action}</div>}
-    </div>
+          {pct1(max.value)} ({shortTitle(max.title)}) · Mínimo {pct1(min.value)}{" "}
+          ({shortTitle(min.title)}) · Último dato {pct1(last.value)} (
+          {shortTitle(last.title)})
+        </>
+      }
+      pinned
+    >
+      {action}
+    </ChartHead>
   );
 }
 
@@ -219,62 +157,29 @@ export function InteranualChart({
   rows: Row[];
   range: Range;
 }) {
-  const { ticks, domain } = yAxis(range);
+  const scale = niceTicks(range.min, range.max);
   return (
     <>
       <Header title={title} rows={rows} measure="interanual" />
-      <div className="h-[260px] sm:h-[300px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={rows}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="label"
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval="preserveStartEnd"
-              // Wider than it looks like it needs to be: `minTickGap` is the
-              // gap between tick *positions*, and it knows nothing about the
-              // width of the text hung off them. "ene 21" is about 42px at this
-              // size, so anything under ~50 prints labels that overlap.
-              minTickGap={52}
-            />
-            <YAxis
-              width={58}
-              domain={domain}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={decimal}
-            />
-            <Tooltip
-              cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-              isAnimationActive={false}
-              content={(props) => (
-                <ChartTooltip {...props} measure="interanual" />
-              )}
-            />
-            <Line
-              type="monotone"
-              dataKey="value"
-              stroke={ACCENT}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 3.5, fill: ACCENT, stroke: "var(--card)" }}
-              isAnimationActive={false}
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+      <Plot className="h-[260px] sm:h-[300px]">
+        <LineChart data={rows} margin={PLOT_MARGIN}>
+          <Grid />
+          <BaseAxis
+            dataKey="label"
+            interval="preserveStartEnd"
+            // Wider than it looks like it needs to be: `minTickGap` is the
+            // gap between tick *positions*, and it knows nothing about the
+            // width of the text hung off them. "ene 21" is about 42px at this
+            // size, so anything under ~50 prints labels that overlap.
+            minTickGap={52}
+          />
+          <ValueAxis width={58} scale={scale} tickFormatter={pctAxis} />
+          <ChartTooltip<Row>>
+            {(row) => <MonthTip row={row} measure="interanual" />}
+          </ChartTooltip>
+          <SeriesLine dataKey="value" color={ACCENT} />
+        </LineChart>
+      </Plot>
     </>
   );
 }
@@ -288,46 +193,29 @@ export type MultiRow = { key: string; label: string; title: string } & Record<
   string | number
 >;
 
-/** Tooltip for the comparison chart: every visible region for the hovered
- * month, ranked. Ranked rather than kept in a fixed order because the reason to
- * hover a six-line chart is to find out who is on top *at that moment*, and
- * making the reader do that by matching colours to a legend is making them do
- * the chart's job. */
-function MultiTooltip({
-  active,
-  payload,
+function RegionsTip({
+  row,
   regions,
   hidden,
 }: {
-  active?: boolean;
-  payload?: readonly { payload?: MultiRow }[];
+  row: MultiRow;
   regions: RegionSeries[];
   hidden: Set<string>;
 }) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) return null;
-  const rows = regions
-    .filter((r) => !hidden.has(r.id) && typeof row[r.id] === "number")
-    .map((r) => ({ ...r, value: row[r.id] as number }))
-    .sort((a, b) => b.value - a.value);
+  const rows = ranked(row, regions, hidden);
   if (rows.length === 0) return null;
-
   return (
-    <div className="rounded-md bg-card border border-line py-2 px-2.5 font-mono text-micro text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)] min-w-[220px]">
-      <div className="uppercase tracking-[0.14em] text-muted mb-1.5">
-        {row.title} · variación interanual
-      </div>
+    <TipCard title={<>{row.title} · variación interanual</>} width={220}>
       {rows.map((r) => (
-        <div key={r.id} className="flex items-center gap-2.5 mt-[3px]">
-          <span
-            className="w-2 h-2 inline-block shrink-0"
-            style={{ background: r.color }}
-          />
-          <span className="flex-1 text-muted">{r.label}</span>
-          <span className="font-medium">{percent(r.value)}</span>
-        </div>
+        <TipRow
+          key={r.id}
+          label={r.label}
+          value={pct1(r.value)}
+          color={r.color}
+          weight="medium"
+        />
       ))}
-    </div>
+    </TipCard>
   );
 }
 
@@ -351,72 +239,39 @@ export function ComparacionChart({
   regions: RegionSeries[];
   range: Range;
 }) {
-  const [hidden, setHidden] = useState<Set<string>>(() => new Set());
-  const toggle = (id: string) =>
-    setHidden((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const { hidden, toggle } = useHiddenSet();
 
-  const { ticks, domain } = yAxis(range);
+  const scale = niceTicks(range.min, range.max);
 
   return (
     <>
-      <div className="h-[300px] sm:h-[360px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={rows}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
+      <Plot className="h-[300px] sm:h-[360px]">
+        <LineChart data={rows} margin={PLOT_MARGIN}>
+          <Grid />
+          <BaseAxis
+            dataKey="label"
+            interval="preserveStartEnd"
+            minTickGap={52}
+          />
+          <ValueAxis width={58} scale={scale} tickFormatter={pctAxis} />
+          <ChartTooltip<MultiRow>>
+            {(row) => (
+              <RegionsTip row={row} regions={regions} hidden={hidden} />
+            )}
+          </ChartTooltip>
+          {regions.map((r) => (
+            <SeriesLine
+              key={r.id}
+              dataKey={r.id}
+              name={r.label}
+              color={r.color}
+              strokeWidth={1.75}
+              activeDot={activeDot(r.color, 3)}
+              hide={hidden.has(r.id)}
             />
-            <XAxis
-              dataKey="label"
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-              interval="preserveStartEnd"
-              minTickGap={52}
-            />
-            <YAxis
-              width={58}
-              domain={domain}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={decimal}
-            />
-            <Tooltip
-              cursor={{ stroke: AXIS, strokeDasharray: "3 3" }}
-              isAnimationActive={false}
-              content={(props) => (
-                <MultiTooltip {...props} regions={regions} hidden={hidden} />
-              )}
-            />
-            {regions.map((r) => (
-              <Line
-                key={r.id}
-                type="monotone"
-                dataKey={r.id}
-                name={r.label}
-                stroke={r.color}
-                strokeWidth={1.75}
-                dot={false}
-                activeDot={{ r: 3, fill: r.color, stroke: "var(--card)" }}
-                hide={hidden.has(r.id)}
-                isAnimationActive={false}
-              />
-            ))}
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+          ))}
+        </LineChart>
+      </Plot>
 
       <Legend
         className="mt-3"
@@ -469,7 +324,8 @@ export function MensualChart({
 }) {
   const [year, setYear] = useState(initialYear);
   const rows = byYear[year] ?? [];
-  const { ticks, domain } = yAxis(ranges[year] ?? { min: 0, max: 0 });
+  const range = ranges[year] ?? { min: 0, max: 0 };
+  const scale = niceTicks(range.min, range.max);
 
   return (
     <>
@@ -493,51 +349,26 @@ export function MensualChart({
         }
       />
 
-      <div className="h-[240px] sm:h-[280px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={rows}
-            margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
-            accessibilityLayer
-          >
-            <CartesianGrid
-              stroke={AXIS}
-              strokeDasharray="2 3"
-              vertical={false}
-            />
-            <XAxis
-              dataKey="label"
-              tick={tickStyle}
-              axisLine={{ stroke: AXIS }}
-              tickLine={false}
-            />
-            <YAxis
-              width={58}
-              domain={domain}
-              ticks={ticks}
-              tick={tickStyle}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={decimal}
-            />
-            {/* The baseline, solid over the dashed grid: a month can fall below
+      <Plot className="h-[240px] sm:h-[280px]">
+        <BarChart data={rows} margin={PLOT_MARGIN}>
+          <Grid />
+          <BaseAxis dataKey="label" />
+          <ValueAxis width={58} scale={scale} tickFormatter={pctAxis} />
+          {/* The baseline, solid over the dashed grid: a month can fall below
                 it, and which side of zero a column sits on is the first thing to
                 read off this chart. */}
-            <ReferenceLine y={0} stroke={AXIS} />
-            <Tooltip
-              cursor={{ fill: "var(--line)", fillOpacity: 0.3 }}
-              isAnimationActive={false}
-              content={(props) => <ChartTooltip {...props} measure="mensual" />}
-            />
-            <Bar
-              dataKey="value"
-              fill={ACCENT}
-              maxBarSize={38}
-              isAnimationActive={false}
-            />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+          <ReferenceLine y={0} stroke={AXIS} />
+          <ChartTooltip<Row> cursor={{ fill: "var(--line)", fillOpacity: 0.3 }}>
+            {(row) => <MonthTip row={row} measure="mensual" />}
+          </ChartTooltip>
+          <Bar
+            dataKey="value"
+            fill={ACCENT}
+            maxBarSize={38}
+            isAnimationActive={false}
+          />
+        </BarChart>
+      </Plot>
     </>
   );
 }

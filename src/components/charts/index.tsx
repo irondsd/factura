@@ -15,30 +15,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { useCallback, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 import { formatMonth, formatMonthShort, formatMoney } from "@/lib/format";
 import type { Slice } from "@/lib/insights";
-import { Delta, Legend } from "./primitives";
+import { Delta, Legend, useHiddenSet } from "./primitives";
 
 export * from "./primitives";
 export * from "./RangeControl";
-
-/** Selection state for togglable chart legends: a set of hidden ids plus a
- * toggle. Empty set = everything shown, which is the default. */
-function useHiddenSet() {
-  const [hidden, setHidden] = useState<Set<string>>(() => new Set());
-  const toggle = useCallback((id: string) => {
-    setHidden((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }, []);
-  return { hidden, toggle };
-}
 
 const AXIS = "var(--line)";
 const tickStyle = {
