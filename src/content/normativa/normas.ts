@@ -401,7 +401,7 @@ export const NORMAS: readonly Norma[] = [
     jurisdiccion: "nacional",
     estado: "vigente",
     sancion: "1992",
-    controla: "ENARGAS",
+    controla: "ENReGE (ex ENARGAS)",
     dondeAparece:
       "En la factura de gas: la categoría (R1, R2, R3…), el cargo fijo y el precio del metro cúbico responden a este marco.",
     fuente: {
@@ -420,7 +420,7 @@ export const NORMAS: readonly Norma[] = [
     jurisdiccion: "nacional",
     estado: "vigente",
     sancion: "2005",
-    controla: "Secretaría de Energía / ENARGAS",
+    controla: "Secretaría de Energía / ENReGE (ex ENARGAS)",
     fuente: {
       label: "Ley 26.020 (texto actualizado)",
       href: "https://www.argentina.gob.ar/normativa/nacional/ley-26020-105181",
@@ -428,20 +428,40 @@ export const NORMAS: readonly Norma[] = [
     guia: "subsidio-de-garrafa-como-cobrarlo",
   },
   {
+    id: "ley-27828",
+    grupo: "gas",
+    numero: "Ley 27.828",
+    titulo: "Reforma del Régimen de Zona Fría",
+    resumen:
+      "Rige el beneficio de zona fría en el gas por redes hasta el 31 de diciembre de 2031. En la Patagonia, Malargüe y la Puna, los hogares tienen una bonificación del 50% del precio del gas por la ubicación del suministro. En otras subzonas frías hay un 20% adicional sobre el consumo base, que se suma al subsidio SEF: es solo para hogares inscriptos en ese régimen que cumplan al menos un criterio de la ley, como ingresos netos de hasta tres Canastas Básicas Totales. Los porcentajes los fijó la Resolución 299/2026.",
+    jurisdiccion: "nacional",
+    estado: "vigente",
+    sancion: "2026",
+    controla: "ENReGE (ex ENARGAS)",
+    dondeAparece:
+      "En la factura de gas de los hogares alcanzados, como una bonificación. El recargo que financia el régimen se cobra en todo el país y va discriminado con la leyenda «Fondo Fiduciario para Subsidios de Consumos de Gas, artículo 75 de la Ley Nº 25.565».",
+    fuente: {
+      label: "Ley 27.828",
+      href: "https://www.argentina.gob.ar/normativa/nacional/ley-27828-431140",
+    },
+    guia: "subsidio-de-gas-como-funciona",
+  },
+  {
+    // The gas-subsidy guide (CMS) links to `/normativa#ley-27637`: keep the id.
     id: "ley-27637",
     grupo: "gas",
     numero: "Ley 27.637",
-    titulo: "Régimen de Zona Fría",
+    titulo: "Ampliación del Régimen de Zona Fría",
     resumen:
-      "Amplía y prorroga hasta 2031 el régimen de tarifas diferenciales de gas por red para las regiones frías del país. No depende de los ingresos del hogar: se aplica por dónde vives. Por eso convive con el subsidio SEF sin reemplazarlo.",
+      "En 2021 prorrogó el régimen de zona fría hasta 2031 y lo extendió a más localidades, que pasaron a pagar un cuadro tarifario equivalente al 70% del pleno, o al 50% en ciertos grupos. Esa ampliación está derogada: fuera de la Patagonia, Malargüe y la Puna, la ubicación sola ya no alcanza para tener el descuento. Las condiciones actuales están en la Ley 27.828.",
     jurisdiccion: "nacional",
-    estado: "vigente",
+    estado: "modificada",
+    estadoNota:
+      "Derogada en parte por la Ley 27.828, desde el 13 de octubre de 2026: cayeron los artículos 2, 4, 5, 6, 7 y 8, y el 3 tiene un texto nuevo. Siguen en pie la prórroga hasta 2031 y el beneficio de la Patagonia, Malargüe y la Puna.",
     sancion: "2021",
-    controla: "ENARGAS",
-    dondeAparece:
-      "En la factura de gas de las localidades alcanzadas, como «Bonificación Zona Fría».",
+    controla: "ENReGE (ex ENARGAS)",
     fuente: {
-      label: "Ley 27.637",
+      label: "Ley 27.637 (texto actualizado)",
       href: "https://www.argentina.gob.ar/normativa/nacional/ley-27637-351761",
     },
     guia: "subsidio-de-gas-como-funciona",
@@ -452,7 +472,7 @@ export const NORMAS: readonly Norma[] = [
     numero: "Ley 27.742",
     titulo: "Ley Bases: emergencia energética y el nuevo ente",
     resumen:
-      "Entre muchas otras cosas, creó el Ente Nacional Regulador del Gas y la Electricidad, que debe fusionar al ENARGAS y al ENRE en un solo organismo. La fusión todavía no se concretó: hasta que el nuevo ente se constituya, cada uno sigue funcionando por separado.",
+      "Entre muchas otras cosas, creó el Ente Nacional Regulador del Gas y la Electricidad (ENReGE), que reemplaza al ENARGAS y al ENRE. El Decreto 452/2025 lo constituyó y desde mayo de 2026 asume de manera progresiva las funciones de los dos organismos.",
     jurisdiccion: "nacional",
     estado: "vigente",
     sancion: "2024",
