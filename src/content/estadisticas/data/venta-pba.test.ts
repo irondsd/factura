@@ -6,6 +6,7 @@ import {
   coverage,
   formatPct,
   formatUsd,
+  LAST_COLLECTED,
   LAST_PERIOD,
   PERIODS,
   periodShort,
@@ -36,8 +37,7 @@ describe("venta-pba", () => {
   });
 
   it("has a figure for every partido in the latest period", () => {
-    // Not a law of the dataset — a report can skip a month — but it is true
-    // now, and if it stops being true the page's coverage note changes.
+    // Reports do skip months, so LAST_PERIOD is the newest *complete* one.
     const { withData, total, missing } = coverage();
     expect(missing).toEqual([]);
     expect(withData).toBe(total);
@@ -162,7 +162,8 @@ describe("venta-pba", () => {
   it("has a period axis in order, with no duplicates", () => {
     expect([...PERIODS].sort()).toEqual([...PERIODS]);
     expect(new Set(PERIODS).size).toBe(PERIODS.length);
-    expect(LAST_PERIOD).toBe(PERIODS[PERIODS.length - 1]);
+    expect(PERIODS).toContain(LAST_PERIOD);
+    expect(LAST_COLLECTED).toBe(PERIODS[PERIODS.length - 1]);
   });
 
   it("prices only a subset of the province", () => {

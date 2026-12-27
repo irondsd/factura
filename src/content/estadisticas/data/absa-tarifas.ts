@@ -85,7 +85,14 @@ export const STEPS: readonly TariffStep[] = [
     vm: 335.24,
     norm: "RESO-2026-754-GDEBA-MIYSPGP",
     official: true,
-    note: "Vigente desde el 1 de octubre de 2026.",
+    note: null,
+  },
+  {
+    period: "202612",
+    vm: 346.88,
+    norm: "RESO-2026-885-GDEBA-MIYSPGP",
+    official: true,
+    note: "Vigente desde el 1 de diciembre de 2026.",
   },
 ];
 
@@ -120,6 +127,8 @@ export const IPC: readonly { period: string; index: number }[] = [
   { period: "202607", index: 12078.7372 },
   { period: "202608", index: 12276.812 },
   { period: "202609", index: 12523.1733 },
+  { period: "202610", index: 12771.0894 },
+  { period: "202611", index: 12995.8494 },
 ];
 
 /** The multiplier applied to `VM` for a non-residential user, and the norm that

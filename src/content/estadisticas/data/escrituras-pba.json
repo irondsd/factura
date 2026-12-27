@@ -3,16 +3,16 @@
   "title": "Escrituras de compraventa e hipotecas sobre inmuebles de la Provincia de Buenos Aires, por mes",
   "source": "Colegio de Escribanos de la Provincia de Buenos Aires",
   "sourceUrl": "https://www.colescba.org.ar/portal/sala-de-prensa/estadisticas",
-  "pdfUrl": "https://www.colescba.org.ar/portal/wp-content/uploads/2026/10/Estad_compraventas_e_hipotecas_01_2005_al_09_2026_inm_bs.pdf",
+  "pdfUrl": "https://www.colescba.org.ar/portal/wp-content/uploads/2026/12/Estad_compraventas_e_hipotecas_01_2005_al_11_2026_inm_bs.pdf",
   "sourceNote": "Registro mensual de compraventas e hipotecas sobre inmuebles de la provincia, cualquiera sea la jurisdicción del escribano. Los montos son los declarados en las escrituras y pueden diferir del precio final pagado. Ordenado por fecha de escritura.",
   "unit": "cantidad de actos y monto en pesos corrientes",
   "generatedBy": "scripts/fetch-pba-escrituras.ts",
-  "fetchedAt": "2026-10-22",
-  "pdfDate": "15/10/2026",
-  "lastPeriod": "2026-09",
+  "fetchedAt": "2026-12-27",
+  "pdfDate": "16/12/2026",
+  "lastPeriod": "2026-11",
   "provisional": [
-    "2026-08",
-    "2026-09"
+    "2026-10",
+    "2026-11"
   ],
   "flagged": [
     {
@@ -282,7 +282,9 @@
     "2026-06",
     "2026-07",
     "2026-08",
-    "2026-09"
+    "2026-09",
+    "2026-10",
+    "2026-11"
   ],
   "compraventaActos": [
     4681,
@@ -545,7 +547,9 @@
     10702,
     12177,
     12233,
-    12971
+    12971,
+    13296,
+    12412
   ],
   "compraventaMonto": [
     326085739.5,
@@ -808,7 +812,9 @@
     1045397080759.34,
     1198584117288.31,
     1363027087316.53,
-    1405635037023.56
+    1405635037023.56,
+    1347742241324.94,
+    1365481310331.22
   ],
   "hipotecaActos": [
     742,
@@ -1071,7 +1077,9 @@
     1226,
     1450,
     1629,
-    1823
+    1823,
+    1961,
+    1621
   ],
   "hipotecaMonto": [
     70572805.68,
@@ -1334,7 +1342,9 @@
     179936616866.78,
     225163207564.81,
     405244119450.4,
-    339014038524.43
+    339014038524.43,
+    341435532521.66,
+    322307667158.77
   ],
   "fideicomisoActos": [
     6,
@@ -1388,6 +1398,8 @@
     8,
     11,
     8,
+    null,
+    null,
     null,
     null,
     null,
