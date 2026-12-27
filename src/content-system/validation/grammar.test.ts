@@ -119,7 +119,7 @@ describe("allowed components", () => {
     it(`accepts <${name}> as guides write it`, () => {
       const result = check(
         `${source}\n`,
-        name === "AtlasMapa" || /^(Huella|Nuclear)/.test(name)
+        name === "AtlasMapa" || /^(Eolica|Huella|Nuclear)/.test(name)
           ? "energia"
           : (
                 [

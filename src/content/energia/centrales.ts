@@ -1,6 +1,7 @@
 import "server-only";
 import cammesa from "./data/cammesa-centrales.json";
 import registro from "./data/centrales.json";
+import { eolicoPorCodigo } from "./eolicos";
 import type { Fuente } from "./fuentes";
 import type { ProvinciaId } from "./provincias";
 
@@ -19,6 +20,7 @@ type Registro = {
   en: [number, number];
   mw: number | null;
   aislada?: true;
+  aproximada?: true;
 };
 
 type Cammesa = {
@@ -49,15 +51,45 @@ export type Central = {
   /** Shared by the plants that stand on one site, too close together for any
    * zoom of the map to separate them. Absent when a plant stands alone. */
   sitio?: string;
+  /** The dot marks the area: nobody publishes the exact place. */
+  aproximada?: true;
+  /** The wind farm this plant is, or is a stage of. */
+  parque?: {
+    id: string;
+    nombre: string;
+    empresa: string | null;
+    desde: number;
+    /** The whole farm's capacity; only when it has more than one stage. */
+    mw?: number;
+  };
 };
 
-const POR_CODIGO = cammesa.centrales as Record<string, Cammesa>;
+/** Plants CAMMESA measures under a code that has no capacity of its own: their
+ * generation belongs to the plant that carries the capacity. */
+const MEDIDA_EN: Record<string, string> = {
+  // The two stages of the Mataco-San Jorge extension.
+  MT32EO: "MAT3EO",
+};
+
+const POR_CODIGO = Object.entries(MEDIDA_EN).reduce<Record<string, Cammesa>>(
+  (todas, [codigo, principal]) => {
+    const { [codigo]: suelta, ...resto } = todas;
+    const plant = resto[principal];
+    if (!suelta?.mwh12 || !plant) return todas;
+    return {
+      ...resto,
+      [principal]: { ...plant, mwh12: (plant.mwh12 ?? 0) + suelta.mwh12 },
+    };
+  },
+  cammesa.centrales as Record<string, Cammesa>,
+);
 const REGISTRO = registro.centrales as Registro[];
 
 export const REGISTRO_URL = registro.sourceUrl;
 
 const TODAS: Central[] = REGISTRO.map((plant, i) => {
   const medida = plant.codigo ? POR_CODIGO[plant.codigo] : undefined;
+  const parque = plant.codigo ? eolicoPorCodigo(plant.codigo) : undefined;
   return {
     id: plant.codigo ?? `r${i}`,
     nombre: plant.nombre,
@@ -73,6 +105,18 @@ const TODAS: Central[] = REGISTRO.map((plant, i) => {
     ...(plant.aislada ? { aislada: true as const } : {}),
     ...(medida?.mw === undefined && plant.mw !== null
       ? { registro: true as const }
+      : {}),
+    ...(plant.aproximada ? { aproximada: true as const } : {}),
+    ...(parque
+      ? {
+          parque: {
+            id: parque.id,
+            nombre: parque.nombre,
+            empresa: parque.empresa,
+            desde: parque.desde,
+            ...(parque.codigos.length > 1 ? { mw: parque.mw } : {}),
+          },
+        }
       : {}),
   };
 });

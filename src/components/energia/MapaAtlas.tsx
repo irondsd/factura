@@ -15,6 +15,7 @@ import {
   CAPAS,
   type Capa,
   CORTES_BALANCE,
+  CORTES_FUENTE_GWH,
   CORTES_GWH,
   MESES,
   ULTIMO_INDICE,
@@ -42,6 +43,7 @@ import {
 import { FichaCentral } from "./FichaCentral";
 import { mesCorto, mesLargo, mw, numero, pct } from "./formato";
 import { Perfil } from "./Perfil";
+import { avisarProvincia } from "./provinciaElegida";
 import { type Puntero, useVista } from "./useVista";
 import { type Punto, type Tamano, type Vista, nombreSitio } from "./vista";
 
@@ -71,6 +73,9 @@ const ROTULOS = geo.labels as unknown as Record<
 
 export type FuenteMapa = Fuente | "todas" | "ninguna";
 export type CopiaAtlas = Pick<Dictionary["atlas"], "fuentes" | "map">;
+/** The sources whose page shades the provinces by that source alone. A new one
+ * needs its name in the dictionary and nothing else. */
+export type FuenteConCapa = keyof CopiaAtlas["map"]["sourceLayers"];
 
 type Marca = Central & { px: number; py: number };
 
@@ -100,19 +105,27 @@ const mostrar = (el: HTMLElement | null, block: ScrollLogicalPosition) =>
       : "smooth",
   });
 
-const color = (capa: Capa, valor: number | null): string => {
-  if (valor === null) return "var(--choro-none)";
-  return capa === "balance"
-    ? `var(--energia-div-${claseDe(valor, CORTES_BALANCE) + 1})`
-    : `var(--energia-seq-${claseDe(valor, CORTES_GWH) + 1})`;
+const CORTES: Record<Capa, readonly number[]> = {
+  demanda: CORTES_GWH,
+  generacion: CORTES_GWH,
+  balance: CORTES_BALANCE,
+  fuente: CORTES_FUENTE_GWH,
 };
+const rampaDe = (capa: Capa) => (capa === "balance" ? "div" : "seq");
+
+const color = (capa: Capa, valor: number | null): string =>
+  valor === null
+    ? "var(--choro-none)"
+    : `var(--energia-${rampaDe(capa)}-${claseDe(valor, CORTES[capa]) + 1})`;
 
 const Provincias = memo(function Provincias({
   capa,
   mes,
+  fuente,
 }: {
   capa: Capa;
   mes: number;
+  fuente?: Fuente;
 }) {
   return PROVINCIA_IDS.map((id) => (
     <path
@@ -120,7 +133,7 @@ const Provincias = memo(function Provincias({
       data-provincia={id}
       d={FORMAS[id]}
       className="transition-[fill] duration-300 motion-reduce:transition-none"
-      style={{ fill: color(capa, valorProvincia(id, capa, mes)) }}
+      style={{ fill: color(capa, valorProvincia(id, capa, mes, fuente)) }}
       stroke="var(--card)"
       strokeWidth={0.9}
       strokeLinejoin="round"
@@ -139,14 +152,19 @@ export function MapaAtlas({
   copy,
   locale,
   fuente: fuenteInicial = "todas",
+  capaFuente,
 }: {
   centrales: readonly Central[];
   copy: CopiaAtlas;
   locale: Locale;
   fuente?: FuenteMapa;
+  /** Offers, and opens on, the provinces shaded by this source alone. On that
+   * page a province is also a filter: it dims the plants of every other one,
+   * and the page's own figures hear about it. */
+  capaFuente?: FuenteConCapa;
 }) {
   const t = copy.map;
-  const [capa, setCapa] = useState<Capa>("demanda");
+  const [capa, setCapa] = useState<Capa>(capaFuente ? "fuente" : "demanda");
   const [fuente, setFuente] = useState<FuenteMapa>(fuenteInicial);
   const [mes, setMes] = useState(ULTIMO_INDICE);
   const [andando, setAndando] = useState(false);
@@ -188,6 +206,14 @@ export function MapaAtlas({
   );
 
   const pocas = visibles.length <= POCAS;
+  const filtra = capaFuente !== undefined;
+  const nombreCapa = (c: Capa) =>
+    c === "fuente"
+      ? capaFuente
+        ? t.sourceLayers[capaFuente]
+        : t.layers.generacion
+      : t.layers[c];
+  const valor = (id: ProvinciaId) => valorProvincia(id, capa, mes, capaFuente);
 
   // ── Painting ────────────────────────────────────────────────────────────
   const escena = useRef({
@@ -197,6 +223,7 @@ export function MapaAtlas({
     central,
     encima,
     locale,
+    filtra,
   });
   const pintar = useCallback((vista: Vista, tam: Tamano) => {
     actual.current = { vista, tam };
@@ -228,8 +255,10 @@ export function MapaAtlas({
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, tam.w, tam.h);
 
-    const { visibles, pocas, provincia, central, encima, locale } =
+    const { visibles, pocas, provincia, central, encima, locale, filtra } =
       escena.current;
+    const apagada = (m: Marca) =>
+      filtra && provincia !== null && m.provincia !== provincia;
     const base = Math.min(tam.w / MAPA.w, tam.h / MAPA.h) * 0.965;
     const z = vista.k / base;
     const factor = crecer(z, tam.w);
@@ -262,6 +291,8 @@ export function MapaAtlas({
         : [{ m, x, y, r: radioBase(m.mw) * factor }];
     });
     for (const { m, x, y, r } of enPane) {
+      const alfa = apagada(m) ? 0.18 : 1;
+      c.globalAlpha = alfa;
       c.beginPath();
       c.arc(x, y, r, 0, Math.PI * 2);
       if (m.mw === null) {
@@ -271,15 +302,16 @@ export function MapaAtlas({
         c.strokeStyle = tinta[m.fuente];
         c.stroke();
       } else {
-        c.globalAlpha = 0.88;
+        c.globalAlpha = 0.88 * alfa;
         c.fillStyle = tinta[m.fuente];
         c.fill();
-        c.globalAlpha = 1;
+        c.globalAlpha = alfa;
         c.lineWidth = 1;
         c.strokeStyle = tinta.card;
         c.stroke();
       }
     }
+    c.globalAlpha = 1;
 
     c.textBaseline = "middle";
     type Caja = [number, number, number, number];
@@ -337,6 +369,7 @@ export function MapaAtlas({
       let puestos = 0;
       for (const { m, x, y, r } of enPane) {
         if (puestos >= 36) break;
+        if (apagada(m)) continue;
         c.font = `400 11px ${tinta.letra}`;
         const largo = c.measureText(m.nombre).width;
         const caja: Caja = [x + r + 3, y - 7, x + r + 6 + largo, y + 7];
@@ -445,9 +478,31 @@ export function MapaAtlas({
   }, []);
 
   useEffect(() => {
-    escena.current = { visibles, pocas, provincia, central, encima, locale };
+    escena.current = {
+      visibles,
+      pocas,
+      provincia,
+      central,
+      encima,
+      locale,
+      filtra,
+    };
     vista.repintar();
-  }, [visibles, pocas, provincia, central, encima, locale, vista, montado]);
+  }, [
+    visibles,
+    pocas,
+    provincia,
+    central,
+    encima,
+    locale,
+    filtra,
+    vista,
+    montado,
+  ]);
+
+  useEffect(() => {
+    if (filtra) avisarProvincia(provincia);
+  }, [filtra, provincia]);
 
   // The labels are set in the page's own font, which may still be loading.
   useEffect(() => {
@@ -523,12 +578,12 @@ export function MapaAtlas({
     }
   };
 
-  const texto = (valor: number | null) =>
-    valor === null
+  const texto = (v: number | null) =>
+    v === null
       ? t.noData
       : capa === "balance"
-        ? pct(valor, locale)
-        : `${numero(valor, locale, valor < 10 ? 1 : 0)}\u00a0GWh`;
+        ? pct(v, locale)
+        : `${numero(v, locale, v > 0 && v < 10 ? 1 : 0)}\u00a0GWh`;
 
   const marcaEncima =
     encima?.tipo === "central" ? porId.get(encima.id) : undefined;
@@ -538,8 +593,8 @@ export function MapaAtlas({
         .filter((m) => m.sitio === fichaDe.sitio)
         .sort((a, b) => a.nombre.localeCompare(b.nombre, locale))
     : [];
-  const cortes = capa === "balance" ? CORTES_BALANCE : CORTES_GWH;
-  const rampa = capa === "balance" ? "div" : "seq";
+  const cortes = CORTES[capa];
+  const rampa = rampaDe(capa);
   const contornos = [
     encima?.tipo === "provincia" ? encima.id : null,
     provincia,
@@ -553,7 +608,9 @@ export function MapaAtlas({
             size={32}
             dividers
             label={t.layer}
-            options={CAPAS.map((c) => ({ value: c, label: t.layers[c] }))}
+            options={(capaFuente ? (["fuente", ...CAPAS] as const) : CAPAS).map(
+              (c) => ({ value: c, label: nombreCapa(c) }),
+            )}
             value={capa}
             onChange={(c) => {
               if (c === capa) return;
@@ -647,7 +704,7 @@ export function MapaAtlas({
                 className="block"
               >
                 <g ref={grupo}>
-                  <Provincias capa={capa} mes={mes} />
+                  <Provincias capa={capa} mes={mes} fuente={capaFuente} />
                   {contornos.map((id, i) => (
                     <path
                       key={`${i}-${id}`}
@@ -683,8 +740,7 @@ export function MapaAtlas({
                     {nombreProvincia(encima.id, locale)}
                   </span>
                   <span className="text-muted">
-                    {t.layers[capa]}:{" "}
-                    {texto(valorProvincia(encima.id, capa, mes))}
+                    {nombreCapa(capa)}: {texto(valor(encima.id))}
                   </span>
                 </>
               )}
@@ -756,8 +812,7 @@ export function MapaAtlas({
                     {nombreProvincia(provincia, locale)}
                   </span>
                   <span className="text-muted">
-                    {t.layers[capa]}:{" "}
-                    {texto(valorProvincia(provincia, capa, mes))}
+                    {nombreCapa(capa)}: {texto(valor(provincia))}
                   </span>
                 </p>
                 <button
@@ -840,7 +895,7 @@ export function MapaAtlas({
 
           <div className="mt-4">
             <p className="m-0 font-prose text-xs text-muted">
-              {t.layerUnits[capa]}
+              {t.layerUnits[capa === "fuente" ? "generacion" : capa]}
             </p>
             <ol className="m-0 mt-1.5 flex list-none p-0">
               {Array.from({ length: cortes.length + 1 }, (_, i) => (

@@ -89,6 +89,8 @@ describe("the prose", () => {
     "url",
     "estado",
     "fecha",
+    "parque",
+    "potencia",
   ]);
   const textos = (nodo: unknown): string[] =>
     typeof nodo === "string"

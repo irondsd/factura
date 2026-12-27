@@ -457,6 +457,36 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Las seis regiones, una al lado de la otra",
       "The regions compared for one period, for the section that asks where prices moved most.",
     ),
+    EolicaCifras: atlasFigure(
+      "charts-summaries",
+      "La energía eólica en cifras",
+      "Wind generation over the last twelve months, its share of the country's and the installed capacity, as three dated figures. The prose never types them.",
+    ),
+    EolicaHogares: atlasFigure(
+      "tables-comparisons",
+      "Cuántas casas cubre un parque eólico",
+      "Interactive calculator: the reader picks a wind farm, or all of them, and types a home's monthly kWh, and gets how many homes like that use in a year what the farm generated. It says when the farm grew during those months.",
+    ),
+    EolicaMensual: atlasFigure(
+      "charts-summaries",
+      "Generación eólica por mes",
+      "The country's wind generation by month since January 2023, with every month and its share of the total in a table.",
+    ),
+    EolicaPotencia: atlasFigure(
+      "charts-summaries",
+      "Potencia eólica por año",
+      "Installed wind capacity at the end of each year since 2010, chart and table.",
+    ),
+    EolicaProvincias: atlasFigure(
+      "tables-comparisons",
+      "Generación eólica por provincia",
+      "The provinces with wind farms, most generation first: generation, share of the country's wind, capacity, number of farms and the weight of wind in what the province generates.",
+    ),
+    EolicaTabla: atlasFigure(
+      "tables-comparisons",
+      "Tabla de parques eólicos",
+      "Every wind farm in the country with capacity, twelve-month generation, place, company and starting year. The reader can search, filter by province and order it by capacity or generation; choosing a province on the page's map filters it too.",
+    ),
     HuellaCalculadora: atlasFigure(
       "tables-comparisons",
       "Calculadora de CO₂ de la factura de luz",

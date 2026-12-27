@@ -157,22 +157,31 @@ export const RENOVABLE_CON_HIDRO_PCT =
 
 /** What the map can shade the provinces by. */
 export const CAPAS = ["demanda", "generacion", "balance"] as const;
-export type Capa = (typeof CAPAS)[number];
+/** `fuente` is the generation of one source, for the page about that source;
+ * it is not in `CAPAS` because the atlas's own map does not offer it. */
+export type Capa = (typeof CAPAS)[number] | "fuente";
 
 /** Class edges. Fixed for the whole series, not per month: a colour that means
  * a different number in January and in July cannot be animated. */
 export const CORTES_GWH = [50, 150, 300, 600, 1200] as const;
+/** The same for the generation of a single source, which is a smaller number. */
+export const CORTES_FUENTE_GWH = [10, 50, 100, 250, 500] as const;
 /** Generation as a share of the province's own demand, diverging at parity. */
 export const CORTES_BALANCE = [25, 60, 90, 110, 200, 500] as const;
 
 /** A province's value in one month: GWh, or per cent for `balance`. `null`
- * where CAMMESA publishes nothing. */
+ * where CAMMESA publishes nothing. `fuente` is only read by the layer of that
+ * name. */
 export function valorProvincia(
   id: ProvinciaId,
   capa: Capa,
   mes: number,
+  fuente?: Fuente,
 ): number | null {
   if (id === SIN_DATOS) return null;
+  if (capa === "fuente") {
+    return fuente ? generacionProvinciaFuente(id, fuente)[mes] / 1000 : null;
+  }
   const demanda = demandaProvincia(id)[mes];
   const generacion = generacionProvincia(id)[mes];
   if (capa === "demanda") return demanda / 1000;

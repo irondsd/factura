@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildCentrales, nombreCentral, parseCsv } from "./centrales";
+import {
+  AGREGADAS,
+  buildCentrales,
+  completar,
+  nombreCentral,
+  parseCsv,
+} from "./centrales";
 
 const HEADER =
   "nombre,central,tecnologia,provincia,potencia_instalada_mw,sistema,geojson";
@@ -73,5 +79,23 @@ describe("buildCentrales", () => {
     expect(() => buildCentrales(csv(row({ en: [-31.4, -64.2] })))).toThrow(
       /outside Argentina/,
     );
+  });
+
+  it("moves a plant the registry has in the wrong place", () => {
+    const [plant] = buildCentrales(csv(row({ central: "OLAVEO" })));
+    expect(plant.en).not.toEqual([-64.2, -31.4]);
+  });
+});
+
+describe("completar", () => {
+  it("adds the plants the registry lacks, until it lists them", () => {
+    const [plant] = buildCentrales(csv(row()));
+    expect(completar([plant]).centrales).toHaveLength(AGREGADAS.length + 1);
+    expect(completar([plant]).sobran).toEqual([]);
+
+    const suya = { ...plant, codigo: AGREGADAS[0].codigo };
+    const { centrales, sobran } = completar([suya]);
+    expect(sobran).toEqual([AGREGADAS[0].codigo]);
+    expect(centrales.filter((c) => c.codigo === suya.codigo)).toEqual([suya]);
   });
 });

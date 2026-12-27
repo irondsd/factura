@@ -22,6 +22,7 @@ src/content/estadisticas/data/*.json
 #   cammesa-centrales.json    >  bun run data:energia       scripts/fetch-cammesa.ts
 #   cammesa-emision.json     /
 #   cammesa-nuclear.json    /
+#   cammesa-eolica.json    /
 #   centrales.json              bun run data:centrales      scripts/fetch-centrales.ts
 #   argentina-geo.json          bun run data:argentina-geo  scripts/build-argentina-geo.ts
 src/content/energia/data/*.json

@@ -5,6 +5,7 @@ import {
   buildCapacity,
   buildEmissions,
   buildSeries,
+  commercialDates,
   periodOf,
   yearlyCapacity,
 } from "./cammesa";
@@ -177,6 +178,42 @@ describe("yearlyCapacity", () => {
     expect(read([2024, 2025], [1755, null])).toThrow(/for 2025/);
     expect(read([2023, 2025], [1755, 1763])).toThrow(/for 2024/);
     expect(() => yearlyCapacity(sheet([2025], [1]), "Solar")).toThrow(/Solar/);
+  });
+});
+
+describe("commercialDates", () => {
+  const day = (date: string) =>
+    (Date.parse(`${date}T00:00:00Z`) - Date.UTC(1899, 11, 30)) / 86_400_000;
+  const machine = (code: string, tech: string, date: Cell): Cell[] => [
+    serial("2026-11"),
+    code,
+    tech,
+    date,
+    10,
+  ];
+  const sheet = (...rows: Cell[][]): Cell[][] => [
+    [
+      "MES",
+      "CENTRAL",
+      "TECNOLOGIA",
+      "FECHA HABILITACIÓN COMERCIAL (desde 2019)",
+      "POTENCIA INSTALADA [MW]",
+    ],
+    ...rows,
+  ];
+
+  it("keeps the latest date of each plant of the source", () => {
+    expect(
+      commercialDates(
+        sheet(
+          machine("BBBEO", "Eólica", day("2020-02-08")),
+          machine("BBBEO", "Eólica", day("2026-10-10")),
+          machine("AAAEO", "Eólica", ""),
+          machine("CCCC", "Nuclear", day("2021-01-01")),
+        ),
+        "eolica",
+      ),
+    ).toEqual({ BBBEO: "2026-10-10" });
   });
 });
 

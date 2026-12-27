@@ -7,6 +7,8 @@
  *   src/content/energia/data/cammesa-emision.json    CO₂ per kWh, and by fuel
  *   src/content/energia/data/cammesa-nuclear.json    each nuclear plant by month,
  *                                                    nuclear capacity by year
+ *   src/content/energia/data/cammesa-eolica.json     wind capacity by year, and
+ *                                                    when each plant last grew
  *
  * Run: `bun scripts/fetch-cammesa.ts`   (or `bun run data:energia`)
  *      `--dry-run`       parse, check and report without writing
@@ -25,7 +27,7 @@
  * month is missing; a province or technology has a name we have never seen; any
  * month's provinces do not add up to the total CAMMESA prints in the same file;
  * a month's emission factor is not its fuels' CO₂ over what the grid delivered;
- * or the yearly nuclear capacity does not end on the sum of its machines
+ * or the yearly nuclear or wind capacity does not end on the sum of its machines
  * (`scripts/lib/cammesa.ts`).
  *
  * ── Why not datos.energia.gob.ar ──────────────────────────────────────────
@@ -42,6 +44,7 @@ import {
   buildCapacity,
   buildEmissions,
   buildSeries,
+  commercialDates,
   totals,
   yearlyCapacity,
 } from "./lib/cammesa";
@@ -52,6 +55,7 @@ const DATA = path.join(here, "../src/content/energia/data");
 const OUT = path.join(DATA, "cammesa.json");
 const OUT_PLANTS = path.join(DATA, "cammesa-centrales.json");
 const OUT_NUCLEAR = path.join(DATA, "cammesa-nuclear.json");
+const OUT_WIND = path.join(DATA, "cammesa-eolica.json");
 const OUT_EMISSIONS = path.join(DATA, "cammesa-emision.json");
 
 const SOURCE_PAGE =
@@ -110,13 +114,19 @@ async function main(): Promise<void> {
     throw new Error(`capacity is of ${power.period}, the series end ${last}`);
   }
 
-  const nuclearByYear = yearlyCapacity(capacityGrid, "Nuclear");
-  const nuclearNow = nuclearByYear[nuclearByYear.length - 1];
-  if (nuclearNow.mw !== power.potencia.nuclear) {
-    throw new Error(
-      `nuclear capacity: ${nuclearNow.mw} MW in ${nuclearNow.anio}, ${power.potencia.nuclear} MW by machine`,
-    );
-  }
+  const byYear = (label: string, source: "nuclear" | "eolica") => {
+    const years = yearlyCapacity(capacityGrid, label);
+    const now = years[years.length - 1];
+    // Hundredths may differ: the yearly line is rounded on its own.
+    if (Math.abs(now.mw - power.potencia[source]) > 0.02) {
+      throw new Error(
+        `${source} capacity: ${now.mw} MW in ${now.anio}, ${power.potencia[source]} MW by machine`,
+      );
+    }
+    return years;
+  };
+  const nuclearByYear = byYear("Nuclear", "nuclear");
+  const windByYear = byYear("Eólica", "eolica");
 
   const emissions = buildEmissions(readSheet(emission), months);
 
@@ -209,6 +219,14 @@ async function main(): Promise<void> {
     potenciaAnual: nuclearByYear,
   });
 
+  const windBody = compact({
+    id: "cammesa-eolica",
+    ...common,
+    unit: "mw: MW",
+    potenciaAnual: windByYear,
+    habilitacion: commercialDates(capacityGrid, "eolica"),
+  });
+
   const codes = [
     ...new Set([...Object.keys(power.centrales), ...Object.keys(porCentral)]),
   ].sort();
@@ -255,6 +273,7 @@ async function main(): Promise<void> {
   writeFileSync(OUT, `${body}\n`);
   writeFileSync(OUT_EMISSIONS, `${emissionBody}\n`);
   writeFileSync(OUT_NUCLEAR, `${nuclearBody}\n`);
+  writeFileSync(OUT_WIND, `${windBody}\n`);
   writeFileSync(
     OUT_PLANTS,
     `${JSON.stringify(plants, null, 2).replace(/\{\s+("(?:mw|mwh12)[^{}]*?)\s+\}/g, (_, inner: string) => `{ ${inner.replace(/\s*\n\s*/g, " ")} }`)}\n`,
