@@ -148,7 +148,7 @@ export function createSection(config: SectionConfig): ContentSection {
       const document = await repository.getByPath(slugPath(slug));
       if (!document) return null;
       const { compileContent } =
-        await import("@/content-system/render/renderContent");
+        await import("@/content-system/render/compile");
       return {
         Content: await compileContent(document.body, document.section),
         meta: metaFromDatabase(document),

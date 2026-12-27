@@ -690,7 +690,10 @@ doing.
 period, with a `.ts` module beside them that owns meaning, derived series and
 formatting and fails the build on a malformed append. Refresh instructions live
 in that module's header comment. A new figure is a component in the manifest
-plus its data, and it is unusable until deployed.
+plus its data, and it is unusable until deployed. If it is interactive, its
+client code goes in `XImpl.tsx` behind a lazy `X.tsx` (`MapaCaba.tsx` is the
+shape), so only the pages that draw it download it; `boundaries.test.ts` fails
+otherwise.
 
 **Sources.** One entry per dataset, a real link, and a note that says what was
 taken and how it was transformed. Put `<Fuentes />` in the body; with the tag
