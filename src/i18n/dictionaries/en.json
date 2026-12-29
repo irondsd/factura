@@ -1990,7 +1990,8 @@
         "balance": "Generation / demand"
       },
       "sourceLayers": {
-        "eolica": "Wind generation"
+        "eolica": "Wind generation",
+        "hidro": "Hydro generation"
       },
       "layerUnits": {
         "demanda": "GWh in the month",
@@ -2022,7 +2023,7 @@
         "notMeasured": "Not measured by CAMMESA",
         "isolated": "It is not connected to the national grid.",
         "registry": "It is not in CAMMESA's installed capacity; the figure comes from the Energy Secretariat's registry.",
-        "shared": "A binational plant: only the Argentine share is counted.",
+        "shared": "This dam is shared by two countries and only the Argentine part is counted. The whole dam has {potencia}.",
         "operator": "Operator",
         "state": "Status",
         "states": {
@@ -2035,7 +2036,8 @@
         "farmTotal": "{parque} wind farm, {potencia} in total",
         "company": "Company",
         "since": "Wind farm running since",
-        "approximate": "The location is approximate."
+        "approximate": "The location is approximate.",
+        "river": "River"
       },
       "profile": {
         "demand": "Demand",
@@ -2050,6 +2052,13 @@
         "back": "Show the whole country",
         "caba": "CAMMESA publishes the City and the province of Buenos Aires together.",
         "pick": "Pick a province on the map or in the list."
+      },
+      "size": {
+        "label": "Size",
+        "todas": "All",
+        "grandes": "Large",
+        "chicas": "Small",
+        "note": "Large plants are the ones CAMMESA counts as hydro of more than 50 MW."
       }
     },
     "page": {

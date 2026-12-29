@@ -3,6 +3,7 @@ import cammesa from "./data/cammesa-centrales.json";
 import registro from "./data/centrales.json";
 import { eolicoPorCodigo } from "./eolicos";
 import type { Fuente } from "./fuentes";
+import { type FichaHidro, fichaHidro } from "./hidroelectricas";
 import type { ProvinciaId } from "./provincias";
 
 // The power plants of the atlas: the Secretaría de Energía registry, which
@@ -62,6 +63,8 @@ export type Central = {
     /** The whole farm's capacity; only when it has more than one stage. */
     mw?: number;
   };
+  /** On every hydro plant: its size class, river and company. */
+  hidro?: FichaHidro;
 };
 
 /** Plants CAMMESA measures under a code that has no capacity of its own: their
@@ -117,6 +120,9 @@ const TODAS: Central[] = REGISTRO.map((plant, i) => {
             ...(parque.codigos.length > 1 ? { mw: parque.mw } : {}),
           },
         }
+      : {}),
+    ...(plant.fuente === "hidro"
+      ? { hidro: fichaHidro(plant.codigo, plant.nombre) }
       : {}),
   };
 });

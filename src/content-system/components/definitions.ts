@@ -487,6 +487,41 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Tabla de parques eólicos",
       "Every wind farm in the country with capacity, twelve-month generation, place, company and starting year. The reader can search, filter by province and order it by capacity or generation; choosing a province on the page's map filters it too.",
     ),
+    HidroBinacionales: atlasFigure(
+      "tables-comparisons",
+      "Represas binacionales",
+      "Yacyretá and Salto Grande side by side: the other country, the river, the capacity of the whole dam next to the part CAMMESA counts, and what Argentina's part generated.",
+    ),
+    HidroCifras: atlasFigure(
+      "charts-summaries",
+      "La energía hidroeléctrica en cifras",
+      "Hydro generation over the last twelve months split into large and small plants, its share of the country's and the installed capacity, as three dated figures. The prose never types them.",
+    ),
+    HidroHogares: atlasFigure(
+      "tables-comparisons",
+      "Cuántas casas cubre una central hidroeléctrica",
+      "Interactive calculator: the reader picks a hydro plant, or all of them, and types a home's monthly kWh, and gets how many homes like that use in a year what the plant generated.",
+    ),
+    HidroMensual: atlasFigure(
+      "charts-summaries",
+      "Generación hidroeléctrica por mes",
+      "The country's hydro generation by month since January 2023, the total of each year with its large and small plants, and every month in a table.",
+    ),
+    HidroPotencia: atlasFigure(
+      "charts-summaries",
+      "Potencia hidroeléctrica por año",
+      "Installed hydro capacity at the end of each year since 2002, chart and table, large and small apart. Its note explains the 2024 drop, which is how Yacyretá is counted.",
+    ),
+    HidroProvincias: atlasFigure(
+      "tables-comparisons",
+      "Generación hidroeléctrica por provincia",
+      "The provinces with hydro plants, most generation first: generation, share of the country's hydro, capacity, number of plants and the weight of hydro in what the province generates.",
+    ),
+    HidroTabla: atlasFigure(
+      "tables-comparisons",
+      "Tabla de centrales hidroeléctricas",
+      "Every hydro plant CAMMESA counts, with capacity, twelve-month generation, river, province and operator. The reader can search, filter by province and by size, and order it by capacity or generation; choosing a province on the page's map filters it too.",
+    ),
     HuellaCalculadora: atlasFigure(
       "tables-comparisons",
       "Calculadora de CO₂ de la factura de luz",

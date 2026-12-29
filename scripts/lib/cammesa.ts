@@ -120,6 +120,9 @@ export type Series = {
    * two plants in one province the province's series cannot tell them apart,
    * and a plant that stops for two years is what their page is about. */
   nucleares: Record<string, number[]>;
+  /** The dams CAMMESA counts as large («Hidráulica»), all together, MWh. The
+   * rest of the hydro generation is what Ley 27.191 calls renewable. */
+  hidroGrande: number[];
 };
 
 /** Both monthly workbooks → the atlas series, or an error saying which month
@@ -152,6 +155,7 @@ export function buildSeries(
     provincias: {},
     porCentral: {},
     nucleares: {},
+    hidroGrande: blank(),
   };
   const province = (id: ProvinciaId): ProvinciaSeries =>
     (series.provincias[id] ??= {
@@ -185,6 +189,7 @@ export function buildSeries(
     (province(provinceOf(row)).generacion[source] ??= blank())[i] += mwh;
     const plant = text(row.CENTRAL);
     if (source === "nuclear") (series.nucleares[plant] ??= blank())[i] += mwh;
+    if (code === "HI>50") series.hidroGrande[i] += mwh;
     if (i >= lastYear) {
       series.porCentral[plant] = (series.porCentral[plant] ?? 0) + mwh;
     }
@@ -209,6 +214,12 @@ export function buildSeries(
     ),
     totals(generationGrid, "TOTAL [MWh]"),
   );
+  check(
+    "large hydro",
+    axis,
+    series.hidroGrande,
+    totals(generationGrid, "Hidráulica"),
+  );
 
   // Whole MWh: the smallest province-month is thousands of them.
   const round = (values: number[]) => values.map((v) => Math.round(v));
@@ -225,6 +236,7 @@ export function buildSeries(
   for (const [plant, values] of Object.entries(series.nucleares)) {
     series.nucleares[plant] = round(values);
   }
+  series.hidroGrande = round(series.hidroGrande);
   return series;
 }
 
@@ -241,7 +253,7 @@ function check(
     }
     if (Math.abs(sums[i] - total) > total * TOLERANCE) {
       throw new Error(
-        `${what} ${period}: provinces add up to ${Math.round(sums[i])} MWh, CAMMESA says ${Math.round(total)}`,
+        `${what} ${period}: the rows add up to ${Math.round(sums[i])} MWh, CAMMESA says ${Math.round(total)}`,
       );
     }
   });
@@ -256,6 +268,9 @@ export type Capacity = {
     string,
     { mw: number; nombre: string; provincia: ProvinciaId; fuente: Fuente }
   >;
+  /** The codes of the dams CAMMESA counts as large. Nearly the ones of 50 MW or
+   * more: Nihuil III has 42 and is counted with them. */
+  hidroGrandes: string[];
 };
 
 /** «Potencia Instalada»: machines → plants and national totals by source. */
@@ -270,6 +285,7 @@ export function buildCapacity(grid: readonly Cell[][]): Capacity {
     bio: 0,
   } satisfies Record<Fuente, number>;
   const centrales: Capacity["centrales"] = {};
+  const hidroGrandes = new Set<string>();
   const periods = new Set<string>();
   for (const row of rows) {
     periods.add(periodOf(row.MES));
@@ -278,6 +294,7 @@ export function buildCapacity(grid: readonly Cell[][]): Capacity {
     if (!fuente) throw new Error(`unknown technology ${JSON.stringify(name)}`);
     const mw = number(row["POTENCIA INSTALADA [MW]"]);
     potencia[fuente] += mw;
+    if (name === "Hidráulica") hidroGrandes.add(text(row.CENTRAL));
     const plant = (centrales[text(row.CENTRAL)] ??= {
       mw: 0,
       nombre: text(row["AGENTE DESCRIPCION"]),
@@ -294,7 +311,12 @@ export function buildCapacity(grid: readonly Cell[][]): Capacity {
     potencia[source] = tidy(potencia[source]);
   }
   for (const plant of Object.values(centrales)) plant.mw = tidy(plant.mw);
-  return { period: [...periods][0], potencia, centrales };
+  return {
+    period: [...periods][0],
+    potencia,
+    centrales,
+    hidroGrandes: [...hidroGrandes].sort(),
+  };
 }
 
 /** One line of «Potencia Anual Instalada», the block above the machines: the

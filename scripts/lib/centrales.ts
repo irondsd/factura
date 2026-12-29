@@ -136,7 +136,30 @@ const NOMBRE_POR_CODIGO: Record<string, string> = {
   RAW1EO: "Rawson I",
   RAW2EO: "Rawson II",
   VLONEO: "Villalonga",
+  // Dams the registry names in CAMMESA's shorthand, by the name in the state's
+  // catalogue of hydro projects (plahe.energia-argentina.com.ar).
   CONDHI: "Álvarez Condarco",
+  CCOLHI: "Los Caracoles",
+  NIH1HI: "Nihuil I",
+  NIH2HI: "Nihuil II",
+  NIH3HI: "Nihuil III",
+  NIH4HI: "Nihuil IV",
+  LMO1HI: "Los Molinos I",
+  LMO2HI: "Los Molinos II",
+  QULLHI: "Quebrada de Ullum",
+  LMADHI: "Las Maderas",
+  CARRHI: "El Carrizal",
+  CASSHI: "Cassaffousth",
+  CADIHI: "El Cadillal",
+  CAL2HI: "La Calera",
+  LUJAHI: "La Lujanita",
+  TSAUHI: "Triple Salto",
+  SAL2HI: "Salto de la Loma II",
+  // Two machines on one dam. The registry gives the first the name of the
+  // company that runs it.
+  CEJEHI: "Cruz del Eje",
+  CREJHI: "Cruz del Eje II",
+  SGUIHI: "San Guillermo",
   CRIV: "Comodoro Rivadavia",
   SAL2: "Salto II",
   ELEP: "Electropatagonia",
@@ -443,6 +466,32 @@ export const AGREGADAS: readonly CentralRegistro[] = [
     en: [-60.5906, -37.0207],
     mw: null,
     aproximada: true,
+  },
+  // The three small dams, from the state's catalogue of hydro projects:
+  // https://plahe.energia-argentina.com.ar
+  {
+    codigo: "DIVIHI",
+    nombre: "Los Divisaderos",
+    fuente: "hidro",
+    provincia: "la-pampa",
+    en: [-67.6898, -37.8716],
+    mw: null,
+  },
+  {
+    codigo: "CACVHI",
+    nombre: "Cacheuta V",
+    fuente: "hidro",
+    provincia: "mendoza",
+    en: [-69.1132, -33.0276],
+    mw: null,
+  },
+  {
+    codigo: "GROCHI",
+    nombre: "General Roca",
+    fuente: "hidro",
+    provincia: "rio-negro",
+    en: [-67.5694, -39.0236],
+    mw: null,
   },
 ];
 

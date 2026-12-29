@@ -511,6 +511,17 @@ other data page (§4, A data page; §7). What is particular to them:
   into farms the way their owners present them, so say the rule wherever the
   page says how many farms there are: other counts use another one. A farm's
   year is the one in which CAMMESA began to count its capacity.
+- **The hydro page** (`centrales-hidroelectricas`) is built from
+  `<HidroCifras />`, `<HidroProvincias />`, `<HidroMensual />`,
+  `<HidroPotencia />`, `<HidroHogares />`, `<HidroTabla />` (every plant, with
+  search, province, size and order) and `<HidroBinacionales />`, next to
+  `<AtlasMapa fuente="hidro" />`, which on this page also filters the dots by
+  size. «Grande» is CAMMESA's class (over 50 MW, plus Nihuil III); large dams
+  are not "renovables" under Ley 27.191. Yacyretá and Salto Grande are counted
+  at the Argentine part: whenever the page prints one of their figures, say so
+  next to it. The capacity drop of 2024 is that accounting and not a closure.
+  Never give a drought as the cause of a low year without a source on river
+  flows. Rivers and operators are in `energia/hidroelectricas.ts`.
 - **The figures come from CAMMESA and cover electricity only.** Gas, fuels and
   the rest of the energy balance are outside; a page that says "energía" for
   them is wrong. The city and the province of Buenos Aires are one row, and
@@ -532,7 +543,10 @@ other data page (§4, A data page; §7). What is particular to them:
   `ESTADO_CONSULTADO` in `nucleares.ts`: it is dated on the page.
   A new wind farm stops the build until `eolicos.ts` gives it a name, a company
   and a year; if the registry does not list it, its place goes in `AGREGADAS`
-  in `scripts/lib/centrales.ts`.
+  in `scripts/lib/centrales.ts`. A new hydro plant with capacity stops it too,
+  until `hidroelectricas.ts` gives it a name, a river and a company. The
+  concessions of the dams change hands: at each refresh check the operators and
+  update `OPERADORES_CONSULTADO`.
   `bun run data:centrales` once a quarter for the plant registry. Both imports
   write JSON under `src/content/energia/data` and need a deploy.
 

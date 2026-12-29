@@ -19,6 +19,12 @@ export const trackCapa = (capa: Capa) =>
 export const trackFuente = (fuente: Fuente | "todas" | "ninguna") =>
   posthog.capture("atlas_layer_changed", { control: "source", value: fuente });
 
+/** The large or small dams, on the hydro page: its map or its table. */
+export const trackTamano = (
+  tamano: "todas" | "grandes" | "chicas",
+  control: "size_map" | "size_table",
+) => posthog.capture("atlas_layer_changed", { control, value: tamano });
+
 export const trackCentral = (
   central: { id: string; fuente: Fuente },
   via: "map" | "list",
@@ -38,7 +44,7 @@ export const trackHuella = (
   value: string,
 ) => posthog.capture("atlas_carbon_calculator_used", { control, value });
 
-/** The homes calculator of the nuclear and wind pages: which plant, never the
+/** The homes calculator of the nuclear, wind and hydro pages: which plant, never the
  * kWh. */
 export const trackHogares = (central: string) =>
   posthog.capture("atlas_homes_calculator_used", { plant: central });
