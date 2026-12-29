@@ -30,6 +30,7 @@ function workbooks({
   province = "CORDOBA",
   technology = "TV",
   generationMonths = months,
+  largeHydro = 0,
 }: {
   months?: string[];
   demandTotal?: number;
@@ -37,6 +38,7 @@ function workbooks({
   province?: string;
   technology?: string;
   generationMonths?: string[];
+  largeHydro?: number;
 } = {}): [Cell[][], Cell[][]] {
   const totals = (label: string, value: number, axis: string[]): Cell[][] => [
     ["Informe", ...axis.map(() => null)],
@@ -55,6 +57,8 @@ function workbooks({
     ],
     [
       ...totals("TOTAL [MWh]", generationTotal, generationMonths),
+      // CAMMESA prints the large dams on a line of their own.
+      ["Hidráulica ", ...generationMonths.map(() => largeHydro)],
       ["MES", "CENTRAL", "PROVINCIA", "TECNOLOGIA", "GENERACION NETA"],
       ...generationMonths.flatMap((m): Cell[][] => [
         [serial(m), "COST", "BUENOS AIRES", technology, 100],
@@ -73,6 +77,17 @@ describe("buildSeries", () => {
     expect(buildSeries(...workbooks()).nucleares).toEqual({});
   });
 
+  it("keeps the large dams apart from the small ones", () => {
+    const dams = (largeHydro: number) =>
+      buildSeries(...workbooks({ technology: "HI>50", largeHydro }));
+    const series = dams(100);
+    expect(series.hidroGrande).toEqual(YEAR.map(() => 100));
+    expect(series.provincias["buenos-aires"]?.generacion.hidro?.[0]).toBe(100);
+    expect(() => dams(90)).toThrow(
+      /large hydro 2026-01: the rows add up to 100 MWh, CAMMESA says 90/,
+    );
+  });
+
   it("adds the detail up by province, source and buyer", () => {
     const series = buildSeries(...workbooks());
     expect(series.months).toEqual(YEAR);
@@ -89,7 +104,7 @@ describe("buildSeries", () => {
 
   it("refuses a month whose provinces do not add up to the total", () => {
     expect(() => buildSeries(...workbooks({ demandTotal: 151 }))).toThrow(
-      /demand 2026-01: provinces add up to 150 MWh, CAMMESA says 151/,
+      /demand 2026-01: the rows add up to 150 MWh, CAMMESA says 151/,
     );
     expect(() => buildSeries(...workbooks({ generationTotal: 157 }))).toThrow(
       /generation 2026-01/,

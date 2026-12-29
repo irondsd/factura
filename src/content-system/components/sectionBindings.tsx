@@ -19,6 +19,15 @@ import {
   EolicaTabla,
 } from "@/components/energia/EolicaFiguras";
 import {
+  HidroBinacionales,
+  HidroCifras,
+  HidroHogares,
+  HidroMensual,
+  HidroPotencia,
+  HidroProvincias,
+  HidroTabla,
+} from "@/components/energia/HidroFiguras";
+import {
   NuclearCifras,
   NuclearFicha,
   NuclearMensual,
@@ -142,6 +151,13 @@ export const SECTION_COMPONENT_BINDINGS = {
   EolicaPotencia,
   EolicaProvincias,
   EolicaTabla,
+  HidroBinacionales,
+  HidroCifras,
+  HidroHogares,
+  HidroMensual,
+  HidroPotencia,
+  HidroProvincias,
+  HidroTabla,
   EscriturasAnual,
   EscriturasEstacionalidad,
   EscriturasHipotecas,

@@ -39,6 +39,7 @@ import {
   trackFuente,
   trackPlay,
   trackProvincia,
+  trackTamano,
 } from "./analytics";
 import { FichaCentral } from "./FichaCentral";
 import { mesCorto, mesLargo, mw, numero, pct } from "./formato";
@@ -76,6 +77,10 @@ export type CopiaAtlas = Pick<Dictionary["atlas"], "fuentes" | "map">;
 /** The sources whose page shades the provinces by that source alone. A new one
  * needs its name in the dictionary and nothing else. */
 export type FuenteConCapa = keyof CopiaAtlas["map"]["sourceLayers"];
+
+/** The hydro page's second filter: dams CAMMESA counts as large, or the rest. */
+const TAMANOS = ["todas", "grandes", "chicas"] as const;
+type TamanoHidro = (typeof TAMANOS)[number];
 
 type Marca = Central & { px: number; py: number };
 
@@ -166,6 +171,7 @@ export function MapaAtlas({
   const t = copy.map;
   const [capa, setCapa] = useState<Capa>(capaFuente ? "fuente" : "demanda");
   const [fuente, setFuente] = useState<FuenteMapa>(fuenteInicial);
+  const [tamano, setTamano] = useState<TamanoHidro>("todas");
   const [mes, setMes] = useState(ULTIMO_INDICE);
   const [andando, setAndando] = useState(false);
   const [provincia, setProvincia] = useState<ProvinciaId | null>(null);
@@ -195,14 +201,23 @@ export function MapaAtlas({
     () => new Map(marcas.map((marca) => [marca.id, marca])),
     [marcas],
   );
+  // Offered while the dots are the dams of their own page, and off otherwise:
+  // a hidden filter must not go on filtering.
+  const porTamano = capaFuente === "hidro" && fuente === "hidro";
   const visibles = useMemo(
     () =>
       fuente === "ninguna"
         ? []
         : fuente === "todas"
           ? marcas
-          : marcas.filter((m) => m.fuente === fuente),
-    [marcas, fuente],
+          : marcas.filter(
+              (m) =>
+                m.fuente === fuente &&
+                (!porTamano ||
+                  tamano === "todas" ||
+                  m.hidro?.grande === (tamano === "grandes")),
+            ),
+    [marcas, fuente, porTamano, tamano],
   );
 
   const pocas = visibles.length <= POCAS;
@@ -683,6 +698,29 @@ export function MapaAtlas({
             ))}
           </div>
         </Control>
+        {porTamano && (
+          <Control nombre={t.size.label}>
+            <SegmentedControl<TamanoHidro>
+              size={32}
+              dividers
+              label={t.size.label}
+              options={TAMANOS.map((v) => ({ value: v, label: t.size[v] }))}
+              value={tamano}
+              onChange={(v) => {
+                if (v === tamano) return;
+                setTamano(v);
+                trackTamano(v, "size_map");
+                if (
+                  fichaDe &&
+                  v !== "todas" &&
+                  fichaDe.hidro?.grande !== (v === "grandes")
+                ) {
+                  setCentral(null);
+                }
+              }}
+            />
+          </Control>
+        )}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -923,6 +961,7 @@ export function MapaAtlas({
             {fuente !== "ninguna" && (
               <p className="m-0 mt-2.5 font-prose text-xs leading-[1.6] text-muted">
                 {t.sizeNote}
+                {porTamano && ` ${t.size.note}`}
               </p>
             )}
           </div>

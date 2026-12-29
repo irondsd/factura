@@ -15,10 +15,6 @@ import { cn } from "@/lib/cn";
 import { diaLargo, gwh, mw } from "./formato";
 import type { CopiaAtlas } from "./MapaAtlas";
 
-/** Shared with Paraguay and with Uruguay. CAMMESA counts Argentina's half of
- * each, which is not the figure most sources give for them. */
-const BINACIONALES = new Set(["YACYHI", "SGDEHIAR"]);
-
 /** The card of one power plant, over the bottom of the map. */
 export function FichaCentral({
   central,
@@ -39,7 +35,7 @@ export function FichaCentral({
 }) {
   const t = copy.map.plant;
   const nuclear = nuclearPorCodigo(central.id);
-  const { parque } = central;
+  const { parque, hidro } = central;
   const cerrar = useRef<HTMLButtonElement>(null);
   // Opened from the list by keyboard, the focus belongs in the card. Opened
   // with a finger or a mouse it stays put, so the page does not scroll.
@@ -50,7 +46,9 @@ export function FichaCentral({
   }, []);
 
   const notas = [
-    BINACIONALES.has(central.id) && t.shared,
+    // Not the figure most sources give for these dams, so the card says both.
+    hidro?.total !== undefined &&
+      interpolate(t.shared, { potencia: mw(hidro.total, locale) }),
     central.aislada && t.isolated,
     central.registro && !central.aislada && t.registry,
     central.aproximada && t.approximate,
@@ -138,6 +136,10 @@ export function FichaCentral({
             )}
             <Dato nombre={t.since} valor={String(parque.desde)} />
           </>
+        )}
+        {hidro?.rio && <Dato nombre={t.river} valor={hidro.rio} letra />}
+        {hidro?.empresa && (
+          <Dato nombre={t.company} valor={hidro.empresa} letra />
         )}
         {nuclear && (
           <>
