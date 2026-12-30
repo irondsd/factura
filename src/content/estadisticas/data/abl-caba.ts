@@ -1,6 +1,6 @@
 import { BARRIOS } from "@/content/shared/caba";
 
-// What the Ciudad de Buenos Aires charges a property in 2026, as the law writes
+// What the Ciudad de Buenos Aires charges a property in 2027, as the law writes
 // it: the Impuesto Inmobiliario and the Tasa Retributiva por los Servicios de
 // Alumbrado, Barrido y Limpieza (the ABL proper), which AGIP bills together on
 // one monthly boleta.
@@ -11,11 +11,15 @@ import { BARRIOS } from "@/content/shared/caba";
 // day.
 //
 // ── Where each number comes from ──────────────────────────────────────────
-// Ley 6.927 (Ley Impositiva 2026), Anexo, Título I, articles 41 to 45,
-// published in the Boletín Oficial on 19 December 2025. AGIP later republished
-// the annex over an "error material"; the corrected copy was diffed against the
-// original for this module and articles 41–45 are identical in both, number
-// for number.
+// Ley 7.020 (Ley Impositiva 2027), Anexo I, articles 41 to 45, published in
+// the Boletín Oficial no. 7515 on 16 December 2026 and in force from 1 January
+// 2027. No fe de erratas had appeared by 30 December 2026; last year's came
+// after publication, so look again before the next refresh.
+//
+// Against the 2026 law (6.927) the formulas, the alícuotas, the ponderación,
+// the USC and all 82 rows of the coefficient table are the same. What moved is
+// the pesos: the scale's bounds and fixed quotas, the surcharge threshold and
+// the minimums. The bonificación below is new.
 //
 //   • art. 41 — the Impuesto Inmobiliario: a marginal scale over the VFH,
 //     `II = CF + (VFH − lm) × al × USC`, ten segments A–J (`ESCALA`).
@@ -27,6 +31,9 @@ import { BARRIOS } from "@/content/shared/caba";
 //     one plus the IPCBA of five months earlier, the 1 % surcharge on the tasa
 //     above a VFH threshold, and the per-partida minimum (`ADICIONAL`,
 //     `MINIMO`). The cap is *not* modelled — see `calcular`.
+//   • cláusula transitoria segunda of the law itself, not of the annex — the
+//     year's discount for personas humanas (`BONIFICACION`). Shown, not
+//     modelled: the page's number is the tax before benefits.
 //   • art. 45 — the whole year may not exceed 1 % of market value. Not
 //     modelled either: the market value is the one input nobody has.
 //
@@ -57,12 +64,12 @@ import { BARRIOS } from "@/content/shared/caba";
 
 /** The law this module transcribes. */
 export const LEY = {
-  number: "6.927",
-  year: 2026,
-  title: "Ley Impositiva 2026",
-  published: "2025-12-19",
+  number: "7.020",
+  year: 2027,
+  title: "Ley Impositiva 2027",
+  published: "2026-12-16",
   articles: "41 a 45",
-  href: "https://documentosboletinoficial.buenosaires.gob.ar/publico/PL-LEY-LCABA-LCBA-6927-25-ANX.pdf",
+  href: "https://documentosboletinoficial.buenosaires.gob.ar/publico/PL-LEY-LCABA-LCBA-7020-26-ANX.pdf",
 } as const;
 
 export const SOURCE = `Ley ${LEY.number} (${LEY.title}), Anexo, arts. ${LEY.articles}`;
@@ -81,28 +88,34 @@ export type Segmento = {
 };
 
 export const ESCALA: readonly Segmento[] = [
-  { id: "A", from: 0, to: 19_150_000, fixed: 0, rate: 0.006 },
-  { id: "B", from: 19_150_000, to: 28_100_000, fixed: 114_900, rate: 0.0065 },
-  { id: "C", from: 28_100_000, to: 40_000_000, fixed: 173_075, rate: 0.007 },
-  { id: "D", from: 40_000_000, to: 58_000_000, fixed: 256_375, rate: 0.0075 },
-  { id: "E", from: 58_000_000, to: 87_000_000, fixed: 391_375, rate: 0.008 },
-  { id: "F", from: 87_000_000, to: 140_000_000, fixed: 623_375, rate: 0.0085 },
+  { id: "A", from: 0, to: 25_200_000, fixed: 0, rate: 0.006 },
+  { id: "B", from: 25_200_000, to: 37_200_000, fixed: 151_200, rate: 0.0065 },
+  { id: "C", from: 37_200_000, to: 53_600_000, fixed: 229_200, rate: 0.007 },
+  { id: "D", from: 53_600_000, to: 78_400_000, fixed: 344_000, rate: 0.0075 },
+  { id: "E", from: 78_400_000, to: 118_500_000, fixed: 530_000, rate: 0.008 },
+  { id: "F", from: 118_500_000, to: 190_000_000, fixed: 850_800, rate: 0.0085 },
   {
     id: "G",
-    from: 140_000_000,
-    to: 270_000_000,
-    fixed: 1_073_875,
+    from: 190_000_000,
+    to: 381_700_000,
+    fixed: 1_458_550,
     rate: 0.009,
   },
-  { id: "H", from: 270_000_000, to: 900_000_000, fixed: 2_243_875, rate: 0.01 },
+  {
+    id: "H",
+    from: 381_700_000,
+    to: 1_307_000_000,
+    fixed: 3_183_850,
+    rate: 0.01,
+  },
   {
     id: "I",
-    from: 900_000_000,
-    to: 5_500_000_000,
-    fixed: 8_543_875,
+    from: 1_307_000_000,
+    to: 8_400_000_000,
+    fixed: 12_436_850,
     rate: 0.011,
   },
-  { id: "J", from: 5_500_000_000, to: null, fixed: 59_143_875, rate: 0.012 },
+  { id: "J", from: 8_400_000_000, to: null, fixed: 90_459_850, rate: 0.012 },
 ];
 
 /** The tasa's parameters (arts. 42 and 43). */
@@ -117,13 +130,18 @@ export const TASA = {
 
 /** The surcharge on the tasa above a VFH threshold (art. 44, second
  * paragraph): each cuota's tasa plus 1 % of itself. */
-export const ADICIONAL = { threshold: 32_000_000, rate: 0.01 } as const;
+export const ADICIONAL = { threshold: 41_140_000, rate: 0.01 } as const;
 
 /** The per-partida floor on the year's determined tax (art. 44). The law
  * splits it "en partes iguales" between the two tributes, which this module
  * reads as a floor of half on each. Cocheras, bauleras and other
  * complementary units have the lower one. */
-export const MINIMO = { general: 14_100, complementaria: 4_850 } as const;
+export const MINIMO = { general: 18_330, complementaria: 6_850 } as const;
+
+/** The year's discount on both tributes for taxpayers who are personas humanas
+ * (cláusula transitoria segunda, 2027 only). `calcular` leaves it out, as it
+ * does every benefit: the VFH does not say who owns the property. */
+export const BONIFICACION = { personasHumanas: 0.055 } as const;
 
 export type ZonaFiscal = "I" | "II" | "III";
 export type BarrioId = (typeof BARRIOS)[number]["id"];
