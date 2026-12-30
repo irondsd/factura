@@ -103,10 +103,10 @@ export function SueloPbaMapa() {
         <>
           Son precios de oferta —lo que se pide, no lo que se escritura— de{" "}
           {COVERAGE.samplesTotal.toLocaleString("es-AR")} parcelas
-          georreferenciadas relevadas entre {VINTAGE}. No es una serie: cada
-          parcela se observó una sola vez y el relevamiento no se actualizó
-          desde entonces, así que el mapa es una foto de esos años. Se publica
-          la mediana, no el promedio, y se descartaron los lotes de más de{" "}
+          georreferenciadas relevadas de {VINTAGE}. No es una serie: cada
+          parcela se observó una sola vez y la capa publicada termina ahí, así
+          que el mapa es una foto de esos años. Se publica la mediana, no el
+          promedio, y se descartaron los lotes de más de{" "}
           {METHOD.maxSupM2.toLocaleString("es-AR")} m², que son campos y no
           terrenos para construir. Fuente: {SOURCE}.
         </>

@@ -59,9 +59,9 @@ export function SueloPbaLotes() {
       note={
         <>
           Precios de oferta de terrenos de hasta{" "}
-          {METHOD.maxSupM2.toLocaleString("es-AR")} m², relevados entre{" "}
-          {VINTAGE}. Solo se publican los partidos con al menos{" "}
-          {METHOD.minSamples} muestras. Fuente: {SOURCE}.
+          {METHOD.maxSupM2.toLocaleString("es-AR")} m², relevados de {VINTAGE}.
+          Solo se publican los partidos con al menos {METHOD.minSamples}{" "}
+          muestras. Fuente: {SOURCE}.
         </>
       }
     >

@@ -1,7 +1,7 @@
 {
   "id": "delitos-caba",
   "title": "Delitos registrados por barrio y comuna. Ciudad Autónoma de Buenos Aires",
-  "source": "Ministerio de Justicia y Seguridad (GCBA), Dirección General de Estadística Criminal y Mapa del Delito",
+  "source": "Ministerio de Seguridad (GCBA), Dirección General de Estadística Criminal y Mapa del Delito",
   "sourceUrl": "https://data.buenosaires.gob.ar/dataset/delitos",
   "license": "CC-BY",
   "sourceNote": "Mapa del Delito: hechos registrados por el sistema de seguridad de la Ciudad —denuncias, actuaciones policiales y judiciales—, no delitos cometidos. Un delito que nadie denuncia no está en esta serie.",
