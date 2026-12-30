@@ -605,7 +605,7 @@ async function main(): Promise<void> {
     title:
       "Delitos registrados por barrio y comuna. Ciudad Autónoma de Buenos Aires",
     source:
-      "Ministerio de Justicia y Seguridad (GCBA), Dirección General de Estadística Criminal y Mapa del Delito",
+      "Ministerio de Seguridad (GCBA), Dirección General de Estadística Criminal y Mapa del Delito",
     sourceUrl: "https://data.buenosaires.gob.ar/dataset/delitos",
     license: "CC-BY",
     sourceNote:

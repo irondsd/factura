@@ -50,8 +50,8 @@
  * is exactly `prec_sd / sup_m2` on all 18.042 rows.
  *
  * ── Refreshing ────────────────────────────────────────────────────────────
- * Effectively never. The relevamiento ran 2021–2024 and has not been extended;
- * re-running this checks whether it has. The script prints the date range it
+ * Effectively never. The published layer covers 2021-06 to 2024-03 (checked on
+ * 2026-12-30); re-running this checks whether a newer one is out. The script prints the date range it
  * found, which is the thing to read before committing.
  */
 import { writeFileSync } from "node:fs";

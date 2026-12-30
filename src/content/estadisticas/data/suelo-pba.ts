@@ -5,6 +5,7 @@ import {
   PRICED_IDS,
   ZONAS,
 } from "@/content/shared/pba";
+import { formatMonth } from "@/lib/format";
 import raw from "./suelo-pba.json";
 import {
   LAST_UPDATED as VENTA_UPDATED,
@@ -44,8 +45,10 @@ import {
 //
 // ── Refreshing ─────────────────────────────────────────────────────────────
 //   bun run data:suelo
-// Effectively never: the relevamiento has not been extended since 2024. Running
-// it checks whether that changed.
+// Effectively never: the published layer still ends in March 2024 (checked on
+// 2026-12-30). LINTA's 2025 plan mentions further monthly surveys, so the figures
+// say what the layer covers and not that the fieldwork stopped. Running this
+// checks whether a newer layer is out.
 
 type Entry = {
   /** Samples surviving the lot-size cut. */
@@ -184,8 +187,10 @@ const NUMBER = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
 export const formatUsd = (value: number): string =>
   `US$ ${NUMBER.format(Math.round(value))}`;
 
-/** "2021 y 2024" — the vintage, for a sentence. */
-export const VINTAGE = `${COVERAGE.from.slice(0, 4)} y ${COVERAGE.to.slice(0, 4)}`;
+/** "junio de 2021 a marzo de 2024" — the vintage, for a sentence. To the month,
+ * because the cutoff is the first thing a reader has to know about a figure
+ * this old. */
+export const VINTAGE = `${formatMonth(COVERAGE.from)} a ${formatMonth(COVERAGE.to)}`;
 
 export const TEMPORAL_COVERAGE = `${COVERAGE.from}/${COVERAGE.to}`;
 

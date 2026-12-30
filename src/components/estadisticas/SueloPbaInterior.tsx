@@ -63,13 +63,13 @@ export function SueloPbaInterior() {
         <>
           Es el único dato oficial de precio por metro cuadrado que existe para
           toda la provincia: {COVERAGE.samplesTotal.toLocaleString("es-AR")}{" "}
-          muestras georreferenciadas de terrenos en oferta, relevadas entre{" "}
+          muestras georreferenciadas de terrenos en oferta, relevadas de{" "}
           {VINTAGE} en {COVERAGE.partidosWithSamples} de los{" "}
           {COVERAGE.partidosTotal} partidos. No es una serie: cada parcela se
-          observó una sola vez y el relevamiento no se actualizó desde entonces,
-          así que estos valores son una foto de esos años y no del mes pasado.
-          Se publica la mediana, no el promedio, y solo para los partidos con al
-          menos {METHOD.minSamples} muestras; se descartaron los lotes de más de{" "}
+          observó una sola vez y la capa publicada termina ahí, así que estos
+          valores son una foto de esos años y no del mes pasado. Se publica la
+          mediana, no el promedio, y solo para los partidos con al menos{" "}
+          {METHOD.minSamples} muestras; se descartaron los lotes de más de{" "}
           {METHOD.maxSupM2.toLocaleString("es-AR")} m², que son campos y no
           terrenos para construir. El «rango habitual» va del percentil 25 al
           75. Fuente: {SOURCE}.

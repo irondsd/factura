@@ -42,7 +42,7 @@ export function SueloPbaContraste() {
         title: <>Cuánta tierra compra un metro cuadrado de departamento</>,
         subtitle: (
           <>
-            Terreno relevado entre {VINTAGE} · departamentos de{" "}
+            Terreno relevado de {VINTAGE} · departamentos de{" "}
             {VENTA_LAST_UPDATED} · {rows.length} partidos con las dos cifras
           </>
         ),

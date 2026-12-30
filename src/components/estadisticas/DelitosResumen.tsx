@@ -106,7 +106,9 @@ export function DelitosResumen() {
           siniestros viales quedan fuera del total a propósito: la fuente los
           publica en el mismo archivo porque los registra el mismo sistema, pero
           un choque no es un delito y sumarlos movería el mapa por el motivo
-          equivocado.
+          equivocado. El informe oficial de 2025 advierte que la serie de
+          lesiones dolosas cambió de criterio de consolidación, así que su
+          variación no se explica solo por los hechos.
         </>
       }
     >
