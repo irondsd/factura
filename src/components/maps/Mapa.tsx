@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type ReactNode,
   useEffect,
   useId,
   useLayoutEffect,
@@ -65,6 +66,9 @@ export type MapRegion = {
   /** An optional second figure, shown under `display` in the tooltip and in its
    * own table column. `null` where there is none to show. */
   sub?: string | null;
+  /** `sub` as the table prints it, where the column's heading already says
+   * what the tooltip has to spell out. */
+  subCell?: string;
 };
 
 export type MapView = {
@@ -76,6 +80,19 @@ export type MapView = {
   stat: string;
   /** The coverage sentence for this cut — how many regions are shaded. */
   note: string;
+  /** The scale of this cut, where two cuts measure different things: a share of
+   * homes and a count per hundred have no classes in common. The map's own
+   * `breaks` and `legend` otherwise. */
+  breaks?: number[];
+  legend?: { label: string }[];
+  /** What this cut's value column holds, for the same reason. */
+  valueHeader?: string;
+  /** The part of the drawing to show, for a cut that zooms in. */
+  viewBox?: string;
+  /** Which regions the table lists, highest first, and what to say about it.
+   * All of them otherwise. For a map of five hundred regions, whose table would
+   * be longer than the page. */
+  table?: { ids: readonly string[]; note: string };
 };
 
 export type MapDimension = {
@@ -119,6 +136,9 @@ export function Mapa({
   dataDate,
   columns,
   ariaLabel,
+  guide,
+  controls,
+  onRegionClick,
 }: {
   /** Path sets by geo id — `paths[view.geo][region.id]` is an SVG `d`. */
   paths: Record<string, Record<string, string>>;
@@ -148,6 +168,15 @@ export function Mapa({
    * second figure. Omit it and neither appears. */
   columns: { region: string; value: string; sub?: string };
   ariaLabel: string;
+  /** Lines that belong to the drawing and to no region: the frame of an inset
+   * and what ties it to its place. */
+  guide?: string;
+  /** Extra controls beside the switches, for a wrapper with a state of its
+   * own. */
+  controls?: ReactNode;
+  /** A mouse click on a region. Not a tap: a tap is how a phone reads the
+   * tooltip, and it cannot mean two things. */
+  onRegionClick?: (id: string) => void;
 }) {
   const uid = useId();
   const [picked, setPicked] = useState(initial);
@@ -201,10 +230,12 @@ export function Mapa({
 
   const paths = geoPaths[view.geo];
 
-  const classOf = (value: number): number => {
-    const i = breaks.findIndex((b) => value < b);
-    return i === -1 ? breaks.length : i;
-  };
+  const box = view.viewBox ?? viewBox;
+  // 16 units on the city maps, about a thousand units tall; the same stripe on
+  // screen for a drawing in bigger numbers.
+  const tile = Math.max(16, Math.round(Number(box.split(" ")[3]) / 90));
+  const cuts = view.breaks ?? breaks;
+  const classes = view.legend ?? legend;
 
   /** Dearest first, with the withheld regions last — they have no rank, so they
    * are listed rather than ordered. */
@@ -212,8 +243,59 @@ export function Mapa({
     const withValue = view.regions.filter((r) => r.value !== null);
     const without = view.regions.filter((r) => r.value === null);
     withValue.sort((a, b) => (b.value as number) - (a.value as number));
-    return [...withValue, ...without];
+    const all = [...withValue, ...without];
+    const listed = view.table && new Set(view.table.ids);
+    return listed ? all.filter((r) => listed.has(r.id)) : all;
   }, [view]);
+
+  /** Kept between renders: the tooltip follows the pointer, and a country of
+   * departments is too much to go over again on every pixel of it. */
+  const shapes = useMemo(() => {
+    const classOf = (value: number): number => {
+      const i = cuts.findIndex((b) => value < b);
+      return i === -1 ? cuts.length : i;
+    };
+    return view.regions.map((r) => {
+      const d = paths[r.id];
+      if (!d) return null;
+      return (
+        <path
+          key={r.id}
+          d={d}
+          fill={
+            r.value === null ? `url(#${uid}-none)` : SHADE[classOf(r.value)]
+          }
+          stroke="var(--card)"
+          strokeWidth={0.8}
+          vectorEffect="non-scaling-stroke"
+          onPointerEnter={() => setHovered(r.id)}
+          // A touch is implicitly captured by whichever path it went down
+          // on, which stops pointerenter firing for any other — the
+          // highlight would stay stuck on the first barrio touched while
+          // the tooltip followed the finger across the city. Released,
+          // hit-testing carries on and dragging explores the map.
+          onPointerDown={(e) => {
+            if (
+              e.pointerType !== "mouse" &&
+              e.currentTarget.hasPointerCapture(e.pointerId)
+            ) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+            setHovered(r.id);
+          }}
+          onClick={
+            onRegionClick &&
+            ((e) => {
+              if ((e.nativeEvent as PointerEvent).pointerType === "mouse") {
+                onRegionClick(r.id);
+              }
+            })
+          }
+          className={onRegionClick ? "cursor-pointer" : "cursor-default"}
+        />
+      );
+    });
+  }, [view, paths, cuts, uid, onRegionClick]);
 
   const active = hovered ? view.regions.find((r) => r.id === hovered) : null;
 
@@ -231,7 +313,7 @@ export function Mapa({
       ),
     },
     {
-      header: columns.value,
+      header: view.valueHeader ?? columns.value,
       numeric: true,
       cellClassName: (r) => (r.display ? "text-ink" : "text-muted"),
       cell: (r) => r.display ?? noDataLabel,
@@ -242,7 +324,7 @@ export function Mapa({
             header: columns.sub,
             numeric: true,
             cellClassName: "text-muted",
-            cell: (r: MapRegion) => r.sub ?? "—",
+            cell: (r: MapRegion) => r.subCell ?? r.sub ?? "—",
           },
         ]
       : []),
@@ -275,7 +357,8 @@ export function Mapa({
         {/* Not `flex-none`: that sizes the group to its content, so on a phone
             it stays wider than the column and pushes the whole page into a
             horizontal scroll instead of letting its own wrap take over. */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {controls}
           {dimensions.map((d) => (
             <SegmentedControl
               key={d.name}
@@ -289,7 +372,7 @@ export function Mapa({
       </div>
 
       <ul className="flex flex-wrap items-center gap-x-1 gap-y-1.5 mb-3 list-none p-0 m-0">
-        {legend.map((entry, i) => (
+        {classes.map((entry, i) => (
           <li
             key={entry.label}
             className={cn(
@@ -338,7 +421,7 @@ export function Mapa({
         }}
       >
         <svg
-          viewBox={viewBox}
+          viewBox={box}
           role="img"
           aria-label={ariaLabel}
           className="w-full h-auto max-h-[70vh] block mx-auto"
@@ -351,19 +434,19 @@ export function Mapa({
                 and still legible on a phone. */}
             <pattern
               id={`${uid}-none`}
-              width="16"
-              height="16"
+              width={tile}
+              height={tile}
               patternUnits="userSpaceOnUse"
               patternTransform="rotate(45)"
             >
-              <rect width="16" height="16" fill="var(--choro-none)" />
+              <rect width={tile} height={tile} fill="var(--choro-none)" />
               <line
                 x1="0"
                 y1="0"
                 x2="0"
-                y2="16"
+                y2={tile}
                 stroke="var(--choro-none-line)"
-                strokeWidth="5"
+                strokeWidth={(tile * 5) / 16}
               />
             </pattern>
           </defs>
@@ -383,40 +466,18 @@ export function Mapa({
             </path>
           )}
 
-          {view.regions.map((r) => {
-            const d = paths[r.id];
-            if (!d) return null;
-            return (
-              <path
-                key={r.id}
-                d={d}
-                fill={
-                  r.value === null
-                    ? `url(#${uid}-none)`
-                    : SHADE[classOf(r.value)]
-                }
-                stroke="var(--card)"
-                strokeWidth={0.8}
-                vectorEffect="non-scaling-stroke"
-                onPointerEnter={() => setHovered(r.id)}
-                // A touch is implicitly captured by whichever path it went down
-                // on, which stops pointerenter firing for any other — the
-                // highlight would stay stuck on the first barrio touched while
-                // the tooltip followed the finger across the city. Released,
-                // hit-testing carries on and dragging explores the map.
-                onPointerDown={(e) => {
-                  if (
-                    e.pointerType !== "mouse" &&
-                    e.currentTarget.hasPointerCapture(e.pointerId)
-                  ) {
-                    e.currentTarget.releasePointerCapture(e.pointerId);
-                  }
-                  setHovered(r.id);
-                }}
-                className="cursor-default"
-              />
-            );
-          })}
+          {shapes}
+
+          {guide && (
+            <path
+              d={guide}
+              fill="none"
+              stroke="var(--choro-backdrop)"
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+              pointerEvents="none"
+            />
+          )}
 
           {/* The hover highlight, drawn after every region rather than as a
               stroke on the hovered one.
@@ -488,8 +549,14 @@ export function Mapa({
         {view.note}
       </p>
 
+      {view.table && (
+        <p className="font-prose text-xs text-ink mt-4 mb-0 leading-[1.6]">
+          {view.table.note}
+        </p>
+      )}
+
       <DataTable
-        className="mt-4"
+        className={view.table ? "mt-2" : "mt-4"}
         rows={sorted}
         rowKey={(r) => r.id}
         // Hovering a row highlights its region on the map above, which is the

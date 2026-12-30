@@ -219,7 +219,7 @@ export const CI_CONTENT_FIXTURES: readonly ContentDocument[] = [
     section: "estadisticas",
     slug: "ci-estadistica",
     status: "published",
-    body: "## Una estadística de CI\n\nEsta página mínima comprueba que una estadística del CMS compila y se renderiza durante el build.\n",
+    body: "## Una estadística de CI\n\nEsta página mínima comprueba que una estadística del CMS compila y se renderiza durante el build.\n\n<PrecioInternetCifras />\n\n<PrecioInternetHistoria />\n\n<PrecioInternetPlanes />\n",
     title: "Estadística de prueba para CI",
     titleTag: null,
     description:
@@ -257,7 +257,7 @@ export const CI_CONTENT_FIXTURES: readonly ContentDocument[] = [
     section: "investigaciones",
     slug: "ci-investigaciones",
     status: "published",
-    body: "## Una investigación de CI\n\nEsta página mínima comprueba que una investigación del CMS compila y se renderiza durante el build.\n",
+    body: "## Una investigación de CI\n\nEsta página mínima comprueba que una investigación del CMS compila y se renderiza durante el build.\n\n<InternetCifras />\n\n<InternetBuscador />\n\n<InternetMapaProvincias />\n\n<InternetMapaDepartamentos />\n\n<InternetTecnologias />\n\n<SoloCelularMapa />\n\n<SoloCelularCruce />\n",
     title: "Investigación de prueba para CI",
     titleTag: null,
     description:

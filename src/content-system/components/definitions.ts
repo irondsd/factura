@@ -582,6 +582,96 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Cuántas veces se multiplicó cada región",
       "The accumulated multiple per region over the whole series, as text rather than as a chart.",
     ),
+    InternetBuscador: dataFigure(
+      "tables-comparisons",
+      "Buscador de internet por localidad",
+      "Search box over ENACOM's 4,000 towns and every department: the chosen place's share of fibre, cable, satellite, wireless, ADSL and 100 Mbps+, beside its province and the country.",
+    ),
+    InternetCifras: dataFigure(
+      "charts-summaries",
+      "Internet fija en Argentina, en tres cifras",
+      "The country's share of fibre, of connections of 100 Mbps or more and of satellite, with the quarter.",
+    ),
+    InternetCiudades: dataFigure(
+      "tables-comparisons",
+      "Internet en las localidades más grandes",
+      "The thirty places with the most fixed connections: fibre, cable, 100 Mbps+ and how many there are.",
+    ),
+    InternetFibraProvincias: dataFigure(
+      "tables-comparisons",
+      "Dónde avanzó más la fibra",
+      "Each jurisdiction's share of fibre three years ago and today, by how much it grew.",
+    ),
+    InternetMapaDepartamentos: dataFigure(
+      "maps",
+      "Mapa de internet por departamento",
+      "Map of the 528 departments, switchable between fibre, 100 Mbps+ and satellite, with a zoom to one province or to the Gran Buenos Aires and its table.",
+    ),
+    InternetMapaProvincias: dataFigure(
+      "maps",
+      "Mapa de internet por provincia",
+      "Map and full table of the 24 jurisdictions, switchable between fibre, 100 Mbps+, satellite and connections per 100 homes.",
+    ),
+    InternetSinFibra: dataFigure(
+      "tables-comparisons",
+      "Localidades más grandes sin fibra declarada",
+      "The twelve largest towns where no company declares fibre, and how many towns are in that situation.",
+    ),
+    InternetTecnologias: dataFigure(
+      "charts-summaries",
+      "Con qué tecnología se conecta el país",
+      "Connections by technology since 2014, with a table of the same quarter of every year.",
+    ),
+    InternetVelocidadMedida: dataFigure(
+      "tables-comparisons",
+      "Velocidad medida y contratada por provincia",
+      "M-Lab's measured median beside ENACOM's contracted average for each jurisdiction, with the number of tests. For comparing provinces only.",
+    ),
+    PrecioInternetCifras: dataFigure(
+      "charts-summaries",
+      "El precio de internet, en tres cifras",
+      "The average revenue per connection and month, its real change in a year and the contracted speed.",
+    ),
+    PrecioInternetHistoria: dataFigure(
+      "charts-summaries",
+      "Precio promedio de internet desde 2017",
+      "The average revenue per connection since 2017, switchable between real pesos, real pesos per Mbps and nominal, with a yearly table.",
+    ),
+    PrecioInternetPlanes: dataFigure(
+      "tables-comparisons",
+      "Precio de lista y promocional de los planes",
+      "The plans of ENACOM's comparator with their list price, promotional price and how long the promotion lasts, dated.",
+    ),
+    SoloCelularAccesos: dataFigure(
+      "tables-comparisons",
+      "Crecimiento de la internet fija y la móvil",
+      "INDEC's fixed and mobile connections by jurisdiction since the month of 2022 matching the latest one.",
+    ),
+    SoloCelularCifras: dataFigure(
+      "charts-summaries",
+      "Cómo se conectan los hogares, en tres cifras",
+      "Homes with internet only on the phone, with internet at home and with neither, in the 2022 census.",
+    ),
+    SoloCelularCruce: dataFigure(
+      "tables-comparisons",
+      "Internet fija donde más se depende del celular",
+      "Departments grouped by how many homes depended on the phone in 2022, with today's fixed connections per 100 homes, fibre, satellite and speed of each group.",
+    ),
+    SoloCelularExtremos: dataFigure(
+      "tables-comparisons",
+      "Departamentos que más dependen del celular",
+      "The ten departments with the most phone-only homes and the ten with the most homes without any internet.",
+    ),
+    SoloCelularMapa: dataFigure(
+      "maps",
+      "Mapa de hogares con internet solo en el celular",
+      "Census map of the 527 departments, switchable between phone-only, no internet and internet at home, with a zoom to one province.",
+    ),
+    SoloCelularProvincias: dataFigure(
+      "tables-comparisons",
+      "Cómo se conectan los hogares de cada provincia",
+      "The 24 jurisdictions by their share of phone-only homes, homes without internet and homes with it.",
+    ),
     PrecioSeguridadMapa: dataFigure(
       "maps",
       "Dónde conviene alquilar según precio y delitos",

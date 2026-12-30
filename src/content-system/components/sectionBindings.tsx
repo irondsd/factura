@@ -102,6 +102,30 @@ import { BarriosSubestimadosComparador } from "@/components/investigaciones/Barr
 import { BarriosSubestimadosContraste } from "@/components/investigaciones/BarriosSubestimadosContraste";
 import { BarriosSubestimadosPerfiles } from "@/components/investigaciones/BarriosSubestimadosPerfiles";
 import { BarriosSubestimadosResumen } from "@/components/investigaciones/BarriosSubestimadosResumen";
+import {
+  InternetBuscador,
+  InternetCifras,
+  InternetCiudades,
+  InternetFibraProvincias,
+  InternetMapaDepartamentos,
+  InternetMapaProvincias,
+  InternetSinFibra,
+  InternetTecnologias,
+  InternetVelocidadMedida,
+} from "@/components/internet/InternetFiguras";
+import {
+  PrecioInternetCifras,
+  PrecioInternetHistoria,
+  PrecioInternetPlanes,
+} from "@/components/internet/PrecioInternetFiguras";
+import {
+  SoloCelularAccesos,
+  SoloCelularCifras,
+  SoloCelularCruce,
+  SoloCelularExtremos,
+  SoloCelularMapa,
+  SoloCelularProvincias,
+} from "@/components/internet/SoloCelularFiguras";
 import { PrecioSeguridadCobertura } from "@/components/investigaciones/PrecioSeguridadCobertura";
 import { PrecioSeguridadDispersion } from "@/components/investigaciones/PrecioSeguridadDispersion";
 import { PrecioSeguridadMapa } from "@/components/investigaciones/PrecioSeguridadMapa";
@@ -170,6 +194,15 @@ export const SECTION_COMPONENT_BINDINGS = {
   HuellaFactorOficial,
   HuellaMensual,
   HuellaOrigen,
+  InternetBuscador,
+  InternetCifras,
+  InternetCiudades,
+  InternetFibraProvincias,
+  InternetMapaDepartamentos,
+  InternetMapaProvincias,
+  InternetSinFibra,
+  InternetTecnologias,
+  InternetVelocidadMedida,
   IpcViviendaChart,
   MultiploRegiones,
   NuclearCifras,
@@ -188,6 +221,9 @@ export const SECTION_COMPONENT_BINDINGS = {
   PartidosBuscados,
   PrecioDepartamento,
   PrecioDepartamentoPba,
+  PrecioInternetCifras,
+  PrecioInternetHistoria,
+  PrecioInternetPlanes,
   PrecioPartidoZona,
   PrecioPorZona,
   PrecioSeguridadCobertura,
@@ -207,6 +243,12 @@ export const SECTION_COMPONENT_BINDINGS = {
   ResumenRegion,
   SeguridadPorDelitoComparacion,
   SeguridadPorDelitoGanadores,
+  SoloCelularAccesos,
+  SoloCelularCifras,
+  SoloCelularCruce,
+  SoloCelularExtremos,
+  SoloCelularMapa,
+  SoloCelularProvincias,
   SueloCordobaResumen,
   SueloNeuquenBarrios,
   SueloPbaContraste,

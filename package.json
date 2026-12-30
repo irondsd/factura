@@ -32,6 +32,9 @@
     "data:energia": "bun scripts/fetch-cammesa.ts",
     "data:centrales": "bun scripts/fetch-centrales.ts",
     "data:argentina-geo": "bun scripts/build-argentina-geo.ts",
+    "data:departamentos-geo": "bun scripts/build-departamentos-geo.ts",
+    "data:internet": "bun scripts/fetch-internet.ts",
+    "data:censo-internet": "bun scripts/fetch-censo-internet.ts",
     "db:push": "dotenv -e .env.local drizzle-kit push",
     "db:push:prod": "dotenv -e .env.prod drizzle-kit push",
     "db:studio": "dotenv -e .env.local drizzle-kit studio"
@@ -86,6 +89,7 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
+    "hyparquet": "^1.35.3",
     "react-email": "^6.9.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
