@@ -45,6 +45,13 @@ const numerica = <Row,>(
   cell,
 });
 
+/** A column a phone has no room for. */
+const soloEnAncho = <Row,>(columna: DataColumn<Row>): DataColumn<Row> => ({
+  ...columna,
+  headClassName: `${columna.headClassName ?? ""} hidden sm:table-cell`,
+  cellClassName: `${columna.cellClassName ?? ""} hidden sm:table-cell`,
+});
+
 /** <SoloCelularCifras />: how the country's homes split. */
 export function SoloCelularCifras() {
   return (
@@ -294,7 +301,9 @@ export function SoloCelularCruce() {
               cellClassName: "text-left text-ink whitespace-nowrap",
               cell: (t) => t.nombre,
             },
-            numerica<Tramo>("Lugares", (t) => cuenta(t.departamentos)),
+            soloEnAncho(
+              numerica<Tramo>("Lugares", (t) => cuenta(t.departamentos)),
+            ),
             numerica<Tramo>(
               "Conexiones cada 100 hogares",
               (t) => conDecimal(t.cadaCien),
@@ -302,7 +311,9 @@ export function SoloCelularCruce() {
             ),
             numerica<Tramo>("Fibra", (t) => pct(t.fibra)),
             numerica<Tramo>("Satélite", (t) => pct(t.satelite)),
-            numerica<Tramo>("100 Mbps o más", (t) => pct(t.rapidas)),
+            soloEnAncho(
+              numerica<Tramo>("100 Mbps o más", (t) => pct(t.rapidas)),
+            ),
           ]}
         />
       </div>
@@ -357,7 +368,7 @@ export function SoloCelularAccesos() {
             ),
             numerica<Fila>("Móviles", (p) => cambioPct(p.cambioMovil)),
             numerica<Fila>("Fijas hoy", (p) => cuenta(p.fijo)),
-            numerica<Fila>("Móviles hoy", (p) => cuenta(p.movil)),
+            soloEnAncho(numerica<Fila>("Móviles hoy", (p) => cuenta(p.movil))),
           ]}
         />
       </div>
