@@ -9,8 +9,8 @@ import {
   jurisdicciones,
 } from "@/content/shared/jurisdicciones";
 
-// `Mapa` bound to the country's 528 departments, with a zoom: the whole
-// country, one province, or the Gran Buenos Aires.
+// `Mapa` bound to the country's 528 departments, cut to the whole country, one
+// province or the Gran Buenos Aires, and zoomable by hand within any of them.
 //
 // ── Why the views are built here and not on the server ────────────────────
 // The other wrappers receive theirs finished. Five hundred regions by three

@@ -1,7 +1,9 @@
 "use client";
 
+import { Maximize, Minus, Plus } from "lucide-react";
 import {
   type ReactNode,
+  useCallback,
   useEffect,
   useId,
   useLayoutEffect,
@@ -12,6 +14,8 @@ import {
 import { SegmentedControl } from "@/components/ui";
 import { DataTable, type DataColumn } from "@/components/figures/DataTable";
 import { cn } from "@/lib/cn";
+import { useMapaZoom } from "./useMapaZoom";
+import { maximoPara } from "./zoom";
 
 // A shaded choropleth: an SVG map, a legend, a hovering tooltip and the table
 // that carries the same numbers as text. It knows about none of the geographies
@@ -122,6 +126,36 @@ const DARK_FROM = 4;
 const clamp = (v: number, lo: number, hi: number): number =>
   Math.max(lo, Math.min(v, Math.max(lo, hi)));
 
+function BotonZoom({
+  label,
+  onClick,
+  disabled,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  disabled: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      // Not `disabled`: the button that was just pressed would lose the
+      // keyboard's focus on the last step.
+      aria-disabled={disabled}
+      className={cn(
+        "flex size-9 items-center justify-center border-line text-ink not-first:border-t sm:size-8",
+        disabled ? "cursor-default text-muted/50" : "hover:bg-paper",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function Mapa({
   paths: geoPaths,
   viewBox,
@@ -231,6 +265,18 @@ export function Mapa({
   const paths = geoPaths[view.geo];
 
   const box = view.viewBox ?? viewBox;
+  const alMover = useCallback(() => {
+    setPointer(null);
+    setHovered(null);
+  }, []);
+  const maximo = maximoPara(view.regions.length);
+  const { svgRef, zoom, enMovimiento, porBoton, reiniciar } = useMapaZoom({
+    viewBox: box,
+    maximo,
+    alMover,
+  });
+  const cerca = zoom.k > 1;
+  const enRegion = cerca ? undefined : onRegionClick;
   // 16 units on the city maps, about a thousand units tall; the same stripe on
   // screen for a drawing in bigger numbers.
   const tile = Math.max(16, Math.round(Number(box.split(" ")[3]) / 90));
@@ -268,7 +314,9 @@ export function Mapa({
           stroke="var(--card)"
           strokeWidth={0.8}
           vectorEffect="non-scaling-stroke"
-          onPointerEnter={() => setHovered(r.id)}
+          onPointerEnter={() => {
+            if (!enMovimiento()) setHovered(r.id);
+          }}
           // A touch is implicitly captured by whichever path it went down
           // on, which stops pointerenter firing for any other — the
           // highlight would stay stuck on the first barrio touched while
@@ -284,18 +332,20 @@ export function Mapa({
             setHovered(r.id);
           }}
           onClick={
-            onRegionClick &&
+            enRegion &&
             ((e) => {
               if ((e.nativeEvent as PointerEvent).pointerType === "mouse") {
-                onRegionClick(r.id);
+                enRegion(r.id);
               }
             })
           }
-          className={onRegionClick ? "cursor-pointer" : "cursor-default"}
+          className={
+            cerca ? "" : enRegion ? "cursor-pointer" : "cursor-default"
+          }
         />
       );
     });
-  }, [view, paths, cuts, uid, onRegionClick]);
+  }, [view, paths, cuts, uid, enRegion, cerca, enMovimiento]);
 
   const active = hovered ? view.regions.find((r) => r.id === hovered) : null;
 
@@ -331,6 +381,7 @@ export function Mapa({
   ];
 
   const track = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (enMovimiento()) return;
     const box = e.currentTarget.getBoundingClientRect();
     setPointer({
       x: e.clientX - box.left,
@@ -421,10 +472,21 @@ export function Mapa({
         }}
       >
         <svg
+          ref={svgRef}
           viewBox={box}
           role="img"
           aria-label={ariaLabel}
-          className="w-full h-auto max-h-[70vh] block mx-auto"
+          className={cn(
+            "w-full h-auto max-h-[70vh] block mx-auto select-none",
+            // A country of departments gets some more of the screen.
+            view.regions.length > 100 && "sm:max-h-[82vh]",
+            // `pan-x pan-y` and not `auto`: one finger scrolls the page as
+            // ever, and two are left for the map instead of the browser's own
+            // zoom.
+            cerca
+              ? "touch-none cursor-grab active:cursor-grabbing"
+              : "touch-pan-x touch-pan-y",
+          )}
         >
           <defs>
             {/* Sized in viewBox units, which are ~0.5 px at the width this map
@@ -437,7 +499,8 @@ export function Mapa({
               width={tile}
               height={tile}
               patternUnits="userSpaceOnUse"
-              patternTransform="rotate(45)"
+              // The stripes stay the width they are on screen.
+              patternTransform={`rotate(45) scale(${1 / zoom.k})`}
             >
               <rect width={tile} height={tile} fill="var(--choro-none)" />
               <line
@@ -451,58 +514,91 @@ export function Mapa({
             </pattern>
           </defs>
 
-          {/* Before the regions, so a shared border is painted over by the
-              region that owns it rather than by the backdrop. `<title>` is what
-              a screen reader gets for the one shape on the map that has no row
-              in the table below. */}
-          {backdrop && (
-            <path
-              d={backdrop.d}
-              fill="var(--choro-backdrop)"
-              stroke="none"
-              pointerEvents="none"
-            >
-              <title>{backdrop.label}</title>
-            </path>
-          )}
+          <g transform={`translate(${zoom.x} ${zoom.y}) scale(${zoom.k})`}>
+            {/* Before the regions, so a shared border is painted over by the
+                region that owns it rather than by the backdrop. `<title>` is what
+                a screen reader gets for the one shape on the map that has no row
+                in the table below. */}
+            {backdrop && (
+              <path
+                d={backdrop.d}
+                fill="var(--choro-backdrop)"
+                stroke="none"
+                pointerEvents="none"
+              >
+                <title>{backdrop.label}</title>
+              </path>
+            )}
 
-          {shapes}
+            {shapes}
 
-          {guide && (
-            <path
-              d={guide}
-              fill="none"
-              stroke="var(--choro-backdrop)"
-              strokeWidth={1}
-              vectorEffect="non-scaling-stroke"
-              pointerEvents="none"
-            />
-          )}
+            {guide && (
+              <path
+                d={guide}
+                fill="none"
+                stroke="var(--choro-backdrop)"
+                strokeWidth={1}
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+              />
+            )}
 
-          {/* The hover highlight, drawn after every region rather than as a
-              stroke on the hovered one.
+            {/* The hover highlight, drawn after every region rather than as a
+                stroke on the hovered one.
 
-              SVG has no z-index — paint order is document order — so an outline
-              on a path in the middle of the list is painted over by whichever
-              neighbours come after it. That showed up as a border that appeared
-              on some sides of a barrio and not others, depending only on where
-              it happened to sit in the list. Drawn last, a translucent ink wash
-              is on top of everything by construction, and it darkens the hatched
-              "sin dato" regions exactly as readably as the shaded ones, which a
-              per-class darker fill could not. */}
-          {hovered && paths[hovered] && (
-            <path
-              d={paths[hovered]}
-              fill="var(--ink)"
-              fillOpacity={0.26}
-              stroke="var(--ink)"
-              strokeOpacity={0.75}
-              strokeWidth={1.5}
-              vectorEffect="non-scaling-stroke"
-              pointerEvents="none"
-            />
-          )}
+                SVG has no z-index — paint order is document order — so an outline
+                on a path in the middle of the list is painted over by whichever
+                neighbours come after it. That showed up as a border that appeared
+                on some sides of a barrio and not others, depending only on where
+                it happened to sit in the list. Drawn last, a translucent ink wash
+                is on top of everything by construction, and it darkens the hatched
+                "sin dato" regions exactly as readably as the shaded ones, which a
+                per-class darker fill could not. */}
+            {hovered && paths[hovered] && (
+              <path
+                d={paths[hovered]}
+                fill="var(--ink)"
+                fillOpacity={0.26}
+                stroke="var(--ink)"
+                strokeOpacity={0.75}
+                strokeWidth={1.5}
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+              />
+            )}
+          </g>
         </svg>
+
+        <div
+          className="absolute right-0 bottom-0 z-[5] flex flex-col border border-line bg-card"
+          // Over the map but not of it: pressing one is not pointing at the
+          // region behind.
+          onPointerMove={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerEnter={alMover}
+        >
+          <BotonZoom
+            label="Acercar el mapa"
+            onClick={() => porBoton(2)}
+            disabled={zoom.k >= maximo}
+          >
+            <Plus size={15} aria-hidden />
+          </BotonZoom>
+          <BotonZoom
+            label="Alejar el mapa"
+            onClick={() => porBoton(1 / 2)}
+            disabled={!cerca}
+          >
+            <Minus size={15} aria-hidden />
+          </BotonZoom>
+          <BotonZoom
+            label="Ver el mapa entero"
+            onClick={reiniciar}
+            disabled={!cerca}
+          >
+            <Maximize size={13} aria-hidden />
+          </BotonZoom>
+        </div>
 
         {/* Follows the cursor instead of living in a fixed slot: on a map the
             thing you are pointing at is where your eye already is. */}
@@ -540,6 +636,15 @@ export function Mapa({
           </div>
         )}
       </div>
+
+      <p className="font-prose text-[11.5px] text-muted mt-2 mb-0 leading-[1.6] opacity-85">
+        <span className="pointer-coarse:hidden">
+          Acercá el mapa con la rueda del mouse y arrastralo para moverte.
+        </span>
+        <span className="hidden pointer-coarse:inline">
+          Acercá el mapa con dos dedos y arrastralo con uno para moverte.
+        </span>
+      </p>
 
       <p className="font-mono text-micro uppercase tracking-label-wide text-muted mt-3">
         {dataDate}
