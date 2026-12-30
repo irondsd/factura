@@ -474,6 +474,32 @@ its own intro about that region, its own figures from a component that reads
 the data, its own `faq` and metadata. Shared methodology lives on the hub,
 linked, and the hub places `<Subpaginas />` where its prose introduces them.
 
+### The internet pages
+
+`Internet*` figures belong to `/investigaciones/mapa-de-internet-argentina`,
+`SoloCelular*` to `/investigaciones/hogares-con-internet-solo-en-el-celular` and
+`PrecioInternet*` to `/estadisticas/precio-de-internet-argentina`. Category
+`internet-y-conectividad` in investigaciones. What the copy has to respect:
+
+- **Three counts that never mix.** ENACOM counts declared connections (homes,
+  shops and offices), the 2022 census counts homes, and INDEC's «Accesos a
+  internet» counts connections with a total of its own. A sentence uses one.
+- **No fibre declared is not no fibre**, and fibre in a town is not fibre on
+  every street. Nobody publishes coverage by address.
+- **The City of Buenos Aires has no split** by comuna or barrio in ENACOM's
+  data. A satellite connection can be registered away from where it is used.
+- **M-Lab's measured speed only compares provinces.** Never «te llega el X % de
+  lo que pagás»: it is another sample, over one connection, often on wifi.
+- **The average price is revenue over connections**, not a tariff: promotions,
+  old plans and companies' links are in it. List prices are the comparator's,
+  and only for the City and the province of Buenos Aires.
+- Questions about this month's rise belong to
+  `/guias/cuanto-aumentaron-internet-y-el-celular`. Link it, do not compete.
+- **Refreshing:** `bun run data:internet` each quarter, about three months after
+  it closes (ENACOM overwrites its files; the run stops if they are of different
+  quarters), then a deploy, `temporalCoverage` and the pages' dates. The census
+  (`data:censo-internet`) does not change.
+
 ### An atlas page (`energia`)
 
 `/energia` is the energy atlas. Its front page is code, in Spanish and in

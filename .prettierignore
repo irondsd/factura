@@ -27,3 +27,14 @@ src/content/estadisticas/data/*.json
 #   centrales.json              bun run data:centrales      scripts/fetch-centrales.ts
 #   argentina-geo.json          bun run data:argentina-geo  scripts/build-argentina-geo.ts
 src/content/energia/data/*.json
+
+# The same, for the internet pages (`precio-internet.json` is covered above):
+#
+#   internet.json               \
+#   internet-localidades.json    >  bun run data:internet           scripts/fetch-internet.ts
+#   censo-internet.json             bun run data:censo-internet     scripts/fetch-censo-internet.ts
+#   departamentos-geo.json      \
+#   jurisdicciones-geo.json      >  bun run data:departamentos-geo  scripts/build-departamentos-geo.ts
+src/content/investigaciones/data/*.json
+src/content/shared/departamentos-geo.json
+src/content/shared/jurisdicciones-geo.json
