@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DataFigure } from "@/components/figures/DataFigure";
 
 export type Cifra = { titulo: string; valor: string; detalle: ReactNode };
 
@@ -11,10 +12,13 @@ export function Cifras({
   fuente: ReactNode;
 }) {
   return (
-    <figure className="my-7">
-      <dl className="m-0 grid grid-cols-1 gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-3">
+    <DataFigure caption={fuente}>
+      <dl className="m-0 grid grid-cols-1 gap-y-4 sm:grid-cols-3">
         {datos.map(({ titulo, valor, detalle }) => (
-          <div key={titulo} className="bg-card px-4 py-3.5">
+          <div
+            key={titulo}
+            className="border-line not-first:border-t not-first:pt-4 sm:not-first:border-t-0 sm:not-first:border-l sm:not-first:pt-0 sm:not-first:pl-4 sm:not-last:pr-4"
+          >
             <dt className="font-prose text-xs font-medium text-muted">
               {titulo}
             </dt>
@@ -29,9 +33,6 @@ export function Cifras({
           </div>
         ))}
       </dl>
-      <figcaption className="mt-2.5 font-prose text-xs text-muted">
-        {fuente}
-      </figcaption>
-    </figure>
+    </DataFigure>
   );
 }

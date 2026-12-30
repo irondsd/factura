@@ -107,7 +107,12 @@ export function PrecioInternetHistoria() {
               t.mbps < 20 ? `${conDecimal(t.mbps)} Mbps` : mbps(t.mbps),
             ),
             columna("Por mega", (t) => pesos(t.porMega)),
-            columna("En pesos de ese año", (t) => pesos(t.nominal)),
+            {
+              // The chart's own switch shows these; a phone has no room.
+              ...columna("En pesos de ese año", (t) => pesos(t.nominal)),
+              headClassName: "hidden pl-3 sm:table-cell",
+              cellClassName: "hidden pl-3 whitespace-nowrap sm:table-cell",
+            },
           ]}
         />
       </div>

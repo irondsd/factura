@@ -449,8 +449,8 @@ export function InternetTecnologias() {
             {
               header: "Conexiones",
               numeric: true,
-              headClassName: "pl-3",
-              cellClassName: "pl-3",
+              headClassName: "hidden pl-3 sm:table-cell",
+              cellClassName: "hidden pl-3 sm:table-cell",
               cell: (f) => cuenta(f.total),
             },
           ]}
