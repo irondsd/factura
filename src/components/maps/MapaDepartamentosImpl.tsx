@@ -23,8 +23,9 @@ import {
 // figures and the controls are in it; the drawing appears on hydration, in a
 // box that already has its size.
 
-/** By INDEC code: one value per measure, then the size of the place. A place
- * without a figure for a measure has `null`. */
+/** By INDEC code: one value per measure, then the size of the place, or one
+ * size per measure under `tamanoPorMedida`. A place without a figure for a
+ * measure has `null`. */
 export type DatosDepartamentos = Record<string, readonly (number | null)[]>;
 
 export type MedidaDepartamento = {
@@ -35,17 +36,16 @@ export type MedidaDepartamento = {
   columna: string;
   /** After a place's name in the line under the title. */
   frase: string;
-  /** Upper bounds of the shading classes, five of them, in percent. */
+  /** Upper bounds of the shading classes, five of them. */
   cortes: number[];
+  /** What the values are: percentages unless it says otherwise. */
+  unidad?: "indice";
 };
 
 const GBA = "gba";
 const PAIS = "pais";
 /** The City where nothing is published by comuna: all fifteen as one shape. */
 const CIUDAD = "02";
-/** In the country's list a place has to be big enough for its percentage to
- * mean something. */
-const MINIMO = 1000;
 const EN_LISTA = 15;
 
 const nombres = geo.nombres as Record<string, string>;
@@ -62,14 +62,23 @@ const PATHS = {
 };
 const SIN_FORMAS = { departamentos: {} };
 
-const pct = (v: number) => `${v.toFixed(1).replace(".", ",")} %`;
+const escribir = (v: number, unidad: MedidaDepartamento["unidad"]) =>
+  unidad === "indice"
+    ? v.toFixed(3).replace(".", ",")
+    : `${v.toFixed(1).replace(".", ",")} %`;
 const entero = new Intl.NumberFormat("es-AR");
 
-const leyenda = (cortes: number[]) => [
-  { label: `Hasta ${cortes[0]} %` },
-  ...cortes.slice(1).map((c, i) => ({ label: `${cortes[i]} a ${c}` })),
-  { label: `Más de ${cortes[cortes.length - 1]} %` },
-];
+function leyenda({ cortes, unidad }: MedidaDepartamento) {
+  const signo = unidad === "indice" ? "" : " %";
+  const t = cortes.map((c) =>
+    unidad === "indice" ? c.toFixed(2).replace(".", ",") : String(c),
+  );
+  return [
+    { label: `Hasta ${t[0]}${signo}` },
+    ...t.slice(1).map((c, i) => ({ label: `${t[i]} a ${c}` })),
+    { label: `Más de ${t[t.length - 1]}${signo}` },
+  ];
+}
 
 const nombreDe = (id: string) =>
   id === CIUDAD ? "Ciudad de Buenos Aires" : nombres[id];
@@ -87,6 +96,8 @@ export function MapaDepartamentos({
   medidas,
   datos,
   tamano,
+  tamanoPorMedida = false,
+  minimo = 1000,
   fecha,
   sinDato,
   nota,
@@ -97,6 +108,11 @@ export function MapaDepartamentos({
   datos: DatosDepartamentos;
   /** What the last number of every row counts: «conexiones», «hogares». */
   tamano: string;
+  /** Every measure is of a different group of people, so each has its size. */
+  tamanoPorMedida?: boolean;
+  /** In the country's list a place has to be this big for its percentage to
+   * mean something. */
+  minimo?: number;
   fecha: string;
   sinDato: string;
   /** What to know before reading the map, whatever is on it. */
@@ -120,10 +136,11 @@ export function MapaDepartamentos({
 
     return Object.fromEntries(
       medidas.map((m, i): [string, MapView] => {
+        const enTamano = medidas.length + (tamanoPorMedida ? i : 0);
         const regions = ids.map((id) => {
           const fila = datos[id];
           const valor = fila?.[i] ?? null;
-          const cuantos = fila?.[medidas.length];
+          const cuantos = fila?.[enTamano];
           return {
             id,
             label: nombreDe(id),
@@ -132,7 +149,7 @@ export function MapaDepartamentos({
                 ? "toda la ciudad"
                 : (jurisdiccionDe(id).corto ?? jurisdiccionDe(id).nombre),
             value: valor,
-            display: valor === null ? null : pct(valor),
+            display: valor === null ? null : escribir(valor, m.unidad),
             sub: cuantos ? `${entero.format(cuantos)} ${tamano}` : null,
             subCell: cuantos ? entero.format(cuantos) : undefined,
           };
@@ -143,7 +160,7 @@ export function MapaDepartamentos({
         const alto = conDato[0];
         const bajo = conDato[conDato.length - 1];
         const grandes = conDato.filter(
-          (r) => (datos[r.id][medidas.length] ?? 0) >= MINIMO,
+          (r) => (datos[r.id][enTamano] ?? 0) >= minimo,
         );
         const faltan = regions.length - conDato.length;
         return [
@@ -157,21 +174,21 @@ export function MapaDepartamentos({
                 : `${m.frase}. De ${bajo.display} en ${bajo.label} a ${alto.display} en ${alto.label}.`,
             note: `${faltan > 0 ? `${faltan === 1 ? "Un lugar aparece rayado" : `${faltan} lugares aparecen rayados`}: ${sinDato}. ` : ""}${nota}`,
             breaks: m.cortes,
-            legend: leyenda(m.cortes),
+            legend: leyenda(m),
             valueHeader: m.columna,
             viewBox: zona === PAIS ? undefined : zooms[zona],
             table:
               zona === PAIS
                 ? {
                     ids: grandes.slice(0, EN_LISTA).map((r) => r.id),
-                    note: `Los ${EN_LISTA} porcentajes más altos del país, entre los lugares de ${entero.format(MINIMO)} ${tamano} o más. Elegí una provincia para ver todos sus departamentos.`,
+                    note: `Los ${EN_LISTA} ${m.unidad === "indice" ? "valores" : "porcentajes"} más altos del país, entre los lugares de ${entero.format(minimo)} ${tamano} o más. Elegí una provincia para ver todos sus departamentos.`,
                   }
                 : undefined,
           },
         ];
       }),
     );
-  }, [datos, medidas, nota, sinDato, tamano, zona]);
+  }, [datos, medidas, minimo, nota, sinDato, tamano, tamanoPorMedida, zona]);
 
   const acercar = useMemo(
     () =>
@@ -197,7 +214,7 @@ export function MapaDepartamentos({
       initial={{ medida: medidas[0].id }}
       views={views}
       breaks={medidas[0].cortes}
-      legend={leyenda(medidas[0].cortes)}
+      legend={leyenda(medidas[0])}
       noDataLabel="Sin dato"
       dataDate={fecha}
       columns={{

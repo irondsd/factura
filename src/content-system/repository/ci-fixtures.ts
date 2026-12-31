@@ -257,7 +257,7 @@ export const CI_CONTENT_FIXTURES: readonly ContentDocument[] = [
     section: "investigaciones",
     slug: "ci-investigaciones",
     status: "published",
-    body: "## Una investigación de CI\n\nEsta página mínima comprueba que una investigación del CMS compila y se renderiza durante el build.\n\n<InternetCifras />\n\n<InternetBuscador />\n\n<InternetMapaProvincias />\n\n<InternetMapaDepartamentos />\n\n<InternetTecnologias />\n\n<SoloCelularMapa />\n\n<SoloCelularCruce />\n",
+    body: "## Una investigación de CI\n\nEsta página mínima comprueba que una investigación del CMS compila y se renderiza durante el build.\n\n<InternetCifras />\n\n<InternetBuscador />\n\n<InternetMapaProvincias />\n\n<InternetMapaDepartamentos />\n\n<InternetTecnologias />\n\n<SoloCelularMapa />\n\n<SoloCelularCruce />\n\n<DesarrolloCifras />\n\n<DesarrolloHistoria />\n\n<DesarrolloPaises />\n\n<IdhPnudProvincias />\n\n<IdhPnudHistoria />\n\n<IdhPnudDepartamentos />\n\n<DesarrolloMapa />\n\n<DesarrolloTabla />\n\n<EducacionCifras />\n\n<EducacionPorEdad />\n\n<EducacionMapa />\n\n<EducacionBuscador />\n\n<EducacionGeneraciones />\n\n<EducacionCruce />\n\n<EducacionAbandono />\n\n<EducacionMapaProvincias />\n\n<EducacionAlfabetismo />\n",
     title: "Investigación de prueba para CI",
     titleTag: null,
     description:

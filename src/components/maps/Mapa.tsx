@@ -358,7 +358,7 @@ export function Mapa({
       cell: (r) => (
         <>
           <span className="text-ink">{r.label}</span>
-          <span className="text-muted"> · {r.meta}</span>
+          {r.meta && <span className="text-muted"> · {r.meta}</span>}
         </>
       ),
     },
@@ -373,7 +373,8 @@ export function Mapa({
           {
             header: columns.sub,
             numeric: true,
-            cellClassName: "text-muted",
+            headClassName: "pl-3",
+            cellClassName: "pl-3 text-muted",
             cell: (r: MapRegion) => r.subCell ?? r.sub ?? "—",
           },
         ]
@@ -625,7 +626,9 @@ export function Mapa({
           >
             <div>
               <span className="text-ink">{active.label}</span>
-              <span className="text-muted"> · {active.meta}</span>
+              {active.meta && (
+                <span className="text-muted"> · {active.meta}</span>
+              )}
             </div>
             <div className="text-ink">
               {active.display ?? noDataLabel}

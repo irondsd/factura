@@ -35,6 +35,9 @@
     "data:departamentos-geo": "bun scripts/build-departamentos-geo.ts",
     "data:internet": "bun scripts/fetch-internet.ts",
     "data:censo-internet": "bun scripts/fetch-censo-internet.ts",
+    "data:censo-educacion": "bun scripts/fetch-censo-educacion.ts",
+    "data:idh": "bun scripts/fetch-idh.ts",
+    "data:idh-pnud": "bun scripts/fetch-idh-pnud.ts",
     "db:push": "dotenv -e .env.local drizzle-kit push",
     "db:push:prod": "dotenv -e .env.prod drizzle-kit push",
     "db:studio": "dotenv -e .env.local drizzle-kit studio"

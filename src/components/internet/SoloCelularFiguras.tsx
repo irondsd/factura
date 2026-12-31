@@ -21,8 +21,13 @@ import {
 import geo from "@/content/shared/departamentos-geo.json";
 import { jurisdiccionDe } from "@/content/shared/jurisdicciones";
 import { formatMonth } from "@/lib/format";
-import { Cifras } from "./Cifras";
-import { cambioPct, conDecimal, cuenta, pct } from "./formato";
+import { Cifras } from "@/components/figures/Cifras";
+import {
+  cambioPct,
+  conDecimal,
+  cuenta,
+  pct,
+} from "@/components/figures/formato";
 
 // The figures of /investigaciones/hogares-con-internet-solo-en-el-celular.
 //

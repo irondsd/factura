@@ -500,6 +500,41 @@ linked, and the hub places `<Subpaginas />` where its prose introduces them.
   quarters), then a deploy, `temporalCoverage` and the pages' dates. The census
   (`data:censo-internet`) does not change.
 
+### The human development and education pages
+
+`Desarrollo*` and `IdhPnud*` figures belong to
+`/investigaciones/indice-de-desarrollo-humano-argentina`, `Educacion*` to
+`/investigaciones/mapa-de-la-educacion-argentina`. Category `sociedad` in
+investigaciones. What the copy has to respect:
+
+- **Three indexes that never share a sentence as if they were one.** The world
+  HDI (UNDP, 13 countries here) ranks countries; UNDP Argentina's provincial
+  index and its departmental one are other formulas. A province's number is not
+  comparable with a country's, nor a department's with its province's.
+- **UNDP Argentina's index is «todos los derechos reservados»**, used with
+  credit while permission is asked for. The three `IdhPnud*` tags and the prose
+  about them stay in sections of their own, so that they can go in one edit.
+  `scripts/fetch-idh-pnud.ts` lists everything to delete.
+- **The latest years of the world HDI reuse Argentina's schooling figures**, so
+  a recent change says nothing about education.
+- Its provincial «estándar de vida» comes from a survey of cities: Santiago del
+  Estero second is what it measured, not a mistake and not the countryside.
+- Life expectancy by province is published by sex only: no combined number.
+  Infant mortality by province is a three-year average, because one year in a
+  small province is a handful of deaths.
+- **Four education sources, one per sentence:** the 2022 census (people, by
+  where they live), the school system's records (pupils: abandono, sobreedad),
+  the Aprender tests, and the 2010 census for literacy, the last one that asked.
+- «Fuera de la escuela» leaves out who had already finished. «Terminó la
+  secundaria» counts adults of 25 or more, those still studying included.
+- The dropout rate of 2020 to 2021 is the pandemic's rules, not an improvement.
+- Adults without secondary school and teenagers out of it go together by
+  department. That is not a cause.
+- **Refreshing:** `bun run data:idh` (and `data:idh-pnud`) when a new report
+  comes out; `scripts/fetch-escuela.ts` once a year from the two workbooks it
+  names; `salud-provincias.json` and `aprender.json` by hand, from the sources
+  written in them. The census (`data:censo-educacion`) does not change.
+
 ### An atlas page (`energia`)
 
 `/energia` is the energy atlas. Its front page is code, in Spanish and in

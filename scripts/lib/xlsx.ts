@@ -29,6 +29,24 @@ export type Cell = string | number | null;
 const EOCD_SIG = 0x06054b50;
 const CEN_SIG = 0x02014b50;
 
+/** What was already read of a workbook, for one read sheet by sheet: INDEC's
+ * have over a hundred, and each call would inflate all of them again. */
+const abiertos = new WeakMap<
+  Buffer,
+  { files: Map<string, Buffer>; strings: string[] }
+>();
+
+function open(file: Buffer) {
+  let libro = abiertos.get(file);
+  if (!libro) {
+    const files = unzip(file);
+    const tabla = files.get("xl/sharedStrings.xml")?.toString("utf8");
+    libro = { files, strings: sharedStrings(tabla) };
+    abiertos.set(file, libro);
+  }
+  return libro;
+}
+
 /** Every file in the archive, by name. */
 function unzip(buf: Buffer): Map<string, Buffer> {
   // The end-of-central-directory record is last, but a variable-length comment
@@ -122,7 +140,7 @@ export function columnIndex(ref: string): number {
 
 /** Sheet names, in the order the workbook lists them. */
 export function sheetNames(file: Buffer): string[] {
-  const wb = unzip(file).get("xl/workbook.xml")?.toString("utf8") ?? "";
+  const wb = open(file).files.get("xl/workbook.xml")?.toString("utf8") ?? "";
   return [...wb.matchAll(/<sheet[^>]*\bname="([^"]*)"/g)].map((m) =>
     decodeXml(m[1]),
   );
@@ -139,10 +157,7 @@ export function sheetNames(file: Buffer): string[] {
  * padded to the width of the widest.
  */
 export function readSheet(file: Buffer, sheetIndex = 0): Cell[][] {
-  const files = unzip(file);
-  const strings = sharedStrings(
-    files.get("xl/sharedStrings.xml")?.toString("utf8"),
-  );
+  const { files, strings } = open(file);
 
   // Sheet files are conventionally sheet1.xml, sheet2.xml … but the mapping is
   // really workbook → rels → part name, and IDECBA's exporter does follow the

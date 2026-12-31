@@ -15,8 +15,14 @@ import {
 } from "@/content/estadisticas/data/precio-internet";
 import { trimestre } from "@/content/investigaciones/data/internet";
 import { formatDate } from "@/lib/format";
-import { Cifras } from "./Cifras";
-import { cambioPct, conDecimal, cuenta, mbps, pesos } from "./formato";
+import { Cifras } from "@/components/figures/Cifras";
+import {
+  cambioPct,
+  conDecimal,
+  cuenta,
+  mbps,
+  pesos,
+} from "@/components/figures/formato";
 import { PrecioChart } from "./Lineas";
 
 // The figures of /estadisticas/precio-de-internet-argentina.

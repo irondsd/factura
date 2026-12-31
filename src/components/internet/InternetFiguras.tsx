@@ -26,8 +26,8 @@ import {
 } from "@/content/shared/jurisdicciones";
 import { formatMonth } from "@/lib/format";
 import { Buscador } from "./Buscador";
-import { Cifras } from "./Cifras";
-import { conDecimal, cuenta, mbps, pct } from "./formato";
+import { Cifras } from "@/components/figures/Cifras";
+import { conDecimal, cuenta, mbps, pct } from "@/components/figures/formato";
 import { TecnologiasChart } from "./Lineas";
 
 // The figures of /investigaciones/mapa-de-internet-argentina.

@@ -126,6 +126,29 @@ import {
   SoloCelularMapa,
   SoloCelularProvincias,
 } from "@/components/internet/SoloCelularFiguras";
+import {
+  DesarrolloCifras,
+  DesarrolloHistoria,
+  DesarrolloMapa,
+  DesarrolloPaises,
+  DesarrolloTabla,
+} from "@/components/sociedad/DesarrolloFiguras";
+import {
+  EducacionAbandono,
+  EducacionAlfabetismo,
+  EducacionBuscador,
+  EducacionCifras,
+  EducacionCruce,
+  EducacionGeneraciones,
+  EducacionMapa,
+  EducacionMapaProvincias,
+  EducacionPorEdad,
+} from "@/components/sociedad/EducacionFiguras";
+import {
+  IdhPnudDepartamentos,
+  IdhPnudHistoria,
+  IdhPnudProvincias,
+} from "@/components/sociedad/IdhPnudFiguras";
 import { PrecioSeguridadCobertura } from "@/components/investigaciones/PrecioSeguridadCobertura";
 import { PrecioSeguridadDispersion } from "@/components/investigaciones/PrecioSeguridadDispersion";
 import { PrecioSeguridadMapa } from "@/components/investigaciones/PrecioSeguridadMapa";
@@ -169,6 +192,20 @@ export const SECTION_COMPONENT_BINDINGS = {
   DelitosResidentes,
   DelitosResumen,
   DelitosRobos,
+  DesarrolloCifras,
+  DesarrolloHistoria,
+  DesarrolloMapa,
+  DesarrolloPaises,
+  DesarrolloTabla,
+  EducacionAbandono,
+  EducacionAlfabetismo,
+  EducacionBuscador,
+  EducacionCifras,
+  EducacionCruce,
+  EducacionGeneraciones,
+  EducacionMapa,
+  EducacionMapaProvincias,
+  EducacionPorEdad,
   EolicaCifras,
   EolicaHogares,
   EolicaMensual,
@@ -194,6 +231,9 @@ export const SECTION_COMPONENT_BINDINGS = {
   HuellaFactorOficial,
   HuellaMensual,
   HuellaOrigen,
+  IdhPnudDepartamentos,
+  IdhPnudHistoria,
+  IdhPnudProvincias,
   InternetBuscador,
   InternetCifras,
   InternetCiudades,
