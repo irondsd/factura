@@ -18,7 +18,13 @@ import {
 import { SeriesLine } from "@/components/figures/chart-line";
 import { SegmentedControl } from "@/components/ui";
 import { niceTicks } from "@/lib/svg-chart";
-import { conDecimal, cuenta, mbps, pct, pesos } from "./formato";
+import {
+  conDecimal,
+  cuenta,
+  mbps,
+  pct,
+  pesos,
+} from "@/components/figures/formato";
 
 // The two quarterly charts of the internet pages. The periods are ENACOM's:
 // "2026Q2".

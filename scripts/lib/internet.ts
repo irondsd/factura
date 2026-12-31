@@ -68,9 +68,13 @@ const CODIGO = new Map<string, string>(
 );
 CODIGO.set("buenos aires", "06");
 CODIGO.set("caba", "02");
+CODIGO.set("ciudad de buenos aires", "02");
+CODIGO.set("ciudad autonoma de buenos aires", "02");
+CODIGO.set("tierra del fuego antartida e islas del atlantico sur", "94");
 
 export function codigoProvincia(nombre: string): string {
-  const codigo = CODIGO.get(clave(nombre));
+  // Without the footnote mark some tables hang on a name: «Tierra del Fuego (2)».
+  const codigo = CODIGO.get(clave(nombre.replace(/\(\d\)\s*$/, "")));
   if (!codigo) throw new Error(`unknown province «${nombre}»`);
   return codigo;
 }

@@ -582,6 +582,91 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Cuántas veces se multiplicó cada región",
       "The accumulated multiple per region over the whole series, as text rather than as a chart.",
     ),
+    DesarrolloCifras: dataFigure(
+      "charts-summaries",
+      "El IDH de Argentina, en tres cifras",
+      "UNDP's world index: Argentina's value, its rank and the value adjusted for inequality.",
+    ),
+    DesarrolloHistoria: dataFigure(
+      "charts-summaries",
+      "El IDH de Argentina desde 1990",
+      "The index since 1990 beside Chile, Uruguay and Brazil, with a table of Argentina's life expectancy, schooling and income every five years.",
+    ),
+    DesarrolloMapa: dataFigure(
+      "maps",
+      "Mapa de salud y educación por provincia",
+      "Map and full table of the 24 jurisdictions from official figures, switchable between life expectancy, infant mortality, adults with secondary, teenagers out of school and people without health cover.",
+    ),
+    DesarrolloPaises: dataFigure(
+      "tables-comparisons",
+      "El IDH de Argentina y la región",
+      "South America and Mexico by index, with rank, life expectancy, schooling and income.",
+    ),
+    DesarrolloTabla: dataFigure(
+      "tables-comparisons",
+      "Las 24 jurisdicciones, indicador por indicador",
+      "One table with life expectancy by sex, infant mortality, adults with secondary and people without health cover for every jurisdiction.",
+    ),
+    EducacionAbandono: dataFigure(
+      "charts-summaries",
+      "Abandono y sobreedad en la secundaria",
+      "Dropout and overage in secondary school since 2012, for the country and a province the reader picks, with a yearly table.",
+    ),
+    EducacionAlfabetismo: dataFigure(
+      "tables-comparisons",
+      "Analfabetismo por provincia",
+      "The 24 jurisdictions by illiteracy in the 2010 census, the last one that asked.",
+    ),
+    EducacionBuscador: dataFigure(
+      "tables-comparisons",
+      "Buscador de educación por departamento",
+      "Search box over the 527 departments: school attendance by age and adults with secondary, beside the province and the country.",
+    ),
+    EducacionCifras: dataFigure(
+      "charts-summaries",
+      "La educación en Argentina, en tres cifras",
+      "Children of 4 to 17 not at school, teenagers out of school and adults with secondary, in the 2022 census.",
+    ),
+    EducacionCruce: dataFigure(
+      "tables-comparisons",
+      "Educación de los adultos y de los adolescentes",
+      "Departments grouped by how many adults finished secondary, with the teenagers out of school, the four-year-olds not at school and the homes without fixed internet of each group.",
+    ),
+    EducacionGeneraciones: dataFigure(
+      "charts-summaries",
+      "Quién terminó la secundaria, por edad",
+      "Share of each age group, from 25 on, with secondary finished in the 2022 census.",
+    ),
+    EducacionMapa: dataFigure(
+      "maps",
+      "Mapa de la educación por departamento",
+      "Map of the 527 departments, switchable between teenagers out of school, adults without secondary, children of 6 to 14 and four-year-olds not at school, with a zoom to one province and its table.",
+    ),
+    EducacionMapaProvincias: dataFigure(
+      "maps",
+      "Mapa de la escuela por provincia",
+      "Map and full table of the 24 jurisdictions, switchable between dropout, overage and the Aprender results in maths and language.",
+    ),
+    EducacionPorEdad: dataFigure(
+      "charts-summaries",
+      "Asistencia escolar edad por edad",
+      "Share of children at school at each age from 3 to 18, and how many are not.",
+    ),
+    IdhPnudDepartamentos: dataFigure(
+      "maps",
+      "Mapa del IDH por departamento",
+      "UNDP Argentina's department index of 2022 and its three parts, with a zoom to one province. All rights reserved by UNDP.",
+    ),
+    IdhPnudHistoria: dataFigure(
+      "tables-comparisons",
+      "El IDH de cada provincia desde 1996",
+      "UNDP Argentina's provincial index in seven years from 1996 to 2024. All rights reserved by UNDP.",
+    ),
+    IdhPnudProvincias: dataFigure(
+      "maps",
+      "Mapa del IDH por provincia",
+      "UNDP Argentina's provincial index of 2024 and its three parts, map and full table. All rights reserved by UNDP.",
+    ),
     InternetBuscador: dataFigure(
       "tables-comparisons",
       "Buscador de internet por localidad",
