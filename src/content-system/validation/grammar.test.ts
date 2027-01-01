@@ -120,7 +120,7 @@ describe("allowed components", () => {
       const result = check(
         `${source}\n`,
         name === "AtlasMapa" ||
-          /^(Consumo|Eolica|Hidro|Huella|Nuclear)/.test(name)
+          /^(Consumo|Eolica|Hidro|Huella|Nuclear|Solar)/.test(name)
           ? "energia"
           : (
                 [

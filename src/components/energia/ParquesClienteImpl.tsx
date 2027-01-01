@@ -10,8 +10,12 @@ import { gwh, mw } from "./formato";
 import { alElegirProvincia } from "./provinciaElegida";
 import { sinAcentos } from "./texto";
 
-// The two figures of the wind page a reader operates. The farms arrive as props
-// from `EolicaFiguras.tsx`, which can read the server-only list.
+// The two figures of the wind and the solar page a reader operates. The farms
+// arrive as props from `ParquesFiguras.tsx`, which can read the server-only
+// lists.
+
+/** What the farms of a page are called: «parque eólico», «parques eólicos». */
+export type NombreParque = { uno: string; varios: string };
 
 export type FilaParque = {
   id: string;
@@ -30,11 +34,16 @@ export type FilaParque = {
 
 const TODOS = "todos-los-parques";
 
-export function HogaresEolica({
+const mayuscula = (s: string) =>
+  s.charAt(0).toLocaleUpperCase("es") + s.slice(1);
+
+export function HogaresParques({
+  nombre,
   parques,
   periodo,
   nota,
 }: {
+  nombre: NombreParque;
   parques: readonly Pick<FilaParque, "id" | "nombre" | "mwh12" | "crecio">[];
   periodo: string;
   nota: React.ReactNode;
@@ -43,10 +52,10 @@ export function HogaresEolica({
   const parque = parques.find((p) => p.id === id);
   return (
     <CalculadoraHogares
-      titulo="Parque eólico"
+      titulo={mayuscula(nombre.uno)}
       control={
         <Select
-          aria-label="Parque eólico"
+          aria-label={mayuscula(nombre.uno)}
           value={id}
           onChange={(e) => {
             setId(e.target.value);
@@ -65,7 +74,7 @@ export function HogaresEolica({
         </Select>
       }
       mwh12={parque ? parque.mwh12 : parques.reduce((s, p) => s + p.mwh12, 0)}
-      generaron={`${parque ? `generó ${parque.nombre}` : "generaron todos los parques eólicos del país"} de ${periodo}`}
+      generaron={`${parque ? `generó ${parque.nombre}` : `generaron todos los ${nombre.varios} del país`} de ${periodo}`}
       sinGenerar={`${parque?.nombre} no generó electricidad de ${periodo}, así que no hay equivalencia para calcular.`}
       aviso={
         parque?.crecio
@@ -123,9 +132,11 @@ const COLUMNAS: DataColumn<FilaParque>[] = [
 
 /** Every farm, filtered by text and by province, in either of two orders. All
  * of them are in the first render, which is what a search engine reads. */
-export function ParquesEolicos({
+export function TablaParques({
+  nombre,
   parques,
 }: {
+  nombre: NombreParque;
   parques: readonly FilaParque[];
 }) {
   const [texto, setTexto] = useState("");
@@ -145,7 +156,7 @@ export function ParquesEolicos({
   const provincias = [
     ...new Map(parques.map((p) => [p.provincia, p.provinciaNombre])),
   ].sort((a, b) => a[1].localeCompare(b[1], "es"));
-  // The map can choose a province that has no wind farms.
+  // The map can choose a province that has no farms.
   const enLista = !provincia || provincias.some(([id]) => id === provincia);
 
   return (
@@ -173,9 +184,9 @@ export function ParquesEolicos({
           {!enLista && (
             <option value={provincia ?? ""}>Provincia sin parques</option>
           )}
-          {provincias.map(([id, nombre]) => (
+          {provincias.map(([id, texto]) => (
             <option key={id} value={id}>
-              {nombre}
+              {texto}
             </option>
           ))}
         </Select>
@@ -219,7 +230,7 @@ export function ParquesEolicos({
       ) : (
         <div
           role="region"
-          aria-label="Tabla de parques eólicos"
+          aria-label={`Tabla de ${nombre.varios}`}
           tabIndex={0}
           className="max-h-[620px] overflow-auto"
         >

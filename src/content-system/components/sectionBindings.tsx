@@ -41,6 +41,15 @@ import {
   NuclearTabla,
 } from "@/components/energia/NuclearFiguras";
 import { NuclearHogares } from "@/components/energia/NuclearHogares";
+import {
+  SolarCifras,
+  SolarDistribuida,
+  SolarHogares,
+  SolarMensual,
+  SolarPotencia,
+  SolarProvincias,
+  SolarTabla,
+} from "@/components/energia/SolarFiguras";
 import { AblCalculadora } from "@/components/estadisticas/AblCalculadora";
 import { AblCoeficienteMapa } from "@/components/estadisticas/AblCoeficienteMapa";
 import { AblCoeficientesTabla } from "@/components/estadisticas/AblCoeficientesTabla";
@@ -291,6 +300,13 @@ export const SECTION_COMPONENT_BINDINGS = {
   RentabilidadTipoCambio,
   ResumenIpc,
   ResumenRegion,
+  SolarCifras,
+  SolarDistribuida,
+  SolarHogares,
+  SolarMensual,
+  SolarPotencia,
+  SolarProvincias,
+  SolarTabla,
   SeguridadPorDelitoComparacion,
   SeguridadPorDelitoGanadores,
   SoloCelularAccesos,

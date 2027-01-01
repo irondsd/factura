@@ -542,6 +542,41 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Tabla de centrales hidroeléctricas",
       "Every hydro plant CAMMESA counts, with capacity, twelve-month generation, river, province and operator. The reader can search, filter by province and by size, and order it by capacity or generation; choosing a province on the page's map filters it too.",
     ),
+    SolarCifras: atlasFigure(
+      "charts-summaries",
+      "La energía solar en cifras",
+      "Solar generation over the last twelve months, its share of the country's and the installed capacity, as three dated figures. The prose never types them.",
+    ),
+    SolarDistribuida: atlasFigure(
+      "tables-comparisons",
+      "Generación distribuida por provincia",
+      "Homes, shops and factories that generate for themselves under Ley 27.424, by province: how many and how much power. From the Secretaría de Energía, not CAMMESA, and in none of the page's other figures. Every renewable source, so never call them solar roofs.",
+    ),
+    SolarHogares: atlasFigure(
+      "tables-comparisons",
+      "Cuántas casas cubre un parque solar",
+      "Interactive calculator: the reader picks a solar farm, or all of them, and types a home's monthly kWh, and gets how many homes like that use in a year what the farm generated. It says when the farm grew during those months.",
+    ),
+    SolarMensual: atlasFigure(
+      "charts-summaries",
+      "Generación solar por mes",
+      "The country's solar generation by month since January 2023, with every month and its share of the total in a table.",
+    ),
+    SolarPotencia: atlasFigure(
+      "charts-summaries",
+      "Potencia solar por año",
+      "Installed solar capacity at the end of each year since 2011, chart and table.",
+    ),
+    SolarProvincias: atlasFigure(
+      "tables-comparisons",
+      "Generación solar por provincia",
+      "The provinces with solar farms, most generation first: generation, share of the country's solar, capacity, number of farms and the weight of solar in what the province generates.",
+    ),
+    SolarTabla: atlasFigure(
+      "tables-comparisons",
+      "Tabla de parques solares",
+      "Every solar farm in the country with capacity, twelve-month generation, place, company and starting year. Farms that grew inside those months are marked. The reader can search, filter by province and order it by capacity or generation; choosing a province on the page's map filters it too.",
+    ),
     HuellaCalculadora: atlasFigure(
       "tables-comparisons",
       "Calculadora de CO₂ de la factura de luz",
