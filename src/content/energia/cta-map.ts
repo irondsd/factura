@@ -1,9 +1,8 @@
 import "server-only";
 import geo from "./data/argentina-geo.json";
-import { doceMeses, PROVINCIAS_CON_DATOS, residencialProvincia } from "./atlas";
 import { CENTRALES } from "./centrales";
+import { CONSUMO_ORDENADO } from "./consumo";
 import { FUENTES } from "./fuentes";
-import { PROVINCIAS } from "./provincias";
 
 // The original paths use absolute M followed by relative l commands. Snap them
 // to a much smaller grid and discard repeated vertices for the miniature.
@@ -40,14 +39,9 @@ export const CTA_PROVINCES = Object.entries(geo.provincias).map(
   }),
 );
 
-export const CTA_TOP_RESIDENTIAL = new Set(
-  PROVINCIAS_CON_DATOS.map((id) => ({
-    id,
-    perPerson: doceMeses(residencialProvincia(id)) / PROVINCIAS[id].poblacion,
-  }))
-    .sort((a, b) => b.perPerson - a.perPerson)
-    .slice(0, 5)
-    .map(({ id }) => id as string),
+/** Of the provinces with a figure: see `consumo.ts` for the two without. */
+export const CTA_TOP_RESIDENTIAL = new Set<string>(
+  CONSUMO_ORDENADO.slice(0, 5).map(({ id }) => id),
 );
 
 const { minLon, maxLat, kx, ky } = geo.projection;

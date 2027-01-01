@@ -44,6 +44,13 @@ export const trackHuella = (
   value: string,
 ) => posthog.capture("atlas_carbon_calculator_used", { control, value });
 
+/** The consumption calculator. Like the one above: the control and what of ours
+ * it was set to, never the kWh. */
+export const trackConsumo = (
+  control: "place" | "month" | "covers" | "compare" | "cta",
+  value: string,
+) => posthog.capture("atlas_consumption_calculator_used", { control, value });
+
 /** The homes calculator of the nuclear, wind and hydro pages: which plant, never the
  * kWh. */
 export const trackHogares = (central: string) =>

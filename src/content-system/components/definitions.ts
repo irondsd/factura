@@ -457,6 +457,26 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Las seis regiones, una al lado de la otra",
       "The regions compared for one period, for the section that asks where prices moved most.",
     ),
+    ConsumoCalculadora: atlasFigure(
+      "tables-comparisons",
+      "Comparar una factura de luz con el promedio de la provincia",
+      "Interactive calculator: the reader enters the kWh of a bill, its month (or two) and a province, and gets how far it is from an average home there, with the average adjusted to that month. Ends with a link to /probar.",
+    ),
+    ConsumoCifras: atlasFigure(
+      "charts-summaries",
+      "Cuántos kWh consume una casa al mes",
+      "The average home's monthly kWh in three dated figures: the whole country in 2016 (the last official count with every province), Edenor's area and the City of Buenos Aires. The prose never types them.",
+    ),
+    ConsumoEstacional: atlasFigure(
+      "charts-summaries",
+      "Consumo de luz por mes en dos provincias",
+      "The reader picks two provinces and sees how far each calendar month is from that province's average month, chart and table. Percentages only: never read them as kWh.",
+    ),
+    ConsumoMapa: atlasFigure(
+      "tables-comparisons",
+      "Mapa y ranking del consumo de luz por provincia",
+      "The 24 jurisdictions shaded by kWh billed per home and month in 2016, with the ranking as a table. Corrientes and Formosa have no figure, because their distributors did not report.",
+    ),
     EolicaCifras: atlasFigure(
       "charts-summaries",
       "La energía eólica en cifras",

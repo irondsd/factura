@@ -1968,9 +1968,9 @@
       },
       "medium": {
         "title": "Does your home use more electricity than average?",
-        "body": "Compare your bill with residential electricity use per person in your province.",
+        "body": "Compare the kWh on your bill with an average home in your province.",
         "action": "Compare my electricity use",
-        "mapDescription": "The map highlights the five provinces with the highest residential electricity use per person over the past 12 months."
+        "mapDescription": "The map highlights the five provinces with the highest electricity use per home in 2016, the last year with data for the whole country."
       }
     },
     "fuentes": {

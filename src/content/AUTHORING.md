@@ -583,6 +583,17 @@ other data page (§4, A data page; §7). What is particular to them:
   next to it. The capacity drop of 2024 is that accounting and not a closure.
   Never give a drought as the cause of a low year without a source on river
   flows. Rivers and operators are in `energia/hidroelectricas.ts`.
+- **The consumption page** (`consumo-por-provincia`) is built from
+  `<ConsumoCifras />`, `<ConsumoCalculadora />`, `<ConsumoMapa />` and
+  `<ConsumoEstacional />`. How much a home uses is what distributors billed in
+  2016, over their residential users: the Secretaría de Energía has published no
+  later count with every province. Always give it with its year. CAMMESA's
+  residential demand is **not** that: it is what distributors take from the grid
+  for homes, losses included, about half as much again. Use it for how the year
+  goes up and down inside one province, never per person or per home, and never
+  to rank provinces. Corrientes and Formosa have no figure because their
+  distributors did not report. There is no official average by number of people,
+  so do not write one.
 - **The figures come from CAMMESA and cover electricity only.** Gas, fuels and
   the rest of the energy balance are outside; a page that says "energía" for
   them is wrong. The city and the province of Buenos Aires are one row, and
