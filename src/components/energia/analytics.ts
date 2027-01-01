@@ -51,8 +51,8 @@ export const trackConsumo = (
   value: string,
 ) => posthog.capture("atlas_consumption_calculator_used", { control, value });
 
-/** The homes calculator of the nuclear, wind and hydro pages: which plant, never the
- * kWh. */
+/** The homes calculator of the nuclear, wind, solar and hydro pages: which plant,
+ * never the kWh. */
 export const trackHogares = (central: string) =>
   posthog.capture("atlas_homes_calculator_used", { plant: central });
 

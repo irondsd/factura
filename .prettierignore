@@ -24,6 +24,8 @@ src/content/estadisticas/data/*.json
 #   cammesa-nuclear.json    /
 #   cammesa-eolica.json    /
 #   cammesa-hidro.json     /
+#   cammesa-solar.json     /
+#   generacion-distribuida.json by hand, see            src/content/energia/generacion-distribuida.ts
 #   centrales.json              bun run data:centrales      scripts/fetch-centrales.ts
 #   consumo-residencial.json    by hand, see                scripts/fetch-consumo-residencial.ts
 #   argentina-geo.json          bun run data:argentina-geo  scripts/build-argentina-geo.ts

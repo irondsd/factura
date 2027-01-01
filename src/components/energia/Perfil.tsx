@@ -31,7 +31,7 @@ const POBLACION = PROVINCIA_IDS.filter((id) => id !== SIN_DATOS).reduce(
   0,
 );
 
-/** The five largest, counting a wind farm built in stages as one plant. The
+/** The five largest, counting a farm built in stages as one plant. The
  * entry opens its largest stage. */
 function mayores(centrales: readonly Central[]) {
   const vistos = new Set<string>();

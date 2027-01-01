@@ -9,6 +9,7 @@
  *                                                    nuclear capacity by year
  *   src/content/energia/data/cammesa-eolica.json     wind capacity by year, and
  *                                                    when each plant last grew
+ *   src/content/energia/data/cammesa-solar.json      the same for solar
  *   src/content/energia/data/cammesa-hidro.json      which dams are large, what
  *                                                    they generate, and capacity
  *                                                    by year and size
@@ -30,8 +31,8 @@
  * month is missing; a province or technology has a name we have never seen; any
  * month's provinces do not add up to the total CAMMESA prints in the same file;
  * a month's emission factor is not its fuels' CO₂ over what the grid delivered;
- * or the yearly nuclear, wind or hydro capacity does not end on the sum of its
- * machines (`scripts/lib/cammesa.ts`).
+ * or the yearly nuclear, wind, solar or hydro capacity does not end on the sum of
+ * its machines (`scripts/lib/cammesa.ts`).
  *
  * ── Why not datos.energia.gob.ar ──────────────────────────────────────────
  * The open-data portal carries CSV copies of these series stamped with a recent
@@ -59,6 +60,7 @@ const OUT = path.join(DATA, "cammesa.json");
 const OUT_PLANTS = path.join(DATA, "cammesa-centrales.json");
 const OUT_NUCLEAR = path.join(DATA, "cammesa-nuclear.json");
 const OUT_WIND = path.join(DATA, "cammesa-eolica.json");
+const OUT_SOLAR = path.join(DATA, "cammesa-solar.json");
 const OUT_HYDRO = path.join(DATA, "cammesa-hidro.json");
 const OUT_EMISSIONS = path.join(DATA, "cammesa-emision.json");
 
@@ -131,6 +133,7 @@ async function main(): Promise<void> {
   };
   const nuclearByYear = byYear("Nuclear", power.potencia.nuclear);
   const windByYear = byYear("Eólica", power.potencia.eolica);
+  const solarByYear = byYear("Solar", power.potencia.solar);
   const largeHydro = power.hidroGrandes.reduce(
     (s, code) => s + power.centrales[code].mw,
     0,
@@ -232,13 +235,17 @@ async function main(): Promise<void> {
     potenciaAnual: nuclearByYear,
   });
 
-  const windBody = compact({
-    id: "cammesa-eolica",
-    ...common,
-    unit: "mw: MW",
-    potenciaAnual: windByYear,
-    habilitacion: commercialDates(capacityGrid, "eolica"),
-  });
+  const farmsBody = (
+    fuente: "eolica" | "solar",
+    potenciaAnual: typeof windByYear,
+  ) =>
+    compact({
+      id: `cammesa-${fuente}`,
+      ...common,
+      unit: "mw: MW",
+      potenciaAnual,
+      habilitacion: commercialDates(capacityGrid, fuente),
+    });
 
   const hydroBody = compact({
     id: "cammesa-hidro",
@@ -300,7 +307,8 @@ async function main(): Promise<void> {
   writeFileSync(OUT, `${body}\n`);
   writeFileSync(OUT_EMISSIONS, `${emissionBody}\n`);
   writeFileSync(OUT_NUCLEAR, `${nuclearBody}\n`);
-  writeFileSync(OUT_WIND, `${windBody}\n`);
+  writeFileSync(OUT_WIND, `${farmsBody("eolica", windByYear)}\n`);
+  writeFileSync(OUT_SOLAR, `${farmsBody("solar", solarByYear)}\n`);
   writeFileSync(OUT_HYDRO, `${hydroBody}\n`);
   writeFileSync(
     OUT_PLANTS,

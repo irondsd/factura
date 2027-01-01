@@ -572,6 +572,17 @@ other data page (§4, A data page; §7). What is particular to them:
   into farms the way their owners present them, so say the rule wherever the
   page says how many farms there are: other counts use another one. A farm's
   year is the one in which CAMMESA began to count its capacity.
+- **The solar page** (`parques-solares`) is the wind page's sister: the same six
+  figures under `Solar*` (`<SolarCifras />`, `<SolarProvincias />`,
+  `<SolarMensual />`, `<SolarPotencia />`, `<SolarHogares />`,
+  `<SolarTabla />`), the same map, and the same rule for counting farms, in
+  `energia/solares.ts`. `<SolarDistribuida />` is what homes and firms generate
+  for themselves, by province: the Secretaría de Energía's count, in none of
+  CAMMESA's figures, and of every renewable source, so never call its total
+  solar roofs. Plants being tested generate before CAMMESA gives them capacity:
+  they are in the country's generation and not in the list. The page tells in
+  prose the hail that broke most of El Quemado in December 2026 and the sale of
+  Altiplano 200: check both at each refresh.
 - **The hydro page** (`centrales-hidroelectricas`) is built from
   `<HidroCifras />`, `<HidroProvincias />`, `<HidroMensual />`,
   `<HidroPotencia />`, `<HidroHogares />`, `<HidroTabla />` (every plant, with
@@ -613,12 +624,14 @@ other data page (§4, A data page; §7). What is particular to them:
   `factor-emision-oficial.json` when it publishes a new year. At each refresh
   also read the plants' state on na-sa.com.ar and update `estado` and
   `ESTADO_CONSULTADO` in `nucleares.ts`: it is dated on the page.
-  A new wind farm stops the build until `eolicos.ts` gives it a name, a company
-  and a year; if the registry does not list it, its place goes in `AGREGADAS`
+  A new wind or solar farm stops the build until `eolicos.ts` or `solares.ts`
+  gives it a name, a company and a year; if the registry does not list it, its place goes in `AGREGADAS`
   in `scripts/lib/centrales.ts`. A new hydro plant with capacity stops it too,
   until `hidroelectricas.ts` gives it a name, a river and a company. The
   concessions of the dams change hands: at each refresh check the operators and
   update `OPERADORES_CONSULTADO`.
+  `generacion-distribuida.json` is copied by hand from the monthly report named
+  in `generacion-distribuida.ts`.
   `bun run data:centrales` once a quarter for the plant registry. Both imports
   write JSON under `src/content/energia/data` and need a deploy.
 

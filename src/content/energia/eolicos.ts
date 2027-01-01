@@ -1,8 +1,13 @@
 import "server-only";
-import cammesa from "./data/cammesa-centrales.json";
 import raw from "./data/cammesa-eolica.json";
-import { INICIO_12 } from "./atlas";
-import type { ProvinciaId } from "./provincias";
+import {
+  type HechosParque,
+  type Parque,
+  type PotenciaAnual,
+  armarParques,
+  farm,
+  redondo,
+} from "./parques";
 
 // The wind farms of the atlas. CAMMESA counts connections to the grid: one farm
 // built in three stages is three plant codes with three names, sometimes under
@@ -24,29 +29,6 @@ import type { ProvinciaId } from "./provincias";
 // centralpuerto.com, aluar.com.ar, pampa.com, ypfluz.com, aes and
 // totalenergies press notes, and Global Energy Monitor's wiki (gem.wiki) for
 // the rest. `empresa` is null where no source we trust names the owner.
-//
-// Server-only, to keep CAMMESA's file out of the browser: client components get
-// the rows as props.
-
-type Hechos = {
-  id: string;
-  nombre: string;
-  /** Who runs it, or who owns it when nobody else is named. */
-  empresa: string | null;
-  /** Partido or departamento. */
-  lugar: string;
-  desde: number;
-  codigos: readonly string[];
-};
-
-const farm = (
-  id: string,
-  nombre: string,
-  empresa: string | null,
-  lugar: string,
-  desde: number,
-  ...codigos: string[]
-): Hechos => ({ id, nombre, empresa, lugar, desde, codigos });
 
 const PCR = "PCR";
 const GENNEIA = "Genneia";
@@ -59,7 +41,7 @@ const AES = "AES Argentina";
 
 /** One farm a line. */
 // prettier-ignore
-const HECHOS: readonly Hechos[] = [
+const HECHOS: readonly HechosParque[] = [
   farm("aluar", "Aluar", "Aluar", "Biedma", 2019, "ALU1EO", "ALUAEO", "FLECEO"),
   farm("mataco-san-jorge", "Mataco-San Jorge", PCR, "Tornquist", 2020, "SJMTEO", "MAT3EO", "MT32EO"),
   farm("madryn", "Madryn", GENNEIA, "Biedma", 2018, "PMA1EO", "PMA2EO"),
@@ -116,70 +98,24 @@ const HECHOS: readonly Hechos[] = [
   farm("necochea", "Necochea", "Sea Energy", "Necochea", 2010, "NECOEO"),
 ];
 
-type Medida = {
-  mw?: number;
-  mwh12?: number;
-  provincia?: ProvinciaId;
-  fuente?: string;
-};
-const MEDIDAS = cammesa.centrales as Record<string, Medida>;
-const HABILITACION = raw.habilitacion as Record<string, string>;
+const { parques, porCodigo } = armarParques(
+  "eolica",
+  HECHOS,
+  raw.habilitacion as Record<string, string>,
+);
 
 export const EOLICA_FETCHED = raw.fetched;
 
-export type ParqueEolico = Hechos & {
-  provincia: ProvinciaId;
-  /** Installed capacity, MW. */
-  mw: number;
-  /** Net generation over the last twelve months, MWh. */
-  mwh12: number;
-  /** Capacity was added inside those twelve months, so they hold less than a
-   * full year of the farm as it stands. */
-  crecio: boolean;
-};
-
-const redondo = (v: number) => Math.round(v * 100) / 100;
-
-export const EOLICOS: readonly ParqueEolico[] = HECHOS.map((hechos) => {
-  const partes = hechos.codigos.map((codigo) => {
-    const medida = MEDIDAS[codigo];
-    if (!medida) throw new Error(`eolicos.ts: CAMMESA has no ${codigo}`);
-    return medida;
-  });
-  const provincia = partes[0].provincia;
-  if (!provincia) throw new Error(`eolicos.ts: ${hechos.id} has no province`);
-  return {
-    ...hechos,
-    provincia,
-    mw: redondo(partes.reduce((s, p) => s + (p.mw ?? 0), 0)),
-    mwh12: partes.reduce((s, p) => s + (p.mwh12 ?? 0), 0),
-    crecio: hechos.codigos.some(
-      (codigo) => (HABILITACION[codigo] ?? "") >= INICIO_12,
-    ),
-  };
-}).sort((a, b) => b.mw - a.mw);
-
-const POR_CODIGO = new Map(
-  EOLICOS.flatMap((parque) =>
-    parque.codigos.map((codigo) => [codigo, parque] as const),
-  ),
-);
-
-/** A new farm in the data is a farm with no name, owner or year here. */
-const SIN_FICHA = Object.entries(MEDIDAS)
-  .filter(([codigo, m]) => m.fuente === "eolica" && !POR_CODIGO.has(codigo))
-  .map(([codigo]) => codigo);
-if (SIN_FICHA.length > 0) {
-  throw new Error(`eolicos.ts does not know ${SIN_FICHA.join(", ")}`);
-}
+export const EOLICOS = parques;
 
 /** By CAMMESA's plant code, the id a dot has on the map. */
-export const eolicoPorCodigo = (codigo: string): ParqueEolico | undefined =>
-  POR_CODIGO.get(codigo);
+export const eolicoPorCodigo = (codigo: string): Parque | undefined =>
+  porCodigo.get(codigo);
 
 export const EOLICA_MW = redondo(EOLICOS.reduce((s, p) => s + p.mw, 0));
 
 /** Installed wind capacity at the end of each year, from the first with any;
  * the last year is up to the latest month. */
-export const EOLICA_POTENCIA_ANUAL: readonly { anio: number; mw: number }[] =
-  raw.potenciaAnual.filter(({ mw }) => mw > 0);
+export const EOLICA_POTENCIA_ANUAL: PotenciaAnual = raw.potenciaAnual.filter(
+  ({ mw }) => mw > 0,
+);

@@ -1,0 +1,26 @@
+{
+  "id": "generacion-distribuida",
+  "source": "Secretaría de Energía — Generación Distribuida, reporte de avance",
+  "sourceUrl": "https://www.argentina.gob.ar/sites/default/files/reporte_noviembre_2026-_gd.pdf",
+  "reportsUrl": "https://www.argentina.gob.ar/economia/energia/generacion-distribuida/reportes-de-avance-implementacion-de-la-ley-27424",
+  "period": "2026-11",
+  "unit": "usuarios: conexiones; kw: kW",
+  "total": { "usuarios": 5656, "kw": 247617 },
+  "jurisdicciones": [
+    { "nombre": "Córdoba", "usuarios": 2050, "kw": 113715 },
+    { "nombre": "Provincia de Buenos Aires", "usuarios": 1243, "kw": 32914 },
+    { "nombre": "Entre Ríos", "usuarios": 638, "kw": 24092 },
+    { "nombre": "Misiones", "usuarios": 354, "kw": 19566 },
+    { "nombre": "San Juan", "usuarios": 205, "kw": 13373 },
+    { "nombre": "La Rioja", "usuarios": 183, "kw": 11618 },
+    { "nombre": "Corrientes", "usuarios": 155, "kw": 6528 },
+    { "nombre": "Chaco", "usuarios": 144, "kw": 5417 },
+    { "nombre": "Ciudad de Buenos Aires", "usuarios": 235, "kw": 5251 },
+    { "nombre": "Catamarca", "usuarios": 62, "kw": 4076 },
+    { "nombre": "La Pampa", "usuarios": 153, "kw": 3736 },
+    { "nombre": "Chubut", "usuarios": 57, "kw": 2578 },
+    { "nombre": "Mendoza", "usuarios": 58, "kw": 2510 },
+    { "nombre": "Río Negro", "usuarios": 76, "kw": 1231 },
+    { "nombre": "Neuquén", "usuarios": 43, "kw": 1011 }
+  ]
+}

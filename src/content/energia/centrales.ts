@@ -5,6 +5,7 @@ import { eolicoPorCodigo } from "./eolicos";
 import type { Fuente } from "./fuentes";
 import { type FichaHidro, fichaHidro } from "./hidroelectricas";
 import type { ProvinciaId } from "./provincias";
+import { solarPorCodigo } from "./solares";
 
 // The power plants of the atlas: the Secretaría de Energía registry, which
 // knows where each one is, joined by plant code to CAMMESA, which knows how
@@ -54,7 +55,7 @@ export type Central = {
   sitio?: string;
   /** The dot marks the area: nobody publishes the exact place. */
   aproximada?: true;
-  /** The wind farm this plant is, or is a stage of. */
+  /** The wind or solar farm this plant is, or is a stage of. */
   parque?: {
     id: string;
     nombre: string;
@@ -92,7 +93,9 @@ export const REGISTRO_URL = registro.sourceUrl;
 
 const TODAS: Central[] = REGISTRO.map((plant, i) => {
   const medida = plant.codigo ? POR_CODIGO[plant.codigo] : undefined;
-  const parque = plant.codigo ? eolicoPorCodigo(plant.codigo) : undefined;
+  const parque = plant.codigo
+    ? (eolicoPorCodigo(plant.codigo) ?? solarPorCodigo(plant.codigo))
+    : undefined;
   return {
     id: plant.codigo ?? `r${i}`,
     nombre: plant.nombre,

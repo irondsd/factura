@@ -1991,7 +1991,8 @@
       },
       "sourceLayers": {
         "eolica": "Generación eólica",
-        "hidro": "Generación hidroeléctrica"
+        "hidro": "Generación hidroeléctrica",
+        "solar": "Generación solar"
       },
       "layerUnits": {
         "demanda": "GWh en el mes",
