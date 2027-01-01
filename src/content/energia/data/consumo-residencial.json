@@ -1,0 +1,30 @@
+{
+  "anio": 2016,
+  "pais": { "mwh": 43391441.49, "usuarios": 13861632 },
+  "jurisdicciones": {
+    "buenos-aires": { "mwh": 17398103.5, "usuarios": 5253429 },
+    "caba": { "mwh": 4612444.3, "usuarios": 1524898 },
+    "catamarca": { "mwh": 407728.47, "usuarios": 112230 },
+    "chaco": { "mwh": 1375225.7, "usuarios": 341784 },
+    "chubut": { "mwh": 501184.69, "usuarios": 167529 },
+    "cordoba": { "mwh": 3055175.29, "usuarios": 1280194 },
+    "corrientes": { "mwh": 699640.53, "usuarios": 279559, "estimado": true },
+    "entre-rios": { "mwh": 1217044.19, "usuarios": 425091 },
+    "formosa": { "mwh": 465047.5, "usuarios": 88772, "estimado": true },
+    "jujuy": { "mwh": 431954.86, "usuarios": 167376 },
+    "la-pampa": { "mwh": 314097.21, "usuarios": 135051 },
+    "la-rioja": { "mwh": 515861.13, "usuarios": 118526 },
+    "mendoza": { "mwh": 1710627.58, "usuarios": 495322 },
+    "misiones": { "mwh": 1084527.38, "usuarios": 306709 },
+    "neuquen": { "mwh": 523116.36, "usuarios": 194292 },
+    "rio-negro": { "mwh": 540886.05, "usuarios": 224014 },
+    "salta": { "mwh": 925190.82, "usuarios": 300082 },
+    "san-juan": { "mwh": 992826.95, "usuarios": 207238 },
+    "san-luis": { "mwh": 472424.38, "usuarios": 162502 },
+    "santa-cruz": { "mwh": 243762.98, "usuarios": 94287 },
+    "santa-fe": { "mwh": 3425681.39, "usuarios": 1262625 },
+    "santiago-del-estero": { "mwh": 841423.35, "usuarios": 227726 },
+    "tierra-del-fuego": { "mwh": 140900.36, "usuarios": 46387 },
+    "tucuman": { "mwh": 1496566.52, "usuarios": 446009 }
+  }
+}

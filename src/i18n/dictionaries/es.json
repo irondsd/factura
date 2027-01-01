@@ -1968,9 +1968,9 @@
       },
       "medium": {
         "title": "¿Tu casa gasta más luz que el promedio?",
-        "body": "Compará el consumo de tu factura con el consumo residencial por persona en tu provincia.",
+        "body": "Compará los kWh de tu factura con los de una casa promedio de tu provincia.",
         "action": "Comparar mi consumo",
-        "mapDescription": "El mapa destaca las cinco provincias con mayor consumo residencial por persona en los últimos 12 meses."
+        "mapDescription": "El mapa destaca las cinco provincias con mayor consumo de luz por casa en 2016, el último año con datos de todo el país."
       }
     },
     "fuentes": {

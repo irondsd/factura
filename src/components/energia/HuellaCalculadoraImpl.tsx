@@ -18,6 +18,7 @@ import {
 } from "@/content/energia/emision";
 import { cn } from "@/lib/cn";
 import { trackHuella } from "./analytics";
+import { CAMPO_EN_FRASE } from "./campoEnFrase";
 import { mesLargo, numero } from "./formato";
 import { FuenteEmision } from "./FuenteEmision";
 
@@ -58,11 +59,6 @@ function periodo(i: number, cubre: Cubre): string {
 const ANIOS = [
   ...new Set(EMISIONES.map(({ mes }) => mes.slice(0, 4))),
 ].reverse();
-
-/** The two fields sit inside a sentence, so they drop the box and keep the
- * underline: enough to say «this can be changed» at the size of a headline. */
-const CAMPO =
-  "h-12 min-w-0 rounded-none border-0 border-b-2 border-accent bg-transparent font-display text-accent-text field-sizing-content focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text";
 
 export function HuellaCalculadora() {
   const [texto, setTexto] = useState(EJEMPLO_KWH);
@@ -114,7 +110,10 @@ export function HuellaCalculadora() {
                 const digitos = e.target.value.replace(/\D/g, "").slice(0, 6);
                 setTexto(digitos ? numero(Number(digitos), "es") : "");
               }}
-              className={cn(CAMPO, "max-w-[8ch] min-w-[2.6ch] text-center")}
+              className={cn(
+                CAMPO_EN_FRASE,
+                "max-w-[8ch] min-w-[2.6ch] text-center",
+              )}
             />
             <span>kWh</span>
           </span>
@@ -129,7 +128,7 @@ export function HuellaCalculadora() {
               value={mes}
               onChange={(e) => elegir(Number(e.target.value), "select")}
               className={cn(
-                CAMPO,
+                CAMPO_EN_FRASE,
                 "fd-select max-w-full cursor-pointer pl-1",
                 cubre === 2 && "text-[18px] sm:text-[25px]",
               )}

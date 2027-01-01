@@ -11,6 +11,12 @@ import {
   HuellaOrigen,
 } from "@/components/energia/HuellaTablas";
 import {
+  ConsumoCalculadora,
+  ConsumoCifras,
+  ConsumoEstacional,
+  ConsumoMapa,
+} from "@/components/energia/ConsumoFiguras";
+import {
   EolicaCifras,
   EolicaHogares,
   EolicaMensual,
@@ -180,6 +186,10 @@ export const SECTION_COMPONENT_BINDINGS = {
   BarriosSubestimadosResumen,
   ClosingCta,
   ComparacionRegiones,
+  ConsumoCalculadora,
+  ConsumoCifras,
+  ConsumoEstacional,
+  ConsumoMapa,
   CostoCapitulos,
   CostoConstruccionHistoria,
   CostoConstruccionMapa,
