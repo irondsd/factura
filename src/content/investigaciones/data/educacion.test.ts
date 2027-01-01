@@ -20,6 +20,7 @@ import {
   SERIE_ESCUELA,
 } from "./educacion";
 import { DEPARTAMENTOS, PROVINCIAS as PNUD } from "./idh-pnud";
+import salud from "./salud-provincias.json";
 
 // What a refresh or a table copied by hand can break without anybody noticing.
 
@@ -85,6 +86,17 @@ describe("the human development data", () => {
     const por = (id: string) => DESARROLLO.find((p) => p.id === id)!;
     expect(por("tierra-del-fuego").sinCobertura).toBeLessThan(20);
     expect(por("tucuman").sinCobertura).toBeGreaterThan(30);
+  });
+
+  it("has an infant mortality rate for every province and year", () => {
+    const { anios, filas } = salud.mortalidad;
+    expect(anios).toEqual(anios.map((_, i) => 2000 + i));
+    expect(Object.keys(filas)).toHaveLength(25);
+    for (const [id, tasas] of Object.entries(filas))
+      expect(tasas, id).toHaveLength(anios.length);
+    // DEIS, 2025 yearbook, table 33.
+    expect(filas.pais.at(-1)).toBe(8);
+    expect(filas["la-rioja"].at(-1)).toBe(14.4);
   });
 
   it("reads UNDP's provincial index as its report prints it", () => {
