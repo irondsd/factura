@@ -58,6 +58,14 @@ describe("buildCentrales", () => {
     ]);
   });
 
+  it("keeps the kinds of machine of a thermal plant, in one order", () => {
+    const [plant] = buildCentrales(csv(row({ tecnologia: "TG,CC" })));
+    expect(plant).toMatchObject({
+      fuente: "termica",
+      tecnologias: ["cc", "tg"],
+    });
+  });
+
   it("says so when the capacity is blank or the plant is off the grid", () => {
     const [plant] = buildCentrales(
       csv(row({ mw: "", central: "", sistema: "AISLADO" })),

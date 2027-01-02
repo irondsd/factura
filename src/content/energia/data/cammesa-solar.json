@@ -3,7 +3,7 @@
   "source": "CAMMESA — Estadísticas del Informe Síntesis del MEM",
   "sourceUrl": "https://cammesaweb.cammesa.com/estadistica-informe-sintesis-mem/",
   "generatedBy": "scripts/fetch-cammesa.ts",
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "unit": "mw: MW",
   "potenciaAnual": [{ "anio": 2002, "mw": 0 }, { "anio": 2003, "mw": 0 }, { "anio": 2004, "mw": 0 }, { "anio": 2005, "mw": 0 }, { "anio": 2006, "mw": 0 }, { "anio": 2007, "mw": 0 }, { "anio": 2008, "mw": 0 }, { "anio": 2009, "mw": 0 }, { "anio": 2010, "mw": 0 }, { "anio": 2011, "mw": 1.2 }, { "anio": 2012, "mw": 6.2 }, { "anio": 2013, "mw": 8.2 }, { "anio": 2014, "mw": 8.2 }, { "anio": 2015, "mw": 8.2 }, { "anio": 2016, "mw": 8.2 }, { "anio": 2017, "mw": 8.2 }, { "anio": 2018, "mw": 190.63 }, { "anio": 2019, "mw": 439.23 }, { "anio": 2020, "mw": 758.96 }, { "anio": 2021, "mw": 1060.23 }, { "anio": 2022, "mw": 1085.83 }, { "anio": 2023, "mw": 1365.94 }, { "anio": 2024, "mw": 1672.93 }, { "anio": 2025, "mw": 2463.83 }, { "anio": 2026, "mw": 3054.4 }],
   "habilitacion": {

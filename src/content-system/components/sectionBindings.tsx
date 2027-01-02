@@ -50,6 +50,16 @@ import {
   SolarProvincias,
   SolarTabla,
 } from "@/components/energia/SolarFiguras";
+import {
+  TermicaCifras,
+  TermicaCombustibles,
+  TermicaHogares,
+  TermicaMensual,
+  TermicaPotencia,
+  TermicaProvincias,
+  TermicaTabla,
+  TermicaTecnologias,
+} from "@/components/energia/TermicaFiguras";
 import { AblCalculadora } from "@/components/estadisticas/AblCalculadora";
 import { AblCoeficienteMapa } from "@/components/estadisticas/AblCoeficienteMapa";
 import { AblCoeficientesTabla } from "@/components/estadisticas/AblCoeficientesTabla";
@@ -307,6 +317,14 @@ export const SECTION_COMPONENT_BINDINGS = {
   SolarPotencia,
   SolarProvincias,
   SolarTabla,
+  TermicaCifras,
+  TermicaCombustibles,
+  TermicaHogares,
+  TermicaMensual,
+  TermicaPotencia,
+  TermicaProvincias,
+  TermicaTabla,
+  TermicaTecnologias,
   SeguridadPorDelitoComparacion,
   SeguridadPorDelitoGanadores,
   SoloCelularAccesos,

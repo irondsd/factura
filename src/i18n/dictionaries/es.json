@@ -1992,7 +1992,8 @@
       "sourceLayers": {
         "eolica": "Generación eólica",
         "hidro": "Generación hidroeléctrica",
-        "solar": "Generación solar"
+        "solar": "Generación solar",
+        "termica": "Generación térmica"
       },
       "layerUnits": {
         "demanda": "GWh en el mes",
@@ -2038,7 +2039,9 @@
         "company": "Empresa",
         "since": "El parque funciona desde",
         "approximate": "La ubicación es aproximada.",
-        "river": "Río"
+        "river": "Río",
+        "technology": "Tecnología",
+        "fuel": "Combustible en 12 meses"
       },
       "profile": {
         "demand": "Demanda",
@@ -2060,6 +2063,21 @@
         "grandes": "Grandes",
         "chicas": "Chicas",
         "note": "Grandes son las que CAMMESA cuenta como hidráulicas de más de 50 MW."
+      },
+      "technology": {
+        "label": "Tecnología",
+        "todas": "Todas",
+        "cc": "Ciclo combinado",
+        "tg": "Turbina a gas",
+        "tv": "Turbovapor",
+        "di": "Motor diésel",
+        "note": "Una central con más de una tecnología aparece en cada una de ellas."
+      },
+      "fuels": {
+        "gas": "Gas natural",
+        "gasoil": "Gasoil",
+        "fueloil": "Fuel oil",
+        "carbon": "Carbón"
       }
     },
     "page": {

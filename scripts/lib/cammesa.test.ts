@@ -5,6 +5,7 @@ import {
   buildCapacity,
   buildEmissions,
   buildSeries,
+  buildThermal,
   commercialDates,
   periodOf,
   yearlyCapacity,
@@ -133,6 +134,75 @@ describe("buildSeries", () => {
     const gap = ["2025-12", ...YEAR.slice(1)];
     expect(() => buildSeries(...workbooks({ months: gap }))).toThrow(
       /month is missing/,
+    );
+  });
+});
+
+describe("buildThermal", () => {
+  /** One combined cycle in each month, on gas, plus gas oil in December. */
+  function grids({ thermal = 100, gas = 10, fuel = "GAS NATURAL" } = {}): [
+    Cell[][],
+    Cell[][],
+    Cell[][],
+  ] {
+    const line = (label: string, value: number): Cell[] => [
+      label,
+      ...YEAR.map(() => value),
+    ];
+    const months: Cell[] = [null, ...YEAR.map(serial)];
+    return [
+      [
+        months,
+        line("Térmica", thermal),
+        ["MES", "CENTRAL", "TECNOLOGIA", "GENERACION NETA"],
+        ...YEAR.flatMap((m): Cell[][] => [
+          [serial(m), "COST", "CC", 70],
+          [serial(m), "COST", "TV", 30],
+          [serial(m), "ARRO", "EOL", 50],
+        ]),
+      ],
+      [
+        ["MES", "CENTRAL", "TECNOLOGIA", "POTENCIA INSTALADA [MW]"],
+        [serial("2026-12"), "COST", "Ciclos Combinados", 40.004],
+        [serial("2026-12"), "COST", "Ciclos Combinados", 40],
+        [serial("2026-12"), "COST", "Turbovapor", 20],
+        [serial("2026-12"), "ARRO", "Eólica", 9],
+      ],
+      [
+        months,
+        line("GAS NATURAL", gas),
+        ["GAS OIL", ...YEAR.map((_, i) => (i === 11 ? 3 : 0))],
+        line("FUEL OIL", 0),
+        line("CARBÓN MINERAL", 0),
+        ["MES", "CENTRAL", "TECNOLOGIA", "COMBUSTIBLE", "CONSUMO"],
+        ...YEAR.flatMap((m): Cell[][] => [
+          [serial(m), "COST", "CC", fuel, 9],
+          [serial(m), "BIOS", "BIOM", "GAS NATURAL", 1],
+        ]),
+        [serial("2026-12"), "COST", "CC", "GAS OIL", 3],
+      ],
+    ];
+  }
+
+  it("splits plants, generation and fuel, biomass left out of the plants", () => {
+    const thermal = buildThermal(...grids(), YEAR);
+    expect(thermal.mwh.cc).toEqual(YEAR.map(() => 70));
+    expect(thermal.mwh.tv).toEqual(YEAR.map(() => 30));
+    expect(thermal.centrales).toEqual({ COST: { cc: 80, tv: 20 } });
+    expect(thermal.consumo.gas).toEqual(YEAR.map(() => 10));
+    expect(thermal.consumo.gasoil[11]).toBe(3);
+    expect(thermal.quemaron).toEqual({ COST: ["gas", "gasoil"] });
+  });
+
+  it("refuses rows that do not add up, and a fuel it does not know", () => {
+    expect(() => buildThermal(...grids({ thermal: 110 }), YEAR)).toThrow(
+      /thermal 2026-01: the rows add up to 100 MWh, CAMMESA says 110/,
+    );
+    expect(() => buildThermal(...grids({ gas: 12 }), YEAR)).toThrow(
+      /GAS NATURAL 2026-01: the rows add up to 10 units, CAMMESA says 12/,
+    );
+    expect(() => buildThermal(...grids({ fuel: "LEÑA" }), YEAR)).toThrow(
+      /unknown fuel "LEÑA"/,
     );
   });
 });

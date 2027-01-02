@@ -10,7 +10,10 @@
  */
 import {
   FUENTE_POR_CODIGO,
+  TERMICA_POR_CODIGO,
+  TERMICAS,
   type Fuente,
+  type Termica,
 } from "../../src/content/energia/fuentes";
 import {
   provinciaPorAlias,
@@ -209,6 +212,12 @@ const NOMBRE_POR_CODIGO: Record<string, string> = {
   PEP6EO: "Pampa Energía VI",
   ZAPA: "Zappalorto",
   SHELL: "Shell Dock Sud",
+  // Two plants in one town under one name, and names the registry cuts short.
+  VMAR: "Villa María (EPEC)",
+  LRID: "La Rioja (motores)",
+  ANCH: "Anchoris",
+  JUAR: "Ingeniero Juárez",
+  LPLC: "La Plata (cogeneración YPF)",
 };
 
 /** Words the capitals lost their accent in. */
@@ -443,6 +452,8 @@ export type CentralRegistro = {
   nombre: string;
   fuente: Fuente;
   provincia: ProvinciaId;
+  /** The kinds of machine in a thermal plant. */
+  tecnologias?: Termica[];
   /** Longitude, latitude. */
   en: [number, number];
   /** The registry's own figure, which lags CAMMESA's; null when it is blank. */
@@ -633,6 +644,27 @@ export const AGREGADAS: readonly CentralRegistro[] = [
     mw: null,
     aproximada: true,
   },
+  // Two small diesel plants: the town each one serves, from OpenStreetMap.
+  {
+    codigo: "NPOM",
+    nombre: "Nueva Pompeya",
+    fuente: "termica",
+    provincia: "chaco",
+    tecnologias: ["di"],
+    en: [-61.4832, -24.933],
+    mw: null,
+    aproximada: true,
+  },
+  {
+    codigo: "PALM",
+    nombre: "Palmar Largo",
+    fuente: "termica",
+    provincia: "formosa",
+    tecnologias: ["di"],
+    en: [-62.0479, -23.1938],
+    mw: null,
+    aproximada: true,
+  },
 ];
 
 /** Rows that carry no province, placed by hand. */
@@ -650,9 +682,8 @@ export function buildCentrales(csv: string): CentralRegistro[] {
       codes.add(codigo);
     }
     // Several machine kinds, comma separated, always of one source.
-    const sources = new Set(
-      row.tecnologia.split(",").map((t) => FUENTE_POR_CODIGO[t.trim()]),
-    );
+    const kinds = row.tecnologia.split(",").map((t) => t.trim());
+    const sources = new Set(kinds.map((kind) => FUENTE_POR_CODIGO[kind]));
     const [fuente] = sources;
     if (sources.size !== 1 || !fuente) {
       throw new Error(`${label}: technology ${JSON.stringify(row.tecnologia)}`);
@@ -675,6 +706,13 @@ export function buildCentrales(csv: string): CentralRegistro[] {
       nombre: nombreCentral(row.nombre, codigo ?? ""),
       fuente,
       provincia,
+      ...(fuente === "termica"
+        ? {
+            tecnologias: TERMICAS.filter((t) =>
+              kinds.some((kind) => TERMICA_POR_CODIGO[kind] === t),
+            ),
+          }
+        : {}),
       en: [Math.round(lon * 1e4) / 1e4, Math.round(lat * 1e4) / 1e4],
       mw: mw > 0 ? Math.round(mw * 100) / 100 : null,
       ...(/aislad/i.test(row.sistema) ? { aislada: true as const } : {}),

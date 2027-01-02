@@ -1992,7 +1992,8 @@
       "sourceLayers": {
         "eolica": "Wind generation",
         "hidro": "Hydro generation",
-        "solar": "Solar generation"
+        "solar": "Solar generation",
+        "termica": "Thermal generation"
       },
       "layerUnits": {
         "demanda": "GWh in the month",
@@ -2038,7 +2039,9 @@
         "company": "Company",
         "since": "Wind farm running since",
         "approximate": "The location is approximate.",
-        "river": "River"
+        "river": "River",
+        "technology": "Technology",
+        "fuel": "Fuel burned in 12 months"
       },
       "profile": {
         "demand": "Demand",
@@ -2060,6 +2063,21 @@
         "grandes": "Large",
         "chicas": "Small",
         "note": "Large plants are the ones CAMMESA counts as hydro of more than 50 MW."
+      },
+      "technology": {
+        "label": "Technology",
+        "todas": "All",
+        "cc": "Combined cycle",
+        "tg": "Gas turbine",
+        "tv": "Steam turbine",
+        "di": "Diesel engine",
+        "note": "A plant with more than one technology shows under each of them."
+      },
+      "fuels": {
+        "gas": "Natural gas",
+        "gasoil": "Gas oil",
+        "fueloil": "Fuel oil",
+        "carbon": "Coal"
       }
     },
     "page": {

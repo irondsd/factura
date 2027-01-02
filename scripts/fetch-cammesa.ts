@@ -13,6 +13,9 @@
  *   src/content/energia/data/cammesa-hidro.json      which dams are large, what
  *                                                    they generate, and capacity
  *                                                    by year and size
+ *   src/content/energia/data/cammesa-termica.json    the thermal plants by kind
+ *                                                    of machine, and the fuel
+ *                                                    they burned by month
  *
  * Run: `bun scripts/fetch-cammesa.ts`   (or `bun run data:energia`)
  *      `--dry-run`       parse, check and report without writing
@@ -31,8 +34,8 @@
  * month is missing; a province or technology has a name we have never seen; any
  * month's provinces do not add up to the total CAMMESA prints in the same file;
  * a month's emission factor is not its fuels' CO₂ over what the grid delivered;
- * or the yearly nuclear, wind, solar or hydro capacity does not end on the sum of
- * its machines (`scripts/lib/cammesa.ts`).
+ * or the yearly capacity of a source or a kind of thermal machine does not end on
+ * the sum of its machines (`scripts/lib/cammesa.ts`).
  *
  * ── Why not datos.energia.gob.ar ──────────────────────────────────────────
  * The open-data portal carries CSV copies of these series stamped with a recent
@@ -48,11 +51,17 @@ import {
   buildCapacity,
   buildEmissions,
   buildSeries,
+  buildThermal,
   commercialDates,
   totals,
   yearlyCapacity,
 } from "./lib/cammesa";
 import { readSheet } from "./lib/xlsx";
+import {
+  TERMICA_POR_NOMBRE,
+  TERMICAS,
+  type Termica,
+} from "../src/content/energia/fuentes";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "../src/content/energia/data");
@@ -62,6 +71,7 @@ const OUT_NUCLEAR = path.join(DATA, "cammesa-nuclear.json");
 const OUT_WIND = path.join(DATA, "cammesa-eolica.json");
 const OUT_SOLAR = path.join(DATA, "cammesa-solar.json");
 const OUT_HYDRO = path.join(DATA, "cammesa-hidro.json");
+const OUT_THERMAL = path.join(DATA, "cammesa-termica.json");
 const OUT_EMISSIONS = path.join(DATA, "cammesa-emision.json");
 
 const SOURCE_PAGE =
@@ -75,6 +85,7 @@ const FILES = {
   "balance-mensual": 41410,
   "potencia-instalada": 41444,
   "factor-de-emision": 41432,
+  "combustibles-mensual": 41416,
 } as const;
 
 const args = process.argv.slice(2);
@@ -94,13 +105,15 @@ async function load(slug: keyof typeof FILES): Promise<Buffer> {
 }
 
 async function main(): Promise<void> {
-  const [demand, generation, balance, capacity, emission] = await Promise.all([
-    load("demanda-mensual"),
-    load("generacion-local-mensual"),
-    load("balance-mensual"),
-    load("potencia-instalada"),
-    load("factor-de-emision"),
-  ]);
+  const [demand, generation, balance, capacity, emission, fuel] =
+    await Promise.all([
+      load("demanda-mensual"),
+      load("generacion-local-mensual"),
+      load("balance-mensual"),
+      load("potencia-instalada"),
+      load("factor-de-emision"),
+      load("combustibles-mensual"),
+    ]);
 
   const generationGrid = readSheet(generation);
   const series = buildSeries(readSheet(demand), generationGrid);
@@ -143,6 +156,25 @@ async function main(): Promise<void> {
     "Hidráulica < 50 MW",
     power.potencia.hidro - largeHydro,
   );
+
+  const thermal = buildThermal(
+    generationGrid,
+    capacityGrid,
+    readSheet(fuel),
+    months,
+  );
+  const thermalByYear = Object.fromEntries(
+    Object.entries(TERMICA_POR_NOMBRE).map(([label, kind]) => [
+      kind,
+      byYear(
+        label,
+        Object.values(thermal.centrales).reduce(
+          (s, plant) => s + (plant[kind] ?? 0),
+          0,
+        ),
+      ),
+    ]),
+  ) as Record<Termica, { anio: number; mw: number }[]>;
 
   const emissions = buildEmissions(readSheet(emission), months);
 
@@ -261,6 +293,28 @@ async function main(): Promise<void> {
     })),
   });
 
+  const thermalBody = compact({
+    id: "cammesa-termica",
+    ...common,
+    unit: "mwh: MWh; potenciaAnual, centrales: MW; consumo: gas dam³, gasoil m³, fueloil t, carbon t",
+    // On the months of `cammesa.json`.
+    mwh: thermal.mwh,
+    consumo: thermal.consumo,
+    potenciaAnual: thermalByYear.cc.map(({ anio }, i) => ({
+      anio,
+      ...Object.fromEntries(
+        TERMICAS.map((kind) => [kind, thermalByYear[kind][i].mw]),
+      ),
+    })),
+    centrales: thermal.centrales,
+    quemaron: thermal.quemaron,
+  })
+    // A plant a line, and a year a line.
+    .replace(
+      /\{\s+("(?:anio|cc|tg|tv|di)"[^{}]*?)\s+\}/g,
+      (_, inner: string) => `{ ${inner.replace(/\s*\n\s*/g, " ")} }`,
+    );
+
   const codes = [
     ...new Set([...Object.keys(power.centrales), ...Object.keys(porCentral)]),
   ].sort();
@@ -310,6 +364,7 @@ async function main(): Promise<void> {
   writeFileSync(OUT_WIND, `${farmsBody("eolica", windByYear)}\n`);
   writeFileSync(OUT_SOLAR, `${farmsBody("solar", solarByYear)}\n`);
   writeFileSync(OUT_HYDRO, `${hydroBody}\n`);
+  writeFileSync(OUT_THERMAL, `${thermalBody}\n`);
   writeFileSync(
     OUT_PLANTS,
     `${JSON.stringify(plants, null, 2).replace(/\{\s+("(?:mw|mwh12)[^{}]*?)\s+\}/g, (_, inner: string) => `{ ${inner.replace(/\s*\n\s*/g, " ")} }`)}\n`,

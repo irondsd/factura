@@ -35,7 +35,7 @@ export function FichaCentral({
 }) {
   const t = copy.map.plant;
   const nuclear = nuclearPorCodigo(central.id);
-  const { parque, hidro } = central;
+  const { parque, hidro, termica } = central;
   const cerrar = useRef<HTMLButtonElement>(null);
   // Opened from the list by keyboard, the focus belongs in the card. Opened
   // with a finger or a mouse it stays put, so the page does not scroll.
@@ -141,6 +141,22 @@ export function FichaCentral({
         {hidro?.empresa && (
           <Dato nombre={t.company} valor={hidro.empresa} letra />
         )}
+        {termica && (
+          <Dato
+            nombre={t.technology}
+            valor={lista(
+              termica.tecnologias.map((id) => copy.map.technology[id]),
+            )}
+            ancho
+          />
+        )}
+        {termica && termica.combustibles.length > 0 && (
+          <Dato
+            nombre={t.fuel}
+            valor={lista(termica.combustibles.map((id) => copy.map.fuels[id]))}
+            ancho
+          />
+        )}
         {nuclear && (
           <>
             <Dato nombre={t.operator} valor={OPERADOR_NUCLEAR} ancho />
@@ -166,6 +182,15 @@ export function FichaCentral({
     </section>
   );
 }
+
+/** «Gas natural, gasoil»: the names are labels, so only the first keeps its
+ * capital. */
+const lista = (nombres: readonly string[]): string =>
+  nombres
+    .map((nombre, i) =>
+      i === 0 ? nombre : nombre.charAt(0).toLowerCase() + nombre.slice(1),
+    )
+    .join(", ");
 
 function Dato({
   nombre,

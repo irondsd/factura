@@ -3,7 +3,7 @@
   "source": "CAMMESA — Estadísticas del Informe Síntesis del MEM",
   "sourceUrl": "https://cammesaweb.cammesa.com/estadistica-informe-sintesis-mem/",
   "generatedBy": "scripts/fetch-cammesa.ts",
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "unit": "mwhGrandes: MWh; grandes, chicas: MW",
   "centralesGrandes": ["ADTOHI", "ALICHI", "ARROHI", "CACHHI", "CCOLHI", "CCORHI", "CHOCHI", "CONDHI", "CPIEHI", "FUTAHI", "LMO1HI", "LREYHB", "NIH1HI", "NIH2HI", "NIH3HI", "PAGUHI", "PBANHI", "PNEGHI", "PPLEHI", "RGDEHB", "SGDEHIAR", "YACYHI"],
   "mwhGrandes": [2635361, 2652462, 3314468, 2285404, 2056826, 2247004, 3711916, 4142166, 4172152, 4158815, 3783826, 4171416, 3744448, 2866315, 2444501, 2289543, 3306416, 2243311, 3296832, 2792034, 1928305, 2624549, 2648410, 3239378, 2427036, 2131703, 2054167, 1949817, 2357086, 3290572, 2635559, 2365834, 2661782, 2910115, 2818205, 2542273, 2349572, 1580521, 1891548, 2121837, 2910357, 2446408, 3238126, 3421711, 3508489, 4283472, 3833878],

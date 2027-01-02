@@ -2,10 +2,11 @@ import "server-only";
 import cammesa from "./data/cammesa-centrales.json";
 import registro from "./data/centrales.json";
 import { eolicoPorCodigo } from "./eolicos";
-import type { Fuente } from "./fuentes";
+import type { Fuente, Termica } from "./fuentes";
 import { type FichaHidro, fichaHidro } from "./hidroelectricas";
 import type { ProvinciaId } from "./provincias";
 import { solarPorCodigo } from "./solares";
+import { type FichaTermica, fichaTermica } from "./termicas";
 
 // The power plants of the atlas: the Secretaría de Energía registry, which
 // knows where each one is, joined by plant code to CAMMESA, which knows how
@@ -19,6 +20,7 @@ type Registro = {
   nombre: string;
   fuente: Fuente;
   provincia: ProvinciaId;
+  tecnologias?: Termica[];
   en: [number, number];
   mw: number | null;
   aislada?: true;
@@ -66,6 +68,8 @@ export type Central = {
   };
   /** On every hydro plant: its size class, river and company. */
   hidro?: FichaHidro;
+  /** On every thermal plant: its machines and what it burns. */
+  termica?: FichaTermica;
 };
 
 /** Plants CAMMESA measures under a code that has no capacity of its own: their
@@ -126,6 +130,9 @@ const TODAS: Central[] = REGISTRO.map((plant, i) => {
       : {}),
     ...(plant.fuente === "hidro"
       ? { hidro: fichaHidro(plant.codigo, plant.nombre) }
+      : {}),
+    ...(plant.fuente === "termica"
+      ? { termica: fichaTermica(plant.codigo, plant.tecnologias ?? []) }
       : {}),
   };
 });
