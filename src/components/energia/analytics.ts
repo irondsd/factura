@@ -2,7 +2,7 @@
 
 import posthog from "posthog-js";
 import type { Capa } from "@/content/energia/atlas";
-import type { Fuente } from "@/content/energia/fuentes";
+import type { Fuente, Termica } from "@/content/energia/fuentes";
 import type { ProvinciaId } from "@/content/energia/provincias";
 
 // What readers do with the atlas, in one place. Every value is one of ours — a
@@ -24,6 +24,12 @@ export const trackTamano = (
   tamano: "todas" | "grandes" | "chicas",
   control: "size_map" | "size_table",
 ) => posthog.capture("atlas_layer_changed", { control, value: tamano });
+
+/** The kind of machine, on the thermal page: its map or its table. */
+export const trackTecnologia = (
+  tecnologia: Termica | "todas",
+  control: "technology_map" | "technology_table",
+) => posthog.capture("atlas_layer_changed", { control, value: tecnologia });
 
 export const trackCentral = (
   central: { id: string; fuente: Fuente },
@@ -51,8 +57,8 @@ export const trackConsumo = (
   value: string,
 ) => posthog.capture("atlas_consumption_calculator_used", { control, value });
 
-/** The homes calculator of the nuclear, wind, solar and hydro pages: which plant,
- * never the kWh. */
+/** The homes calculator of the pages about one source: which plant, never the
+ * kWh. */
 export const trackHogares = (central: string) =>
   posthog.capture("atlas_homes_calculator_used", { plant: central });
 

@@ -55,6 +55,25 @@ export const FUENTE_POR_NOMBRE: Record<string, Fuente> = {
   Biomasa: "bio",
 };
 
+/** The four kinds of machine behind «termica», which the thermal page and the
+ * filter on its map tell apart. */
+export const TERMICAS = ["cc", "tg", "tv", "di"] as const;
+export type Termica = (typeof TERMICAS)[number];
+
+/** The same machines by CAMMESA's code, by the name its capacity sheet uses. */
+export const TERMICA_POR_CODIGO: Record<string, Termica> = {
+  CC: "cc",
+  TG: "tg",
+  TV: "tv",
+  DI: "di",
+};
+export const TERMICA_POR_NOMBRE: Record<string, Termica> = {
+  "Ciclos Combinados": "cc",
+  "Turbina a gas": "tg",
+  Turbovapor: "tv",
+  "Motor Diesel": "di",
+};
+
 /** The colours live in globals.css (`--energia-*`), validated as a categorical
  * set against the card surface; this is the one place that names them. */
 export const fuenteColor = (fuente: Fuente): string =>

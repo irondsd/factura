@@ -11,7 +11,11 @@
 import {
   FUENTE_POR_CODIGO,
   FUENTE_POR_NOMBRE,
+  TERMICA_POR_CODIGO,
+  TERMICA_POR_NOMBRE,
+  TERMICAS,
   type Fuente,
+  type Termica,
 } from "../../src/content/energia/fuentes";
 import {
   provinciaPorAlias,
@@ -245,6 +249,7 @@ function check(
   axis: readonly string[],
   sums: readonly number[],
   official: ReadonlyMap<string, number>,
+  unit = "MWh",
 ): void {
   axis.forEach((period, i) => {
     const total = official.get(period);
@@ -253,7 +258,7 @@ function check(
     }
     if (Math.abs(sums[i] - total) > total * TOLERANCE) {
       throw new Error(
-        `${what} ${period}: the rows add up to ${Math.round(sums[i])} MWh, CAMMESA says ${Math.round(total)}`,
+        `${what} ${period}: the rows add up to ${Math.round(sums[i])} ${unit}, CAMMESA says ${Math.round(total)}`,
       );
     }
   });
@@ -457,6 +462,130 @@ export function buildEmissions(
     factor: factor.map((v) => Math.round(v * 1e5) / 100),
     oferta: round(oferta),
     combustibles,
+  };
+}
+
+/** The same fuels by the name «Combustibles» gives them, which is not quite the
+ * one above, in the unit each is measured in there. */
+const COMBUSTIBLE_FISICO: Record<string, Combustible> = {
+  "GAS NATURAL": "gas", // dam³
+  "GAS OIL": "gasoil", // m³
+  "FUEL OIL": "fueloil", // t
+  "CARBÓN MINERAL": "carbon", // t
+};
+
+export type Thermal = {
+  /** Net generation by kind of machine, MWh. */
+  mwh: Record<Termica, number[]>;
+  /** Capacity of each plant by kind of machine, MW. */
+  centrales: Record<string, Partial<Record<Termica, number>>>;
+  /** What was burned: gas in dam³, gasoil in m³, fuel oil and coal in tonnes. */
+  consumo: Record<Combustible, number[]>;
+  /** What each plant burned at some point of the last twelve months. */
+  quemaron: Record<string, Combustible[]>;
+};
+
+/** The thermal plants taken apart: by kind of machine, and by what they burn.
+ * Both go through their own file's totals, like everything else here. */
+export function buildThermal(
+  generationGrid: readonly Cell[][],
+  capacityGrid: readonly Cell[][],
+  fuelGrid: readonly Cell[][],
+  axis: readonly string[],
+): Thermal {
+  const at = new Map(axis.map((period, i) => [period, i]));
+  const blank = () => axis.map(() => 0);
+  const month = (row: Record<string, Cell>): number => {
+    const period = periodOf(row.MES);
+    const i = at.get(period);
+    if (i === undefined) throw new Error(`thermal: ${period} is off the axis`);
+    return i;
+  };
+  const round = (values: number[]) => values.map((v) => Math.round(v));
+
+  const mwh: Thermal["mwh"] = {
+    cc: blank(),
+    tg: blank(),
+    tv: blank(),
+    di: blank(),
+  };
+  for (const row of detail(generationGrid, "GENERACION NETA")) {
+    const kind = TERMICA_POR_CODIGO[text(row.TECNOLOGIA)];
+    if (kind) mwh[kind][month(row)] += number(row["GENERACION NETA"]);
+  }
+  check(
+    "thermal",
+    axis,
+    axis.map((_, i) => TERMICAS.reduce((s, kind) => s + mwh[kind][i], 0)),
+    totals(generationGrid, "Térmica"),
+  );
+
+  const centrales: Thermal["centrales"] = {};
+  for (const row of detail(capacityGrid, "POTENCIA INSTALADA [MW]")) {
+    const kind = TERMICA_POR_NOMBRE[text(row.TECNOLOGIA)];
+    if (!kind) continue;
+    const plant = (centrales[text(row.CENTRAL)] ??= {});
+    plant[kind] = (plant[kind] ?? 0) + number(row["POTENCIA INSTALADA [MW]"]);
+  }
+
+  const consumo: Thermal["consumo"] = {
+    gas: blank(),
+    gasoil: blank(),
+    fueloil: blank(),
+    carbon: blank(),
+  };
+  const quemaron = new Map<string, Set<Combustible>>();
+  for (const row of detail(fuelGrid, "CONSUMO")) {
+    const name = text(row.COMBUSTIBLE);
+    const fuel = COMBUSTIBLE_FISICO[name];
+    if (!fuel) throw new Error(`unknown fuel ${JSON.stringify(name)}`);
+    const i = month(row);
+    const amount = number(row.CONSUMO);
+    consumo[fuel][i] += amount;
+    // A biomass plant that starts up on gas is in the total and is not one of
+    // these plants.
+    if (
+      amount > 0 &&
+      i >= axis.length - 12 &&
+      TERMICA_POR_CODIGO[text(row.TECNOLOGIA)]
+    ) {
+      const code = text(row.CENTRAL);
+      quemaron.set(code, (quemaron.get(code) ?? new Set()).add(fuel));
+    }
+  }
+  for (const [name, fuel] of Object.entries(COMBUSTIBLE_FISICO)) {
+    check(name, axis, consumo[fuel], totals(fuelGrid, name), "units");
+  }
+
+  const sorted = <T>(entries: Iterable<[string, T]>): Record<string, T> =>
+    Object.fromEntries([...entries].sort(([a], [b]) => a.localeCompare(b)));
+  return {
+    mwh: Object.fromEntries(
+      TERMICAS.map((kind) => [kind, round(mwh[kind])]),
+    ) as Thermal["mwh"],
+    centrales: sorted(
+      Object.entries(centrales).map(([code, plant]) => [
+        code,
+        Object.fromEntries(
+          TERMICAS.flatMap((kind) =>
+            plant[kind] === undefined
+              ? []
+              : [[kind, Math.round(plant[kind] * 100) / 100]],
+          ),
+        ),
+      ]),
+    ),
+    consumo: Object.fromEntries(
+      Object.entries(consumo).map(([fuel, values]) => [fuel, round(values)]),
+    ) as Thermal["consumo"],
+    quemaron: sorted(
+      [...quemaron].map(([code, fuels]) => [
+        code,
+        (Object.keys(COMBUSTIBLES) as Combustible[]).filter((f) =>
+          fuels.has(f),
+        ),
+      ]),
+    ),
   };
 }
 

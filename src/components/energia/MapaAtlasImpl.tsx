@@ -24,7 +24,13 @@ import {
 } from "@/content/energia/atlas";
 import type { Central } from "@/content/energia/centrales";
 import geo from "@/content/energia/data/argentina-geo.json";
-import { FUENTES, type Fuente, fuenteColor } from "@/content/energia/fuentes";
+import {
+  FUENTES,
+  type Fuente,
+  fuenteColor,
+  TERMICAS,
+  type Termica,
+} from "@/content/energia/fuentes";
 import {
   PROVINCIA_IDS,
   PROVINCIAS,
@@ -40,6 +46,7 @@ import {
   trackPlay,
   trackProvincia,
   trackTamano,
+  trackTecnologia,
 } from "./analytics";
 import { FichaCentral } from "./FichaCentral";
 import { mesCorto, mesLargo, mw, numero, pct } from "./formato";
@@ -81,6 +88,10 @@ export type FuenteConCapa = keyof CopiaAtlas["map"]["sourceLayers"];
 /** The hydro page's second filter: dams CAMMESA counts as large, or the rest. */
 const TAMANOS = ["todas", "grandes", "chicas"] as const;
 type TamanoHidro = (typeof TAMANOS)[number];
+
+/** The thermal page's: the plants that have one kind of machine. */
+const TECNOLOGIAS = ["todas", ...TERMICAS] as const;
+type FiltroTecnologia = Termica | "todas";
 
 type Marca = Central & { px: number; py: number };
 
@@ -172,6 +183,7 @@ export function MapaAtlas({
   const [capa, setCapa] = useState<Capa>(capaFuente ? "fuente" : "demanda");
   const [fuente, setFuente] = useState<FuenteMapa>(fuenteInicial);
   const [tamano, setTamano] = useState<TamanoHidro>("todas");
+  const [tecnologia, setTecnologia] = useState<FiltroTecnologia>("todas");
   const [mes, setMes] = useState(ULTIMO_INDICE);
   const [andando, setAndando] = useState(false);
   const [provincia, setProvincia] = useState<ProvinciaId | null>(null);
@@ -201,9 +213,10 @@ export function MapaAtlas({
     () => new Map(marcas.map((marca) => [marca.id, marca])),
     [marcas],
   );
-  // Offered while the dots are the dams of their own page, and off otherwise:
+  // Offered while the dots are the plants of their own page, and off otherwise:
   // a hidden filter must not go on filtering.
   const porTamano = capaFuente === "hidro" && fuente === "hidro";
+  const porTecnologia = capaFuente === "termica" && fuente === "termica";
   const visibles = useMemo(
     () =>
       fuente === "ninguna"
@@ -215,9 +228,12 @@ export function MapaAtlas({
                 m.fuente === fuente &&
                 (!porTamano ||
                   tamano === "todas" ||
-                  m.hidro?.grande === (tamano === "grandes")),
+                  m.hidro?.grande === (tamano === "grandes")) &&
+                (!porTecnologia ||
+                  tecnologia === "todas" ||
+                  m.termica?.tecnologias.includes(tecnologia)),
             ),
-    [marcas, fuente, porTamano, tamano],
+    [marcas, fuente, porTamano, tamano, porTecnologia, tecnologia],
   );
 
   const pocas = visibles.length <= POCAS;
@@ -721,6 +737,33 @@ export function MapaAtlas({
             />
           </Control>
         )}
+        {porTecnologia && (
+          <Control nombre={t.technology.label}>
+            <Select
+              aria-label={t.technology.label}
+              value={tecnologia}
+              onChange={(e) => {
+                const elegida = e.target.value as FiltroTecnologia;
+                setTecnologia(elegida);
+                trackTecnologia(elegida, "technology_map");
+                if (
+                  fichaDe &&
+                  elegida !== "todas" &&
+                  !fichaDe.termica?.tecnologias.includes(elegida)
+                ) {
+                  setCentral(null);
+                }
+              }}
+              className="h-8 min-w-[190px] py-0 text-xs"
+            >
+              {TECNOLOGIAS.map((v) => (
+                <option key={v} value={v}>
+                  {t.technology[v]}
+                </option>
+              ))}
+            </Select>
+          </Control>
+        )}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -962,6 +1005,7 @@ export function MapaAtlas({
               <p className="m-0 mt-2.5 font-prose text-xs leading-[1.6] text-muted">
                 {t.sizeNote}
                 {porTamano && ` ${t.size.note}`}
+                {porTecnologia && ` ${t.technology.note}`}
               </p>
             )}
           </div>

@@ -3,7 +3,7 @@
   "source": "CAMMESA — Estadísticas del Informe Síntesis del MEM",
   "sourceUrl": "https://cammesaweb.cammesa.com/estadistica-informe-sintesis-mem/",
   "generatedBy": "scripts/fetch-cammesa.ts",
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "period": "2026-11",
   "centrales": {
     "3ISLFV": { "mw": 20, "nombre": "PQUE SOLAR TRES ISLETAS", "provincia": "chaco", "fuente": "solar", "mwh12": 15673 },

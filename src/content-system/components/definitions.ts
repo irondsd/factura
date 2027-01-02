@@ -577,6 +577,46 @@ const DATA_LEAF_COMPONENTS: Record<DataFigureName, ContentComponentDefinition> =
       "Tabla de parques solares",
       "Every solar farm in the country with capacity, twelve-month generation, place, company and starting year. Farms that grew inside those months are marked. The reader can search, filter by province and order it by capacity or generation; choosing a province on the page's map filters it too.",
     ),
+    TermicaCifras: atlasFigure(
+      "charts-summaries",
+      "La energía térmica en cifras",
+      "Thermal generation over the last twelve months, its share of the country's and the installed capacity, as three dated figures. The prose never types them.",
+    ),
+    TermicaCombustibles: atlasFigure(
+      "charts-summaries",
+      "Generación térmica por combustible",
+      "What the thermal plants burn: generation by month with natural gas and with gas oil, fuel oil and coal, then each fuel's share, how much was burned and in how many plants, by year and by month in tables.",
+    ),
+    TermicaHogares: atlasFigure(
+      "tables-comparisons",
+      "Cuántas casas cubre una central térmica",
+      "Interactive calculator: the reader picks a thermal plant, or all of them, and types a home's monthly kWh, and gets how many homes like that use in a year what the plant generated.",
+    ),
+    TermicaMensual: atlasFigure(
+      "charts-summaries",
+      "Generación térmica por mes",
+      "The country's thermal generation by month since January 2023, the total of each year by technology, and every month in a table.",
+    ),
+    TermicaPotencia: atlasFigure(
+      "charts-summaries",
+      "Potencia térmica por año",
+      "Installed thermal capacity at the end of each year since 2002, one row per technology on one scale, with every year in a table.",
+    ),
+    TermicaProvincias: atlasFigure(
+      "tables-comparisons",
+      "Generación térmica por provincia",
+      "The provinces with thermal generation, most first: generation, share of the country's thermal, capacity, number of plants and the weight of thermal in what the province generates.",
+    ),
+    TermicaTabla: atlasFigure(
+      "tables-comparisons",
+      "Tabla de centrales térmicas",
+      "Every thermal plant CAMMESA gives capacity to, with capacity, twelve-month generation, technology, fuel burned and province. The reader can search, filter by province and technology, and order it by capacity or generation; choosing a province on the page's map filters it too.",
+    ),
+    TermicaTecnologias: atlasFigure(
+      "tables-comparisons",
+      "Centrales térmicas por tecnología",
+      "Combined cycle, gas turbine, steam turbine and diesel engine side by side: generation and capacity of each, their shares, and how many plants have it.",
+    ),
     HuellaCalculadora: atlasFigure(
       "tables-comparisons",
       "Calculadora de CO₂ de la factura de luz",

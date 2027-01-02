@@ -594,6 +594,19 @@ other data page (§4, A data page; §7). What is particular to them:
   next to it. The capacity drop of 2024 is that accounting and not a closure.
   Never give a drought as the cause of a low year without a source on river
   flows. Rivers and operators are in `energia/hidroelectricas.ts`.
+- **The thermal page** (`centrales-termicas`) is built from
+  `<TermicaCifras />`, `<TermicaProvincias />`, `<TermicaMensual />`,
+  `<TermicaPotencia />`, `<TermicaTecnologias />`, `<TermicaCombustibles />`,
+  `<TermicaHogares />` and `<TermicaTabla />` (every plant, with search,
+  province, technology and order), next to `<AtlasMapa fuente="termica" />`,
+  which on this page also filters the dots by technology. The list has one row
+  per CAMMESA code with capacity, so Costanera is three; the map has more dots,
+  because the registry adds plants CAMMESA gives no capacity to, many of them a
+  town's own generators off the national grid. Say so wherever the page says how
+  many plants there are. Living near a plant is not presented as a health risk:
+  these figures say nothing about it. The page tells in prose the plants that
+  left the market in 2026 and the sale of Manuel Belgrano and San Martín, whose
+  bids open on 16 February 2027: check both at each refresh.
 - **The consumption page** (`consumo-por-provincia`) is built from
   `<ConsumoCifras />`, `<ConsumoCalculadora />`, `<ConsumoMapa />` and
   `<ConsumoEstacional />`. How much a home uses is what distributors billed in
@@ -627,7 +640,9 @@ other data page (§4, A data page; §7). What is particular to them:
   A new wind or solar farm stops the build until `eolicos.ts` or `solares.ts`
   gives it a name, a company and a year; if the registry does not list it, its place goes in `AGREGADAS`
   in `scripts/lib/centrales.ts`. A new hydro plant with capacity stops it too,
-  until `hidroelectricas.ts` gives it a name, a river and a company. The
+  until `hidroelectricas.ts` gives it a name, a river and a company. A new
+  thermal plant needs nothing if the registry lists it, and a row in
+  `AGREGADAS` if it does not. The
   concessions of the dams change hands: at each refresh check the operators and
   update `OPERADORES_CONSULTADO`.
   `generacion-distribuida.json` is copied by hand from the monthly report named
