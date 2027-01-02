@@ -2,6 +2,7 @@ import { DataFigure } from "@/components/figures/DataFigure";
 import { DataTable } from "@/components/figures/DataTable";
 import {
   ADICIONAL,
+  BONIFICACION,
   ESCALA,
   formatMillones,
   formatPct,
@@ -47,6 +48,11 @@ export function AblParametros() {
       label: "Mínimo anual por partida (cocheras y bauleras)",
       value: `${formatPesos(MINIMO.general)} (${formatPesos(MINIMO.complementaria)})`,
     },
+    {
+      id: "bonificacion",
+      label: "Bonificación anual sobre los dos tributos para personas humanas",
+      value: formatPct(BONIFICACION.personasHumanas),
+    },
   ];
 
   return (
@@ -70,8 +76,10 @@ export function AblParametros() {
           La cuota fija de cada tramo es el impuesto que corresponde a todo lo
           que está por debajo de su límite inferior. El Impuesto Inmobiliario ya
           incluye el 5 % de la Ley 23.514 destinado al Fondo del subte. El
-          mínimo se reparte en partes iguales entre los dos tributos. Fuente:{" "}
-          {SOURCE}.
+          mínimo se reparte en partes iguales entre los dos tributos. La
+          bonificación para personas humanas sale de la cláusula transitoria
+          segunda de la ley, rige solo en {LEY.year} y no está descontada en la
+          calculadora. Fuente: {SOURCE}.
         </>
       }
     >
@@ -107,11 +115,13 @@ export function AblParametros() {
             {
               header: "VFH desde",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (s) => (s.from === 0 ? "$ 0" : formatMillones(s.from)),
             },
             {
               header: "Hasta",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (s) =>
                 s.to === null ? (
                   <span className="text-muted">en adelante</span>
@@ -122,11 +132,13 @@ export function AblParametros() {
             {
               header: "Cuota fija",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (s) => formatPesos(s.fixed),
             },
             {
               header: "Alícuota",
               numeric: true,
+              cellClassName: "pl-3",
               cell: (s) => formatPct(s.rate),
             },
           ]}

@@ -43,14 +43,16 @@ describe("abl-caba: the Impuesto Inmobiliario scale", () => {
   });
 
   it("puts a boundary value in the segment it starts", () => {
-    expect(segmentoDe(19_150_000).id).toBe("B");
-    expect(segmentoDe(19_149_999).id).toBe("A");
-    expect(segmentoDe(6_000_000_000).id).toBe("J");
+    expect(segmentoDe(25_200_000).id).toBe("B");
+    expect(segmentoDe(25_199_999).id).toBe("A");
+    expect(segmentoDe(9_000_000_000).id).toBe("J");
   });
 
   it("computes art. 41 on a worked example", () => {
-    // VFH 50 M is segment D: 256.375 + (50 M − 40 M) × 0,75 %.
-    expect(impuestoInmobiliario(50_000_000)).toBeCloseTo(331_375, 2);
+    // VFH 60 M is segment D: 344.000 + (60 M − 53,6 M) × 0,75 %.
+    expect(impuestoInmobiliario(60_000_000)).toBeCloseTo(392_000, 2);
+    // VFH 1.500 M is segment I: 12.436.850 + (1.500 M − 1.307 M) × 1,10 %.
+    expect(impuestoInmobiliario(1_500_000_000)).toBeCloseTo(14_559_850, 2);
   });
 });
 
@@ -97,9 +99,10 @@ describe("abl-caba: the calculation", () => {
   });
 
   it("adds the 1 % surcharge only above the threshold", () => {
-    const above = calcular({ vfh: 50_000_000, cg: 1.5 });
-    expect(above.adicional).toBeCloseTo(7_000, 2);
-    expect(above.total).toBeCloseTo(331_375 + 700_000 + 7_000, 2);
+    // 60 M × 0,8 % × 1,75 = 840.000, and 1 % of that is 8.400.
+    const above = calcular({ vfh: 60_000_000, cg: 1.5 });
+    expect(above.adicional).toBeCloseTo(8_400, 2);
+    expect(above.total).toBeCloseTo(392_000 + 840_000 + 8_400, 2);
     expect(above.cuota).toBeCloseTo(above.total / 12, 6);
 
     const at = calcular({ vfh: ADICIONAL.threshold, cg: 1 });
